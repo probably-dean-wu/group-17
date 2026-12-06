@@ -158,6 +158,8 @@ public final class PlanRoutePanel extends JPanel {
         } else {
             streets.drive(selectedId(origin), selectedId(destination));
         }
+    }
+
     public void bindProfile(ManageProfileViewModel model, Runnable openProfile) {
         Runnable refresh = () -> {
             activeProfile.setText(model.getState().getSummary());
