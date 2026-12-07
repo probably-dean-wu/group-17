@@ -731,11 +731,21 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     private void showLocationStatus(LocationController.Status locationStatus) {
         switch (locationStatus) {
-            case WAITING: status.setText("Finding your location…"); break;
-            case SHARING: status.setText("Location on"); break;
-            case DENIED: status.setText("Location is turned off for apps in system settings."); break;
-            case UNAVAILABLE: status.setText("Waiting for a fresh location."); break;
-            case ERROR: status.setText("Location is not available on this computer."); break;
+            case WAITING:
+                status.setText("Finding your location…");
+                break;
+            case SHARING:
+                status.setText("Location on");
+                break;
+            case DENIED:
+                status.setText("Location is turned off for apps in system settings.");
+                break;
+            case UNAVAILABLE:
+                status.setText("Waiting for a fresh location.");
+                break;
+            case ERROR:
+                status.setText("Location is not available on this computer.");
+                break;
             default: status.setText("Location off");
         }
         locationSettings.setVisible(locationStatus == LocationController.Status.DENIED

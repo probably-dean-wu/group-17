@@ -388,8 +388,13 @@ final class MapLabels {
             }
             int rank = (int) feature.number("rank", 50);
             switch (feature.text("class")) {
-                case "country": add(labels, REGION, name, at, 1, 5.5, 60 + rank, null); break;
-                case "state": case "province": add(labels, REGION, name, at, 4, 8.5, 80 + rank, null); break;
+                case "country":
+                    add(labels, REGION, name, at, 1, 5.5, 60 + rank, null);
+                    break;
+                case "state":
+                case "province":
+                    add(labels, REGION, name, at, 4, 8.5, 80 + rank, null);
+                    break;
                 case "city":
                     // The few largest cities are set larger than the rest.
                     if (rank <= 4) {
@@ -398,11 +403,22 @@ final class MapLabels {
                         add(labels, TOWN, name, at, 6, 13.6, 90 + rank, null);
                     }
                     break;
-                case "town": add(labels, TOWN, name, at, 9, 14.6, 100 + rank, null); break;
-                case "village": add(labels, TOWN, name, at, 11.5, 15.6, 150 + rank, null); break;
-                case "borough": case "suburb": add(labels, DISTRICT, name, at, 11, 15.2, 380 + rank, null); break;
-                case "quarter": add(labels, DISTRICT, name, at, 12.5, 16.2, 400 + rank, null); break;
-                case "neighbourhood": add(labels, DISTRICT, name, at, 13.6, 17.2, 420 + rank, null); break;
+                case "town":
+                    add(labels, TOWN, name, at, 9, 14.6, 100 + rank, null);
+                    break;
+                case "village":
+                    add(labels, TOWN, name, at, 11.5, 15.6, 150 + rank, null);
+                    break;
+                case "borough":
+                case "suburb":
+                    add(labels, DISTRICT, name, at, 11, 15.2, 380 + rank, null);
+                    break;
+                case "quarter":
+                    add(labels, DISTRICT, name, at, 12.5, 16.2, 400 + rank, null);
+                    break;
+                case "neighbourhood":
+                    add(labels, DISTRICT, name, at, 13.6, 17.2, 420 + rank, null);
+                    break;
                 default:
             }
         }
@@ -432,10 +448,20 @@ final class MapLabels {
                         add(labels, name, at, 13.5, 310, rank, Mark.HEALTH);
                     }
                     break;
-                case "stadium": add(labels, name, at, 13.5, 320, rank, Mark.SIGHT); break;
-                case "zoo": case "aquarium": case "castle": add(labels, name, at, 13.5, 325, rank, Mark.SIGHT); break;
-                case "museum": add(labels, name, at, 14.5, 330, rank, Mark.MUSEUM); break;
-                case "attraction": add(labels, name, at, rank <= 3 ? 14.5 : 16, 340, rank, Mark.SIGHT); break;
+                case "stadium":
+                    add(labels, name, at, 13.5, 320, rank, Mark.SIGHT);
+                    break;
+                case "zoo":
+                case "aquarium":
+                case "castle":
+                    add(labels, name, at, 13.5, 325, rank, Mark.SIGHT);
+                    break;
+                case "museum":
+                    add(labels, name, at, 14.5, 330, rank, Mark.MUSEUM);
+                    break;
+                case "attraction":
+                    add(labels, name, at, rank <= 3 ? 14.5 : 16, 340, rank, Mark.SIGHT);
+                    break;
                 case "college":
                     add(labels, name, at, sort.equals("university") ? 14.5 : 15.5, 350, rank, Mark.CAMPUS);
                     break;
@@ -446,21 +472,32 @@ final class MapLabels {
                         add(labels, name, at, 16.5, 640, rank, Mark.CIVIC);
                     }
                     break;
-                case "park": add(labels, name, at, rank <= 2 ? 13.5 : rank <= 6 ? 15 : 16.5, 500, rank, Mark.PARK); break;
+                case "park":
+                    add(labels, name, at, rank <= 2 ? 13.5 : rank <= 6 ? 15 : 16.5, 500, rank, Mark.PARK);
+                    break;
                 case "shop":
                     if (sort.equals("mall")) {
                         add(labels, name, at, 15, 520, rank, Mark.SHOPS);
                     }
                     break;
-                case "theatre": case "cinema": add(labels, name, at, 16, 600, rank, Mark.SIGHT); break;
+                case "theatre":
+                case "cinema":
+                    add(labels, name, at, 16, 600, rank, Mark.SIGHT);
+                    break;
                 case "library":
                     if (sort.equals("library")) {
                         add(labels, name, at, 16, 610, rank, Mark.LIBRARY);
                     }
                     break;
-                case "school": add(labels, name, at, 16.5, 620, rank, Mark.CAMPUS); break;
-                case "art_gallery": add(labels, name, at, 16.8, 630, rank, Mark.MUSEUM); break;
-                case "monument": add(labels, name, at, 16.8, 650, rank, Mark.SIGHT); break;
+                case "school":
+                    add(labels, name, at, 16.5, 620, rank, Mark.CAMPUS);
+                    break;
+                case "art_gallery":
+                    add(labels, name, at, 16.8, 630, rank, Mark.MUSEUM);
+                    break;
+                case "monument":
+                    add(labels, name, at, 16.8, 650, rank, Mark.SIGHT);
+                    break;
                 default:
             }
         }
@@ -490,13 +527,34 @@ final class MapLabels {
             double from;
             int weight;
             switch (feature.text("class")) {
-                case "motorway": from = 11.5; weight = 1000; break;
-                case "trunk": from = 11.5; weight = 1010; break;
-                case "primary": from = 13; weight = 1020; break;
-                case "secondary": from = 13.5; weight = 1030; break;
-                case "tertiary": from = 14.5; weight = 1040; break;
-                case "minor": from = 15.5; weight = 1050; break;
-                case "service": from = 17.5; weight = 1060; break;
+                case "motorway":
+                    from = 11.5;
+                    weight = 1000;
+                    break;
+                case "trunk":
+                    from = 11.5;
+                    weight = 1010;
+                    break;
+                case "primary":
+                    from = 13;
+                    weight = 1020;
+                    break;
+                case "secondary":
+                    from = 13.5;
+                    weight = 1030;
+                    break;
+                case "tertiary":
+                    from = 14.5;
+                    weight = 1040;
+                    break;
+                case "minor":
+                    from = 15.5;
+                    weight = 1050;
+                    break;
+                case "service":
+                    from = 17.5;
+                    weight = 1060;
+                    break;
                 default: continue;
             }
             String name = feature.text("name");

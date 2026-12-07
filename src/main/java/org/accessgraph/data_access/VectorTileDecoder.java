@@ -51,11 +51,21 @@ final class VectorTileDecoder {
         while (layer.more()) {
             int key = layer.key();
             switch (key >>> 3) {
-                case 1: name = layer.string(); break;
-                case 2: features.add(layer.message()); break;
-                case 3: keys.add(layer.string()); break;
-                case 4: values.add(readValue(layer.message())); break;
-                case 5: extent = (int) layer.varint(); break;
+                case 1:
+                    name = layer.string();
+                    break;
+                case 2:
+                    features.add(layer.message());
+                    break;
+                case 3:
+                    keys.add(layer.string());
+                    break;
+                case 4:
+                    values.add(readValue(layer.message()));
+                    break;
+                case 5:
+                    extent = (int) layer.varint();
+                    break;
                 default: layer.skip(key & 7);
             }
         }
@@ -72,12 +82,25 @@ final class VectorTileDecoder {
         while (value.more()) {
             int key = value.key();
             switch (key >>> 3) {
-                case 1: result = value.string(); break;
-                case 2: result = Float.intBitsToFloat((int) value.fixed(4)); break;
-                case 3: result = Double.longBitsToDouble(value.fixed(8)); break;
-                case 4: case 5: result = value.varint(); break;
-                case 6: result = unzigzag(value.varint()); break;
-                case 7: result = value.varint() != 0; break;
+                case 1:
+                    result = value.string();
+                    break;
+                case 2:
+                    result = Float.intBitsToFloat((int) value.fixed(4));
+                    break;
+                case 3:
+                    result = Double.longBitsToDouble(value.fixed(8));
+                    break;
+                case 4:
+                case 5:
+                    result = value.varint();
+                    break;
+                case 6:
+                    result = unzigzag(value.varint());
+                    break;
+                case 7:
+                    result = value.varint() != 0;
+                    break;
                 default: value.skip(key & 7);
             }
         }
@@ -102,8 +125,12 @@ final class VectorTileDecoder {
                         }
                     }
                     break;
-                case 3: type = (int) feature.varint(); break;
-                case 4: shape = feature.message(); break;
+                case 3:
+                    type = (int) feature.varint();
+                    break;
+                case 4:
+                    shape = feature.message();
+                    break;
                 default: feature.skip(key & 7);
             }
         }
@@ -219,10 +246,18 @@ final class VectorTileDecoder {
 
         void skip(int wireType) {
             switch (wireType) {
-                case VARINT: varint(); break;
-                case FIXED64: fixed(8); break;
-                case BYTES: message(); break;
-                case FIXED32: fixed(4); break;
+                case VARINT:
+                    varint();
+                    break;
+                case FIXED64:
+                    fixed(8);
+                    break;
+                case BYTES:
+                    message();
+                    break;
+                case FIXED32:
+                    fixed(4);
+                    break;
                 default: throw new IllegalArgumentException("Unknown field type.");
             }
         }

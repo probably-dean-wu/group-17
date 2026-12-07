@@ -98,8 +98,12 @@ public final class FindStationInteractor implements FindStationInputBoundary {
     private static FindStationOutputData describe(Station station) {
         FindStationOutputData.Listing listing;
         switch (station.getAccessibility()) {
-            case CONFIRMED: listing = FindStationOutputData.Listing.ACCESSIBLE; break;
-            case LIMITED: listing = FindStationOutputData.Listing.LIMITED; break;
+            case CONFIRMED:
+                listing = FindStationOutputData.Listing.ACCESSIBLE;
+                break;
+            case LIMITED:
+                listing = FindStationOutputData.Listing.LIMITED;
+                break;
             default: listing = FindStationOutputData.Listing.UNCONFIRMED;
         }
         return new FindStationOutputData(station.getId(), station.getName(), station.getLatitude(),

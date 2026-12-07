@@ -197,9 +197,15 @@ final class GlassButton extends JButton implements Glass.Padded {
                 g.setComposite(AlphaComposite.SrcOver.derive(0.5f));
             }
             switch (kind) {
-                case TINT: paintTint(g, shape, over, down); break;
-                case GLASS: paintGlass(g, shape, over, down); break;
-                case PLAIN: paintPlain(g, shape, over); break;
+                case TINT:
+                    paintTint(g, shape, over, down);
+                    break;
+                case GLASS:
+                    paintGlass(g, shape, over, down);
+                    break;
+                case PLAIN:
+                    paintPlain(g, shape, over);
+                    break;
                 default: paintBare(g, shape, over, down);
             }
             if (ring) {
