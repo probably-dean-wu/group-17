@@ -147,7 +147,14 @@ final class Anim {
             });
         }
 
-        boolean resting() { return progress >= 1 && nudge == 0; }
+        /** Stops any entrance under way and shows the component where it rests. */
+        void settle() {
+            if (running != null) { running.stop(); }
+            progress = 1;
+            owner.repaint();
+        }
+
+                boolean resting() { return progress >= 1 && nudge == 0; }
 
         /** Graphics moved to where the component appears right now, or null while it is still invisible. */
         Graphics2D begin(Graphics graphics) {

@@ -6,9 +6,13 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JList;
+import javax.swing.JPopupMenu;
+import javax.swing.Popup;
+import javax.swing.PopupFactory;
 import javax.swing.SwingUtilities;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicComboPopup;
+import javax.swing.plaf.basic.BasicPopupMenuUI;
 import javax.swing.plaf.basic.ComboPopup;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -187,6 +191,12 @@ final class GlassCombo extends BasicComboBoxUI {
         private static final int PAD = 14;
         private static final int INSET = 6;
         private static final int ROW = 32;
+        /**
+         * Swing's own popup factory, which draws a menu inside the window whenever it fits. The macOS look and
+         * feel replaces the shared factory with one that gives every menu a native window of its own, and a
+         * see-through native window flickers while the menu animates open.
+         */
+        private static final PopupFactory INSIDE_WINDOW = new PopupFactory();
         private final Anim.Entrance entrance = new Anim.Entrance(this, 0.6, 1, 0);
         private final boolean compact;
 
@@ -218,24 +228,41 @@ final class GlassCombo extends BasicComboBoxUI {
                     menuWidth - 2 * INSET, fitted.height);
         }
 
-        @Override public void show() {
-            super.show();
-            clearHost();
-            entrance.play(0, 380, 0, -6);
+        /** Asks for the menu to be drawn inside the window, rather than in a native window of its own. */
+        @Override public void updateUI() {
+            setUI(new BasicPopupMenuUI() {
+                @Override public Popup getPopup(JPopupMenu menu, int x, int y) {
+                    return INSIDE_WINDOW.getPopup(menu.getInvoker(), menu, x, y);
+                }
+            });
         }
 
-        /** Swing puts the menu inside an opaque holder; clear it so the rounded corners and shadow show. */
-        private void clearHost() {
+        @Override public void show() {
+            super.show();
+            if (clearHost()) {
+                entrance.play(0, 380, 0, -6);
+            } else {
+                // A menu too big for the window has a native window of its own, which flickers if repainted
+                // many times a second, so it appears in place without the entrance.
+                entrance.settle();
+            }
+        }
+
+        /**
+         * Swing puts the menu inside an opaque holder; clear it so the rounded corners and shadow show. Returns
+         * whether the menu is drawn inside the control's own window.
+         */
+        private boolean clearHost() {
             Container holder = getParent();
             Window window = SwingUtilities.getWindowAncestor(this);
             if (window == null || window == SwingUtilities.getWindowAncestor(comboBox)) {
                 if (holder instanceof JComponent) { ((JComponent) holder).setOpaque(false); }
-                return;
+                return true;
             }
             // The menu did not fit inside the main window, so it was given a small window of its own.
             if (!window.getGraphicsConfiguration().getDevice()
                     .isWindowTranslucencySupported(GraphicsDevice.WindowTranslucency.PERPIXEL_TRANSLUCENT)) {
-                return;
+                return false;
             }
             for (Container parent = holder; parent != null && parent != window; parent = parent.getParent()) {
                 if (parent instanceof JComponent) { ((JComponent) parent).setOpaque(false); }
@@ -245,6 +272,7 @@ final class GlassCombo extends BasicComboBoxUI {
             } catch (RuntimeException unsupported) {
                 // This platform cannot make the menu's window see-through; it keeps square corners.
             }
+            return false;
         }
 
         @Override public void paint(Graphics graphics) {
