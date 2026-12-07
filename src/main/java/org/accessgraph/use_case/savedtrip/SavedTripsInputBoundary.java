@@ -1,4 +1,4 @@
-package org.accessgraph.use_case.savedTrip;
+package org.accessgraph.use_case.savedtrip;
 
 /** User operations for the saved-trips use case, plus a disruption notification. */
 public interface SavedTripsInputBoundary {

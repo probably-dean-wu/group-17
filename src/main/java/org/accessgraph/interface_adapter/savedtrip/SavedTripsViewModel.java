@@ -1,4 +1,4 @@
-package org.accessgraph.interface_adapter.savedTrip;
+package org.accessgraph.interface_adapter.savedtrip;
 
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;

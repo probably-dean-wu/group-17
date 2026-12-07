@@ -1,8 +1,8 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.savedTrip.SavedTripsController;
-import org.accessgraph.interface_adapter.savedTrip.SavedTripsState;
-import org.accessgraph.interface_adapter.savedTrip.SavedTripsViewModel;
+import org.accessgraph.interface_adapter.savedtrip.SavedTripsController;
+import org.accessgraph.interface_adapter.savedtrip.SavedTripsState;
+import org.accessgraph.interface_adapter.savedtrip.SavedTripsViewModel;
 import org.accessgraph.interface_adapter.plan_route.PlanRouteController;
 
 import javax.swing.DefaultListModel;
