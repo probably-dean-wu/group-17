@@ -37,7 +37,8 @@ public final class StreetRoutePresenter implements StreetRouteOutputBoundary {
     public void prepareSuccessView(StreetRouteOutputData data) {
         boolean walking = data.getMode() == TravelMode.WALK;
         long minutes = Math.max(1, Math.round(data.getSeconds() / 60));
-        String summary = "About " + minutes + " min · " + distance(data.getMetres()) + (walking ? " on foot" : " by car");
+        final String summary = "About " + minutes + " min · " + distance(data.getMetres()) + (walking ? " on foot"
+                : " by car");
         List<String> steps = new ArrayList<>();
         steps.add((walking ? "Walk from " : "Drive from ") + data.getOriginName());
         steps.add("Arrive at " + data.getDestinationName());

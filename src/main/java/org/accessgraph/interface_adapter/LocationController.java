@@ -90,6 +90,18 @@ public final class LocationController {
         stop(Status.OFF);
     }
 
+    private void stop(Status status) {
+        generation++;
+        if (started) {
+            started = false;
+            locations.stop();
+        }
+        if (session.clearPosition()) {
+            mapChanged.run();
+        }
+        showStatus.accept(status);
+    }
+
     private void fail(LocationGateway.Failure failure) {
         switch (failure) {
             case PERMISSION_DENIED:
@@ -104,17 +116,5 @@ public final class LocationController {
                 }
                 showStatus.accept(Status.UNAVAILABLE);
         }
-    }
-
-    private void stop(Status status) {
-        generation++;
-        if (started) {
-            started = false;
-            locations.stop();
-        }
-        if (session.clearPosition()) {
-            mapChanged.run();
-        }
-        showStatus.accept(status);
     }
 }

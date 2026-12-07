@@ -65,8 +65,8 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
                     .header("User-Agent", USER_AGENT).header("Accept", "application/json").build(),
                     HttpResponse.BodyHandlers.ofString());
         } catch (IOException exception) {
-            throw new IOException("The street-routing service could not be reached. Check your connection and try again.",
-                    exception);
+            throw new IOException("The street-routing service could not be reached. "
+                    + "Check your connection and try again.", exception);
         }
         String body = response.body();
         Matcher code = CODE.matcher(body);
@@ -75,7 +75,8 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
             throw new IOException("There is no street route between those stations.");
         }
         if (response.statusCode() != 200 || !answer.equals("Ok")) {
-            throw new IOException("The street-routing service returned HTTP " + response.statusCode() + ". Try again later.");
+            throw new IOException("The street-routing service returned HTTP " + response.statusCode()
+                    + ". Try again later.");
         }
         Matcher geometry = GEOMETRY.matcher(body);
         Matcher duration = DURATION.matcher(body);

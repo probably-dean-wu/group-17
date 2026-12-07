@@ -137,7 +137,7 @@ final class MapLabels {
         private final List<Sprite> sprites = new ArrayList<>(1);
 
         Label(int kind, String text, double x, double y, double[] line, double from, double to, int weight,
-              Mark mark) {
+                Mark mark) {
             this.kind = kind;
             this.text = text;
             this.x = x;
@@ -275,7 +275,7 @@ final class MapLabels {
         final double angle;
 
         Sprite(BufferedImage image, double width, double height, MapStyle style, double scale, int align,
-               double angle) {
+                double angle) {
             this.image = image;
             this.width = width;
             this.height = height;
@@ -915,7 +915,8 @@ final class MapLabels {
         Point2D corner = frame.transform(new Point2D.Double(x - sprite.width / 2, y - sprite.height / 2), null);
         Graphics2D direct = (Graphics2D) g.create();
         try {
-            direct.setTransform(AffineTransform.getTranslateInstance(Math.round(corner.getX()), Math.round(corner.getY())));
+            direct.setTransform(AffineTransform.getTranslateInstance(Math.round(corner.getX()),
+                    Math.round(corner.getY())));
             if (alpha < 1) {
                 direct.setComposite(AlphaComposite.SrcOver.derive(alpha));
             }

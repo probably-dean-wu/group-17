@@ -176,7 +176,7 @@ public final class PlanRoutePanel extends JPanel {
     }
 
     private void show(PlanRouteState state) {
-        boolean found = !state.getSummary().isEmpty();
+        final boolean found = !state.getSummary().isEmpty();
         link.setText(state.getLinkText());
         link.setVisible(state.getLink() != null && !state.getLinkText().isEmpty());
         error.setText(state.getError());
@@ -294,7 +294,8 @@ public final class PlanRoutePanel extends JPanel {
             try {
                 for (int index = 0; index < lines.size(); index++) {
                     double arrived = elapsed < 0 ? 1
-                            : Anim.SETTLE.at(Math.max(0, Math.min(1, (elapsed - 120 - index * STAGGER_MILLIS) / RISE_MILLIS)));
+                            : Anim.SETTLE.at(Math.max(0, Math.min(1,
+                            (elapsed - 120 - index * STAGGER_MILLIS) / RISE_MILLIS)));
                     if (arrived <= 0) {
                         continue;
                     }

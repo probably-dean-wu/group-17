@@ -426,7 +426,7 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
             return;
         }
         // The panel can be put away into a strip of symbols, one for each of its sections, and brought back.
-        JourneyTabs tabs = (JourneyTabs) panel;
+        final JourneyTabs tabs = (JourneyTabs) panel;
         rail = new SideRail();
         rail.add("Expand", Glyphs.sidebar(), () -> setCollapsed(false));
         rail.addSeparator();

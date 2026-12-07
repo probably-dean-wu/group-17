@@ -133,7 +133,8 @@ public final class OpenFreeMapGateway implements VectorTileGateway {
     }
 
     private HttpResponse<byte[]> download(HttpRequest request) throws IOException, InterruptedException {
-        CompletableFuture<HttpResponse<byte[]>> pending = client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray());
+        CompletableFuture<HttpResponse<byte[]>> pending = client.sendAsync(request,
+                HttpResponse.BodyHandlers.ofByteArray());
         try {
             return pending.get(10, TimeUnit.SECONDS);
         } catch (TimeoutException exception) {

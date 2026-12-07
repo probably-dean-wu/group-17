@@ -73,7 +73,7 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
         credentials.setHorizontalAlignment(SwingConstants.CENTER);
         credentials.getAccessibleContext().setAccessibleName(
                 "Demo username " + demoUsername + ". Demo password " + demoPassword);
-        JComponent divider = Ui.hairline();
+        final JComponent divider = Ui.hairline();
 
         form.add(new AppIcon());
         form.add(Box.createVerticalStrut(10));

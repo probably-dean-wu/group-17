@@ -50,10 +50,11 @@ public final class ProfilePanel extends JPanel {
         save.addActionListener(event -> controller.save(wheelchair.isSelected(), stairs.isSelected(),
                 escalators.isSelected(), (Integer) transfers.getSelectedItem()));
 
-        Card needs = new Card();
+        final Card needs = new Card();
         wheelchairHint.setText("Wheelchair access excludes stairs and escalators.");
         JTextArea escalatorHint = Ui.prose();
-        escalatorHint.setText("Escalator preferences are saved. Station data cannot verify escalator access or avoidance.");
+        escalatorHint.setText("Escalator preferences are saved. "
+                + "Station data cannot verify escalator access or avoidance.");
         wheelchairHint.setFocusable(false);
         escalatorHint.setFocusable(false);
         wheelchair.getAccessibleContext().setAccessibleDescription(wheelchairHint.getText());

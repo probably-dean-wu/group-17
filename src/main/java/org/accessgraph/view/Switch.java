@@ -98,7 +98,7 @@ final class Switch extends JCheckBox {
                 g.setComposite(AlphaComposite.SrcOver.derive(0.45f));
             }
             double on = slide.get();
-            double pressed = isEnabled() ? squeeze.get() : 0;
+            final double pressed = isEnabled() ? squeeze.get() : 0;
             double left = getWidth() - insets.right - TRACK_WIDTH;
             double top = (getHeight() - TRACK_HEIGHT) / 2.0;
             RoundRectangle2D track = new RoundRectangle2D.Double(left, top, TRACK_WIDTH, TRACK_HEIGHT, TRACK_HEIGHT,

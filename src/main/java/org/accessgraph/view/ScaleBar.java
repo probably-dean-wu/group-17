@@ -59,7 +59,8 @@ final class ScaleBar extends Painted {
     void show(MapViewport view, boolean painting) {
         boolean zoomed = !Double.isNaN(zoom) && view.getZoom() != zoom;
         zoom = view.getZoom();
-        scale = MapScale.fitting(view.metresPerPixel(), LONGEST, MapScale.usesMiles(Locale.getDefault(Locale.Category.FORMAT)));
+        scale = MapScale.fitting(view.metresPerPixel(), LONGEST,
+                MapScale.usesMiles(Locale.getDefault(Locale.Category.FORMAT)));
         if (zoomed) {
             long now = System.nanoTime();
             // Coming back while it is still fading out, it carries on from how visible it is.
@@ -138,11 +139,12 @@ final class ScaleBar extends Painted {
         try {
             g.setComposite(AlphaComposite.SrcOver.derive((float) alpha));
             g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
-            Color ink = Ui.INK;
+            final Color ink = Ui.INK;
             // A pale surround in the light appearance and a dark one in the dark keeps it readable on any map.
             Color surround = Ui.dark() ? new Color(20, 22, 26, 215) : new Color(255, 255, 255, 225);
             double length = scale.getPixels();
-            RoundRectangle2D bar = new RoundRectangle2D.Double(LEFT, BAR_TOP, length, BAR_HEIGHT, BAR_HEIGHT, BAR_HEIGHT);
+            RoundRectangle2D bar = new RoundRectangle2D.Double(LEFT, BAR_TOP, length, BAR_HEIGHT, BAR_HEIGHT,
+                    BAR_HEIGHT);
             g.setColor(surround);
             g.setStroke(new BasicStroke(3.5f));
             g.draw(bar);

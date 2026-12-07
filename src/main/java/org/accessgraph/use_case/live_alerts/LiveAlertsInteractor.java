@@ -69,7 +69,7 @@ public final class LiveAlertsInteractor implements LiveAlertsInputBoundary {
         TransitNetwork network = networkAccess.getNetwork();
         String originId = inputData.getOriginId();
         String destinationId = inputData.getDestinationId();
-        Optional<Route> previous = journeys.findRoute(network, originId, destinationId);
+        final Optional<Route> previous = journeys.findRoute(network, originId, destinationId);
 
         // The new alerts replace whatever an earlier load applied.
         removeLiveDisruptions();

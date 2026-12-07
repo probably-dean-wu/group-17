@@ -117,8 +117,10 @@ final class TilePainter {
             String name = ROADS[kind];
             Predicate<VectorTile.Feature> here = feature -> is(feature, "class", name)
                     && is(feature, "brunnel", "bridge") == bridges;
-            lines[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp", 0) == 0));
-            ramps[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp", 0) != 0));
+            lines[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp",
+                    0) == 0));
+            ramps[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp",
+                    0) != 0));
         }
         for (int pass = 0; pass < 2; pass++) {
             boolean surface = pass == 1;
@@ -133,7 +135,8 @@ final class TilePainter {
                 double edge = surface ? 0 : 2 * Math.max(0.6, Math.min(1.1, width * 0.28)) * pixels / 256.0;
                 g.setStroke(new BasicStroke((float) (width + edge), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                 g.draw(lines[kind]);
-                g.setStroke(new BasicStroke((float) (width * 0.62 + edge), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.setStroke(new BasicStroke((float) (width * 0.62 + edge), BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
                 g.draw(ramps[kind]);
             }
         }

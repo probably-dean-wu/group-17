@@ -38,7 +38,8 @@ public final class ManageProfilePresenter implements ManageProfileOutputBoundary
 
     private void show(ManageProfileOutputData data, String status, boolean needsConfirmation) {
         viewModel.setState(new ManageProfileState(data.isWheelchairRequired(), data.isStairsAllowed(),
-                data.isEscalatorsAllowed(), data.getMaxTransfers(), status, details(data), "", needsConfirmation, summary(data)));
+                data.isEscalatorsAllowed(), data.getMaxTransfers(), status, details(data), "", needsConfirmation,
+                summary(data)));
         viewModel.firePropertyChanged();
     }
 

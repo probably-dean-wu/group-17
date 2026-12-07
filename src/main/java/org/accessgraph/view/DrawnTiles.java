@@ -120,13 +120,6 @@ final class DrawnTiles implements TileLoader.Source {
         }
     }
 
-    /** Lets names that could not be fetched be asked for again. */
-    void retryNames() {
-        if (namesWanted.isEmpty()) {
-            namesAsked.clear();
-        }
-    }
-
     private void fetchNames() {
         while (true) {
             try {
@@ -151,6 +144,13 @@ final class DrawnTiles implements TileLoader.Source {
             } catch (InterruptedException exception) {
                 return;
             }
+        }
+    }
+
+    /** Lets names that could not be fetched be asked for again. */
+    void retryNames() {
+        if (namesWanted.isEmpty()) {
+            namesAsked.clear();
         }
     }
 

@@ -144,7 +144,7 @@ final class GlassCombo extends BasicComboBoxUI {
         }
 
         @Override protected void paintComponent(Graphics graphics) {
-            Graphics2D g = Ui.smooth(graphics);
+            final Graphics2D g = Ui.smooth(graphics);
             double x = getWidth() / 2.0 - 1;
             double y = getHeight() / 2.0;
             Path2D marks = new Path2D.Double();

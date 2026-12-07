@@ -144,7 +144,7 @@ final class Glass {
      * average of the surface's two tints; {@code scene} is what {@link #surface} returned.
      */
     static void edge(Graphics2D g, RoundRectangle2D shape, float milk, boolean scene) {
-        Rectangle2D box = shape.getBounds2D();
+        final Rectangle2D box = shape.getBounds2D();
         g.setStroke(new BasicStroke(2f));
         g.setColor(scene ? milk(milk) : Ui.PAPER);
         g.draw(inset(shape, 1));

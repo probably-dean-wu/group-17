@@ -547,7 +547,8 @@ final class MapCanvas extends JPanel {
         }
         Path2D.Double line = new Path2D.Double();
         for (int index = 0; index < trail.size(); index++) {
-            MapViewport.Pixel point = viewport.screenPoint(trail.get(index).getLatitude(), trail.get(index).getLongitude());
+            MapViewport.Pixel point = viewport.screenPoint(trail.get(index).getLatitude(),
+                    trail.get(index).getLongitude());
             if (index == 0) {
                 line.moveTo(point.x, point.y);
             } else {
@@ -631,7 +632,8 @@ final class MapCanvas extends JPanel {
             for (int[] direction : LABEL_DIRECTIONS) {
                 int endX = pin.x + direction[0] * (LEADER_X + 4);
                 int endY = pin.y + direction[1] * (LEADER_Y + 4);
-                Rectangle label = new Rectangle(direction[0] > 0 ? endX : endX - width, endY - height / 2, width, height);
+                Rectangle label = new Rectangle(direction[0] > 0 ? endX : endX - width, endY - height / 2, width,
+                        height);
                 if (!bounds.contains(label) || taken.stream().anyMatch(label::intersects)) {
                     continue;
                 }

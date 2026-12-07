@@ -18,7 +18,7 @@ public final class MapViewport {
     private final double bearing;
 
     private MapViewport(double zoom, int width, int height, double left, double top, double bearing) {
-        double world = worldSize(zoom);
+        final double world = worldSize(zoom);
         this.zoom = zoom;
         this.width = width;
         this.height = height;
