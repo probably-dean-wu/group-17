@@ -56,6 +56,21 @@
                     </archive>
                 </configuration>
             </plugin>
+            <!-- Code style: Google's checks adapted to the team's format (see checkstyle.xml).
+                 mvn checkstyle:check lists warnings; mvn checkstyle:checkstyle writes an HTML report.
+                 Warnings are reported but never fail the build. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <configLocation>checkstyle.xml</configLocation>
+                    <consoleOutput>true</consoleOutput>
+                    <violationSeverity>warning</violationSeverity>
+                    <failOnViolation>false</failOnViolation>
+                    <includeTestSourceDirectory>false</includeTestSourceDirectory>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>
