@@ -152,6 +152,7 @@ final class GlassButton extends JButton implements Glass.Padded {
     @Override public Dimension getMinimumSize() {
         return getPreferredSize();
     }
+
     @Override public Dimension getMaximumSize() {
         return getPreferredSize();
     }

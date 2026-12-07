@@ -322,6 +322,7 @@ final class Ui {
             @Override public int getIconWidth() {
                 return 8;
             }
+
             @Override public int getIconHeight() {
                 return 8;
             }
@@ -343,14 +344,21 @@ final class Ui {
         @Override public boolean isVisible() {
             return false;
         }
+
         @Override public boolean isSelectionVisible() {
             return false;
         }
+
         @Override public void paint(Graphics graphics) { }
+
         @Override public void mousePressed(MouseEvent event) { }
+
         @Override public void mouseReleased(MouseEvent event) { }
+
         @Override public void mouseClicked(MouseEvent event) { }
+
         @Override public void mouseDragged(MouseEvent event) { }
+
         @Override public void focusGained(FocusEvent event) { }
     }
 
@@ -358,6 +366,7 @@ final class Ui {
         @Override protected JButton createDecreaseButton(int orientation) {
             return none();
         }
+
         @Override protected JButton createIncreaseButton(int orientation) {
             return none();
         }

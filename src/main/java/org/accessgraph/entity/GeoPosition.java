@@ -26,15 +26,19 @@ public final class GeoPosition {
     public double getLatitude() {
         return latitude;
     }
+
     public double getLongitude() {
         return longitude;
     }
+
     public double getAccuracyMetres() {
         return accuracyMetres;
     }
+
     public Instant getObservedAt() {
         return observedAt;
     }
+
     public String getCoordinates() {
         return Double.toString(latitude) + "," + Double.toString(longitude);
     }

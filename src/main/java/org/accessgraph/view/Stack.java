@@ -166,6 +166,7 @@ class Stack extends JPanel implements Scrollable, Glass.Padded {
     @Override public Dimension getPreferredScrollableViewportSize() {
         return getPreferredSize();
     }
+
     @Override public int getScrollableUnitIncrement(Rectangle visible, int orientation, int direction) {
         return 24;
     }
@@ -177,6 +178,7 @@ class Stack extends JPanel implements Scrollable, Glass.Padded {
     @Override public boolean getScrollableTracksViewportWidth() {
         return true;
     }
+
     @Override public boolean getScrollableTracksViewportHeight() {
         return false;
     }

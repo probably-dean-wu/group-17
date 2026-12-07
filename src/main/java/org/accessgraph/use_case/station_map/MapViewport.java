@@ -103,16 +103,20 @@ public final class MapViewport {
     public double getZoom() {
         return zoom;
     }
+
     public int getWidth() {
         return width;
     }
+
     public int getHeight() {
         return height;
     }
+
     /** The compass direction at the top of the view, in degrees clockwise from north; 0 when north is up. */
     public double getBearing() {
         return bearing;
     }
+
     /**
      * Where the view's left edge would be on the map if the view were not turned. The turn is about the
      * middle of the view, so this and {@link #getTop()} also say where the map lies before it is turned.
@@ -120,6 +124,7 @@ public final class MapViewport {
     public double getLeft() {
         return left;
     }
+
     public double getTop() {
         return top;
     }
@@ -131,12 +136,15 @@ public final class MapViewport {
     public double getReachLeft() {
         return left + width / 2.0 - reachAcross();
     }
+
     public double getReachTop() {
         return top + height / 2.0 - reachDown();
     }
+
     public double getReachWidth() {
         return 2 * reachAcross();
     }
+
     public double getReachHeight() {
         return 2 * reachDown();
     }
@@ -162,6 +170,7 @@ public final class MapViewport {
     public boolean canZoomIn() {
         return zoom < MAX_ZOOM;
     }
+
     public boolean canZoomOut() {
         return zoom > 0;
     }

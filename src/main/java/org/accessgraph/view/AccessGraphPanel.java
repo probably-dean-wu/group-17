@@ -138,6 +138,7 @@ public final class AccessGraphPanel extends JPanel implements AutoCloseable {
     void focusSignIn() {
         login.focusUsername();
     }
+
     @Override public void close() {
         map.deactivate();
     }

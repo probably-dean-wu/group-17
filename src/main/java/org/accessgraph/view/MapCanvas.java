@@ -43,8 +43,11 @@ import org.accessgraph.use_case.station_map.MapViewport;
 final class MapCanvas extends JPanel {
     interface Gestures {
         void zoom(double steps, double xFraction, double yFraction);
+
         void zoomStep(int direction);
+
         void pan(double xFraction, double yFraction);
+
         /** Turns the map clockwise by this many degrees; turning is optional, so the default does nothing. */
         default void turn(double degrees) { }
     }
@@ -196,6 +199,7 @@ final class MapCanvas extends JPanel {
                     setBorder(focus);
                 }
             }
+
             @Override public void focusLost(FocusEvent event) {
                 setBorder(null);
             }

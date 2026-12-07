@@ -842,7 +842,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         private static final int BETWEEN = 12;
 
         @Override public void addLayoutComponent(String name, Component component) { }
+
         @Override public void removeLayoutComponent(Component component) { }
+
         @Override public Dimension minimumLayoutSize(Container pill) {
             return preferredLayoutSize(pill);
         }

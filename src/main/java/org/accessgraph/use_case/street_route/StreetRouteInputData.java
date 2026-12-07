@@ -15,9 +15,11 @@ public final class StreetRouteInputData {
     public String getOriginId() {
         return originId;
     }
+
     public String getDestinationId() {
         return destinationId;
     }
+
     public TravelMode getMode() {
         return mode;
     }

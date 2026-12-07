@@ -62,9 +62,11 @@ public final class MapScale {
     public String getLabel() {
         return label;
     }
+
     public double getMetres() {
         return metres;
     }
+
     /** The length of the bar that stands for the distance. */
     public double getPixels() {
         return pixels;

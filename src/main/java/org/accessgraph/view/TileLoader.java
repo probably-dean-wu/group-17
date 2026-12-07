@@ -86,9 +86,11 @@ final class TileLoader {
     boolean isLoading() {
         return queued.stream().anyMatch(wanted::contains);
     }
+
     boolean hasFailures() {
         return failed.stream().anyMatch(wanted::contains);
     }
+
     void retry() {
         failed.clear();
     }

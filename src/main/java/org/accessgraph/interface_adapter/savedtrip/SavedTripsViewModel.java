@@ -12,12 +12,15 @@ public final class SavedTripsViewModel {
     public SavedTripsState getState() {
         return state;
     }
+
     public void setState(SavedTripsState state) {
         this.state = state;
     }
+
     public void firePropertyChanged() {
         changes.firePropertyChange(STATE_PROPERTY, null, state);
     }
+
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }

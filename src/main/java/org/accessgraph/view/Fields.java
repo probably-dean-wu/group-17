@@ -22,6 +22,7 @@ final class Fields {
     static JTextField text(int columns) {
         return new Text(columns);
     }
+
     static JPasswordField password(int columns) {
         return new Password(columns);
     }
@@ -38,6 +39,7 @@ final class Fields {
             @Override public void focusGained(FocusEvent event) {
                 focus.to(1);
             }
+
             @Override public void focusLost(FocusEvent event) {
                 focus.to(0);
             }

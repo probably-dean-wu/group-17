@@ -46,7 +46,9 @@ public final class StationSearch extends Stack {
     public interface Ends {
         /** Whether the planner knows this station. */
         boolean reaches(String stationId);
+
         void startAt(String stationId);
+
         void endAt(String stationId);
     }
 
@@ -90,9 +92,11 @@ public final class StationSearch extends Stack {
             @Override public void insertUpdate(DocumentEvent event) {
                 typed();
             }
+
             @Override public void removeUpdate(DocumentEvent event) {
                 typed();
             }
+
             @Override public void changedUpdate(DocumentEvent event) {
                 typed();
             }
@@ -365,6 +369,7 @@ public final class StationSearch extends Stack {
                 @Override public void mouseEntered(MouseEvent event) {
                     highlight(index);
                 }
+
                 @Override public void mouseClicked(MouseEvent event) {
                     controller.choose(match.getId());
                 }
@@ -383,6 +388,7 @@ public final class StationSearch extends Stack {
                     @Override public AccessibleRole getAccessibleRole() {
                         return AccessibleRole.LIST_ITEM;
                     }
+
                     @Override public String getAccessibleName() {
                         return match.getName() + ", " + match.getNote();
                     }

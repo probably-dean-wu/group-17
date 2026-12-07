@@ -25,6 +25,7 @@ abstract class Painted extends JComponent {
                 @Override public AccessibleRole getAccessibleRole() {
                     return role;
                 }
+
                 @Override public String getAccessibleName() {
                     return described();
                 }

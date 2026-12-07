@@ -13,15 +13,19 @@ public final class SavedTripsController {
     public void list() {
         useCase.list();
     }
+
     public void save(String name, String originId, String destinationId) {
         useCase.save(name, originId, destinationId);
     }
+
     public void load(String tripId) {
         useCase.load(tripId);
     }
+
     public void delete(String tripId) {
         useCase.delete(tripId);
     }
+
     public void refreshLoadedTrip() {
         useCase.refreshLoadedTrip();
     }

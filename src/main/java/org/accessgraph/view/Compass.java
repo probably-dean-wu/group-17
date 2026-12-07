@@ -57,6 +57,7 @@ final class Compass extends Painted implements Glass.Padded {
             @Override public void mouseEntered(MouseEvent event) {
                 hover.to(1);
             }
+
             @Override public void mouseExited(MouseEvent event) {
                 hover.to(0);
             }

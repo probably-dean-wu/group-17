@@ -101,6 +101,7 @@ final class Anim {
         double get() {
             return value;
         }
+
         double target() {
             return target;
         }

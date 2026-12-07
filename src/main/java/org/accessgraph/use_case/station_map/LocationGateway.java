@@ -18,6 +18,7 @@ public interface LocationGateway {
 
     interface Listener {
         void onPosition(GeoPosition position);
+
         void onFailure(Failure failure);
     }
 

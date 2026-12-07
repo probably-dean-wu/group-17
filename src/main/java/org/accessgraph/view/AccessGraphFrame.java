@@ -42,9 +42,11 @@ public final class AccessGraphFrame extends JFrame {
             @Override public void windowOpened(WindowEvent event) {
                 content.focusSignIn();
             }
+
             @Override public void windowClosing(WindowEvent event) {
                 content.close();
             }
+
             @Override public void windowClosed(WindowEvent event) {
                 content.close();
             }
