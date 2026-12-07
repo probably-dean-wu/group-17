@@ -44,6 +44,7 @@ public final class DisruptionPanel extends JPanel {
         private final String otherStationId;
         private final String label;
 
+        /** Creates one connection that can be chosen in the drop-downs. */
         public ConnectionChoice(String line, String stationId, String otherStationId, String label) {
             this.line = line;
             this.stationId = stationId;
@@ -77,6 +78,7 @@ public final class DisruptionPanel extends JPanel {
         }
     }
 
+    /** Creates the panel for simulating disruptions and loading the TTC's live alerts. */
     public DisruptionPanel(List<ConnectionChoice> connections, List<TypeChoice> types,
                            RerouteController controller, LiveAlertsController liveAlerts,
                            RerouteViewModel viewModel) {

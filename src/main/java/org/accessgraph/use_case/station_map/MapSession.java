@@ -19,12 +19,14 @@ public final class MapSession {
         reset(900, 540);
     }
 
+    /** Starts again over downtown Toronto in a view of the given size, with no device position. */
     public void reset(int width, int height) {
         viewport = MapViewport.centered(43.652, -79.383, TORONTO_ZOOM, width, height);
         position = null;
         centerOnFirstFix = true;
     }
 
+    /** Takes a new device position if it is recent and newer than the last; returns whether the map changed. */
     public boolean accept(GeoPosition fix, Instant now) {
         if (!fix.isRecent(now) || position != null && fix.getObservedAt().isBefore(position.getObservedAt())) {
             return false;
@@ -40,6 +42,7 @@ public final class MapSession {
         return moved;
     }
 
+    /** Centres the map on the device if its position is recent; returns whether the map moved. */
     public boolean recenter(Instant now) {
         if (position == null || !position.isRecent(now)) {
             return false;
@@ -53,6 +56,7 @@ public final class MapSession {
         return position != null && !position.isRecent(now) && clearPosition();
     }
 
+    /** Forgets the device position; returns whether there was one. */
     public boolean clearPosition() {
         boolean hadPosition = position != null;
         position = null;

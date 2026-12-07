@@ -30,6 +30,8 @@ final class MapTileCache {
     }
 
     /**
+     * Creates a cache of map tiles kept in the given directory.
+     *
      * @param maxBytes the largest tile this cache keeps
      * @param longestLife the most seconds a tile counts as fresh, however long the provider allows
      */

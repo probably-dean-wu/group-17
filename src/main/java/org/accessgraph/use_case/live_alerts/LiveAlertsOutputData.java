@@ -20,6 +20,8 @@ public final class LiveAlertsOutputData {
     private final int transfers;
 
     /**
+     * Creates the result of loading or clearing live alerts.
+     *
      * @param checkedAt the moment the alerts were judged against
      * @param appliedAlerts the wording of each alert in effect that closed a supported connection
      * @param unmatchedAlerts the wording of each alert in effect that matched no supported connection

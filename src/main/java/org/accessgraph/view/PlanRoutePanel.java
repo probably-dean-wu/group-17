@@ -161,6 +161,7 @@ public final class PlanRoutePanel extends JPanel {
         }
     }
 
+    /** Shows the active accessibility profile above Find route, and opens it for editing on request. */
     public void bindProfile(ManageProfileViewModel model, Runnable openProfile) {
         Runnable refresh = () -> {
             activeProfile.setText(model.getState().getSummary());

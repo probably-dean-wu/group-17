@@ -26,6 +26,7 @@ public final class LocationController {
     private boolean started;
     private long generation;
 
+    /** Creates the controller that keeps the map's device position up to date. */
     public LocationController(MapSession session, LocationGateway locations, Clock clock, Executor dispatch,
                               Runnable mapChanged, Consumer<Status> showStatus) {
         this.session = session;
@@ -77,6 +78,7 @@ public final class LocationController {
         }
     }
 
+    /** Forgets the device position once it is too old to show, and says so. */
     public void expire() {
         if (session.expire(clock.instant())) {
             mapChanged.run();

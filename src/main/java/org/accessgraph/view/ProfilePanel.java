@@ -27,7 +27,11 @@ public final class ProfilePanel extends JPanel {
     private final JTextArea wheelchairHint = Ui.prose();
     private ManageProfileState active;
 
-    /** @param maxTransfersLimit the largest transfer limit offered in the drop-down */
+    /**
+     * Creates the panel for editing the accessibility profile.
+     *
+     * @param maxTransfersLimit the largest transfer limit offered in the drop-down
+     */
     public ProfilePanel(ManageProfileController controller, ManageProfileViewModel viewModel,
                         int maxTransfersLimit) {
         super(new BorderLayout());

@@ -45,6 +45,8 @@ final class Compass extends Painted implements Glass.Padded {
     private boolean dragged;
 
     /**
+     * Creates the compass, which turns the map and points it north.
+     *
      * @param turn  asked to turn the map clockwise by a number of degrees
      * @param north asked to put north back at the top
      */

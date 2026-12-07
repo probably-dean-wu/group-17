@@ -25,6 +25,8 @@ public final class MapScale {
     }
 
     /**
+     * Chooses a round distance for the scale bar that fits in the given room.
+     *
      * @param metresPerPixel how much ground one pixel of the map covers
      * @param longestPixels  the longest the bar may be
      * @param miles          whether to measure in feet and miles instead of metres and kilometres

@@ -7,6 +7,7 @@ public final class ManageProfileInputData {
     private final boolean escalatorsAllowed;
     private final int maxTransfers;
 
+    /** Creates the accessibility settings the passenger asked to save. */
     public ManageProfileInputData(boolean wheelchairRequired, boolean stairsAllowed, boolean escalatorsAllowed,
                                   int maxTransfers) {
         this.wheelchairRequired = wheelchairRequired;

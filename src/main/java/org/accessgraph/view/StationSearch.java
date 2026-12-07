@@ -76,6 +76,8 @@ public final class StationSearch extends Stack {
     private boolean settingText;
 
     /**
+     * Creates the station search box with its results.
+     *
      * @param browser opens the TTC's page about a station
      * @param ends    the journey planner, or null if journeys cannot be planned
      */

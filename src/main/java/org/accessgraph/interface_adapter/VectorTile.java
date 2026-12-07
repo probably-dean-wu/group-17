@@ -45,6 +45,7 @@ public final class VectorTile {
         public final int[][] parts;
         private final Map<String, Object> tags;
 
+        /** Creates a feature of the given type, with its attributes and parts. */
         public Feature(int type, Map<String, Object> tags, int[][] parts) {
             this.type = type;
             this.tags = tags;

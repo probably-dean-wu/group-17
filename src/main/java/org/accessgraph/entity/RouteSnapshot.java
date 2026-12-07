@@ -11,6 +11,7 @@ public final class RouteSnapshot {
     private final int totalMinutes;
     private final int transfers;
 
+    /** Creates a saved copy of a route, by station ids, so it can be checked again later. */
     public RouteSnapshot(List<String> stationIds, List<String> legLines, int totalMinutes, int transfers) {
         Objects.requireNonNull(stationIds);
         Objects.requireNonNull(legLines);
@@ -30,6 +31,7 @@ public final class RouteSnapshot {
         this.transfers = transfers;
     }
 
+    /** Makes a snapshot of a route that was just found. */
     public static RouteSnapshot fromRoute(Route route) {
         List<String> ids = new ArrayList<>();
         for (Station station : route.getStations()) {

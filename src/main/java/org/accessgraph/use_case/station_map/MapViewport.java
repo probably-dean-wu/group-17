@@ -199,6 +199,7 @@ public final class MapViewport {
         return new MapViewport(zoom, width, height, left - mapX, top - mapY, bearing);
     }
 
+    /** Resizes the view, keeping the same place in its middle. */
     public MapViewport resize(int newWidth, int newHeight) {
         if (newWidth == width && newHeight == height) {
             return this;
@@ -207,6 +208,7 @@ public final class MapViewport {
                 top + (height - newHeight) / 2.0, bearing);
     }
 
+    /** Where a place on Earth falls on screen. */
     public Pixel screenPoint(double latitude, double longitude) {
         Pixel point = project(latitude, longitude, zoom);
         double world = worldSize(zoom);
@@ -264,6 +266,7 @@ public final class MapViewport {
                 (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * world);
     }
 
+    /** A point on screen, in pixels from the view's top-left corner. */
     public static final class Pixel {
         public final double x;
         public final double y;

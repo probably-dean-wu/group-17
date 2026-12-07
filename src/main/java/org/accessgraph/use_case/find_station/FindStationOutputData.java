@@ -16,6 +16,7 @@ public final class FindStationOutputData {
     private final URI source;
     private final LocalDate checkedOn;
 
+    /** Creates the details of one station found, with where its accessibility listing comes from. */
     public FindStationOutputData(String id, String name, double latitude, double longitude, Listing listing,
                                  URI source, LocalDate checkedOn) {
         this.id = id;

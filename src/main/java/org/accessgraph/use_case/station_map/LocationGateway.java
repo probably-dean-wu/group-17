@@ -16,6 +16,7 @@ public interface LocationGateway {
      */
     enum Failure { PERMISSION_DENIED, UNAVAILABLE, TIMEOUT, STOPPED }
 
+    /** Told about each new device position, or why there is none. */
     interface Listener {
         void onPosition(GeoPosition position);
 

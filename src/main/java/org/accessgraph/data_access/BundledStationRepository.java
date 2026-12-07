@@ -15,6 +15,7 @@ import org.accessgraph.entity.Station;
 
 /** Loads the independently verified snapshot; GTFS's parent wheelchair flag is not used as evidence. */
 public final class BundledStationRepository {
+    /** Reads the TTC stations and their accessibility from the catalogue bundled with the app. */
     public List<Station> load() throws IOException {
         InputStream stream = getClass().getResourceAsStream("/data/ttc-stations.tsv");
         if (stream == null) {

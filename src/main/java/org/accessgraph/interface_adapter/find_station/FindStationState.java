@@ -15,6 +15,7 @@ public final class FindStationState {
         private final String note;
         private final Standing standing;
 
+        /** Creates one station found by a search. */
         public Match(String id, String name, String note, Standing standing) {
             this.id = id;
             this.name = name;
@@ -51,6 +52,7 @@ public final class FindStationState {
         private final double latitude;
         private final double longitude;
 
+        /** Creates the card that describes one station and its accessibility. */
         public Card(String id, String name, Standing standing, String status, String detail, URI source,
                     double latitude, double longitude) {
             this.id = id;
@@ -103,6 +105,7 @@ public final class FindStationState {
     private final Card card;
     private final String message;
 
+    /** Creates the state with the stations found, the open card and any message. */
     public FindStationState(List<Match> matches, Card card, String message) {
         this.matches = List.copyOf(matches);
         this.card = card;

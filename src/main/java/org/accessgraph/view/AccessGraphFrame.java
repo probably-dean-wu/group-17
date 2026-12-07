@@ -21,6 +21,8 @@ public final class AccessGraphFrame extends JFrame {
     }
 
     /**
+     * Creates the AccessGraph window around the given content.
+     *
      * @param appearance says whether the system is set to a dark appearance; asked again whenever the window
      *                   comes to the front, so a change made in the system's settings is picked up. Null keeps
      *                   the appearance the window opened with.

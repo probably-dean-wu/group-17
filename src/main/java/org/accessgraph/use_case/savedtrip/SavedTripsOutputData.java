@@ -14,6 +14,7 @@ public final class SavedTripsOutputData {
     private final boolean previousFeasible;
     private final String notice;
 
+    /** Creates the result of a saved-trips action: the trips, the one selected and its routes compared. */
     public SavedTripsOutputData(List<SavedTrip> trips, SavedTrip selected, RouteSnapshot currentRoute,
                                 List<String> previousStationNames, List<String> currentStationNames,
                                 boolean previousFeasible, String notice) {

@@ -17,6 +17,7 @@ public final class JourneyRecalculator {
     private final DisruptionDataAccessInterface disruptionAccess;
     private final RouteFinder routeFinder;
 
+    /** Creates the recalculator that searches the network once the active disruptions are removed. */
     public JourneyRecalculator(ProfileDataAccessInterface profileAccess,
                                DisruptionDataAccessInterface disruptionAccess,
                                RouteFinder routeFinder) {

@@ -222,6 +222,8 @@ final class MapCanvas extends JPanel {
     }
 
     /**
+     * Sets the names drawn over the map.
+     *
      * @param waiting run when a frame had to leave some names out for lack of time, so that the owner can
      *                paint another frame
      */

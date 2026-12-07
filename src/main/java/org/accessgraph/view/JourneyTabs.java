@@ -145,6 +145,7 @@ public final class JourneyTabs extends GlassSurface {
         return selected;
     }
 
+    /** Shows the given section, as if its tab had been chosen. */
     public void setSelectedComponent(JComponent section) {
         int index = sections.indexOf(section);
         if (index >= 0 && index != selected) {

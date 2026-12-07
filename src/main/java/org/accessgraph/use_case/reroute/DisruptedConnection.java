@@ -18,6 +18,7 @@ public final class DisruptedConnection {
     private final String otherStationName;
     private final boolean live;
 
+    /** Creates a disrupted connection as it is shown to the passenger, with both stations' names. */
     public DisruptedConnection(String typeLabel, String line, String stationId, String stationName,
                                String otherStationId, String otherStationName, boolean live) {
         this.typeLabel = typeLabel;

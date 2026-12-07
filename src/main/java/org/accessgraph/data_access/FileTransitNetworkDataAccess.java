@@ -19,6 +19,7 @@ public final class FileTransitNetworkDataAccess implements TransitNetworkDataAcc
     private static final String CONNECTIONS = "/data/ttc-connections.tsv";
     private final TransitNetwork network;
 
+    /** Builds the transit network from the bundled connections between the given stations. */
     public FileTransitNetworkDataAccess(List<Station> stations) throws IOException {
         Map<String, Station> byName = new HashMap<>();
         for (Station station : stations) {

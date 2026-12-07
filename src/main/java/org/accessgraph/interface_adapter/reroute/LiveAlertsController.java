@@ -13,6 +13,7 @@ public final class LiveAlertsController {
     private final JourneyRecorder journeys;
     private final Clock clock;
 
+    /** Creates the controller that loads and clears the TTC's live alerts. */
     public LiveAlertsController(LiveAlertsInputBoundary interactor, JourneyRecorder journeys, Clock clock) {
         this.interactor = interactor;
         this.journeys = journeys;

@@ -24,6 +24,8 @@ final class MapModeMenu extends GlassSurface {
     private final Stack content = new Stack(6);
 
     /**
+     * Creates the menu for choosing the map and its appearance.
+     *
      * @param map        told which map was chosen: {@link #STANDARD} or {@link #TRANSIT}
      * @param appearance told which appearance was chosen: {@link #AUTOMATIC}, {@link #LIGHT} or {@link #DARK}
      */

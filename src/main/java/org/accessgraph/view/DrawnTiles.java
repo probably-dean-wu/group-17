@@ -38,6 +38,8 @@ final class DrawnTiles implements TileLoader.Source {
     private boolean namesStarted;
 
     /**
+     * Creates the source of map pictures, drawn from vector tiles.
+     *
      * @param pixels the width of a tile picture, which is more than a tile's 256 points on a dense display
      */
     DrawnTiles(VectorTileGateway gateway, int pixels) {

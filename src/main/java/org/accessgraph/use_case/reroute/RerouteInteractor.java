@@ -25,6 +25,8 @@ public final class RerouteInteractor implements RerouteInputBoundary {
     private final RerouteOutputBoundary presenter;
 
     /**
+     * Creates the interactor that simulates and restores disruptions, then reroutes.
+     *
      * @param networkAccess supplies the full network, before any disruption is applied
      * @param profileAccess supplies the passenger's current accessibility profile
      * @param disruptionAccess stores the active disruptions

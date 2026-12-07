@@ -18,6 +18,8 @@ public final class LiveAlertsPresenter implements LiveAlertsOutputBoundary {
     private final ZoneId zone;
 
     /**
+     * Creates the presenter for the live alerts.
+     *
      * @param zone the time zone used to show when the alerts were loaded
      */
     public LiveAlertsPresenter(RerouteViewModel viewModel, ZoneId zone) {

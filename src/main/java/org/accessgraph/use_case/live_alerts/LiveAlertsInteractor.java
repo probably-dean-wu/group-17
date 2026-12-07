@@ -34,6 +34,8 @@ public final class LiveAlertsInteractor implements LiveAlertsInputBoundary {
     private final LiveAlertsOutputBoundary presenter;
 
     /**
+     * Creates the interactor that applies the TTC's live alerts to the network.
+     *
      * @param networkAccess supplies the full network, before any disruption is applied
      * @param profileAccess supplies the passenger's current accessibility profile
      * @param alertAccess retrieves the agency's published no-service alerts
