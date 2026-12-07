@@ -1,13 +1,12 @@
 package org.accessgraph.use_case.plan_route;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import org.accessgraph.entity.AccessibilityProfile;
 import org.accessgraph.entity.Route;
 import org.accessgraph.entity.Station;
 import org.accessgraph.entity.TransitNetwork;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 /** Finds a route between two stations that satisfies the passenger's accessibility profile. */
 public final class PlanRouteInteractor implements PlanRouteInputBoundary {
@@ -16,6 +15,14 @@ public final class PlanRouteInteractor implements PlanRouteInputBoundary {
     private final RouteFinder routeFinder;
     private final PlanRouteOutputBoundary presenter;
 
+    /**
+     * Creates the interactor that plans accessible routes.
+     *
+     * @param networkAccess where the transit network is read from
+     * @param profileAccess where the passenger's accessibility profile is read from
+     * @param routeFinder   the search used to find a route through the network
+     * @param presenter     receives the route found, or the reason none was found
+     */
     public PlanRouteInteractor(TransitNetworkDataAccessInterface networkAccess,
                                ProfileDataAccessInterface profileAccess,
                                RouteFinder routeFinder,

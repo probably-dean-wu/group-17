@@ -1,11 +1,5 @@
 package org.accessgraph.use_case.plan_route;
 
-import org.accessgraph.entity.AccessibilityProfile;
-import org.accessgraph.entity.Connection;
-import org.accessgraph.entity.Route;
-import org.accessgraph.entity.Station;
-import org.accessgraph.entity.TransitNetwork;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -14,6 +8,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.PriorityQueue;
+import org.accessgraph.entity.AccessibilityProfile;
+import org.accessgraph.entity.Connection;
+import org.accessgraph.entity.Route;
+import org.accessgraph.entity.Station;
+import org.accessgraph.entity.TransitNetwork;
 
 /**
  * Fastest route with Dijkstra's algorithm. A search state is (station, current line, transfers used),
