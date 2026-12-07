@@ -17,8 +17,13 @@ public final class JourneyRecorder implements PlanRouteInputBoundary {
 
     @Override
     public void execute(PlanRouteInputData inputData) {
-        lastJourney = inputData;
+        remember(inputData);
         planRoute.execute(inputData);
+    }
+
+    /** Records a journey that has already been searched, such as a loaded saved trip. */
+    public void remember(PlanRouteInputData inputData) {
+        lastJourney = inputData;
     }
 
     /** The origin of the last search, or null when nothing has been searched yet. */

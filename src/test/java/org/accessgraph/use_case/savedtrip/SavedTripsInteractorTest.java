@@ -8,7 +8,10 @@ import org.accessgraph.entity.SavedTrip;
 import org.accessgraph.entity.Station;
 import org.accessgraph.entity.TransitNetwork;
 import org.accessgraph.use_case.plan_route.DijkstraRouteFinder;
+import org.accessgraph.use_case.plan_route.PlanRouteOutputBoundary;
+import org.accessgraph.use_case.plan_route.PlanRouteOutputData;
 import org.accessgraph.use_case.plan_route.RouteFinder;
+import org.accessgraph.use_case.plan_route.TransitRouteSearch;
 import org.junit.jupiter.api.Test;
 
 import java.net.URI;
@@ -56,6 +59,24 @@ class SavedTripsInteractorTest {
     }
 
     @Test
+    void loadUsesOneSearchForTheComparisonAndPlanner() {
+        interactor.save("Commute", "origin", "destination");
+        String tripId = presenter.output.getSelected().getId();
+        profile = new AccessibilityProfile(true, 0);
+        int searchesBeforeLoad = searches;
+
+        interactor.load(tripId);
+
+        assertEquals(searchesBeforeLoad + 1, searches);
+        assertEquals(15, presenter.output.getCurrentRoute().getTotalMinutes());
+        assertEquals(15, presenter.plan.getTotalMinutes());
+        assertEquals(presenter.output.getCurrentStationNames(), presenter.plan.getStationNames());
+        assertEquals(presenter.output.getCurrentRoute().getLegLines(), presenter.plan.getLegLines());
+        assertEquals(List.of(43.6, 43.6), presenter.plan.getLatitudes());
+        assertEquals(List.of(-79.4, -79.4), presenter.plan.getLongitudes());
+    }
+
+    @Test
     void loadSearchesTheDisruptedNetworkAndKeepsTheSavedSnapshot() {
         interactor.save("Commute", "origin", "destination");
         SavedTrip saved = trips.findAll().get(0);
@@ -63,19 +84,25 @@ class SavedTripsInteractorTest {
         network = network.without(List.of(new Disruption(Disruption.Type.OUTAGE, "Line 2", "transfer", "destination"),
                 new Disruption(Disruption.Type.OUTAGE, "Line 1", "origin", "destination")));
         int searchesBeforeLoad = searches;
+        int readsBeforeLoad = trips.reads;
 
         interactor.load(saved.getId());
 
+        assertEquals(readsBeforeLoad + 1, trips.reads);
         assertEquals(searchesBeforeLoad + 1, searches);
         assertSame(snapshot, presenter.output.getSelected().getPreviousRoute());
         assertEquals(List.of("Origin", "Transfer", "Destination"), presenter.output.getPreviousStationNames());
         assertNull(presenter.output.getCurrentRoute());
         assertFalse(presenter.output.isPreviousFeasible());
+        assertNull(presenter.plan);
+        assertEquals("No route between Origin and Destination meets your accessibility profile.", presenter.planError);
     }
 
     @Test
-    void refreshUsesTheUpdatedProfile() {
+    void refreshUsesTheUpdatedProfileWithoutReplacingThePlannerResult() {
         interactor.save("Commute", "origin", "destination");
+        interactor.load(presenter.output.getSelected().getId());
+        PlanRouteOutputData previousPlan = presenter.plan;
         profile = new AccessibilityProfile(true, 0);
 
         interactor.refreshLoadedTrip();
@@ -84,6 +111,7 @@ class SavedTripsInteractorTest {
         assertFalse(presenter.output.isPreviousFeasible());
         assertEquals(0, presenter.output.getCurrentRoute().getTransfers());
         assertEquals(15, presenter.output.getCurrentRoute().getTotalMinutes());
+        assertSame(previousPlan, presenter.plan);
     }
 
     @Test
@@ -105,9 +133,11 @@ class SavedTripsInteractorTest {
 
     private static final class InMemoryTrips implements SavedTripDataAccessInterface {
         private final Map<String, SavedTrip> saved = new LinkedHashMap<>();
+        private int reads;
 
         @Override
         public List<SavedTrip> findAll() {
+            reads++;
             return List.copyOf(saved.values());
         }
 
@@ -124,6 +154,24 @@ class SavedTripsInteractorTest {
 
     private static final class RecordingPresenter implements SavedTripsOutputBoundary {
         private SavedTripsOutputData output;
+        private PlanRouteOutputData plan;
+        private String planError;
+
+        @Override
+        public void prepareLoadedView(SavedTripsOutputData data, TransitRouteSearch.Result route) {
+            prepareSuccessView(data);
+            route.presentTo(new PlanRouteOutputBoundary() {
+                @Override
+                public void prepareSuccessView(PlanRouteOutputData result) {
+                    plan = result;
+                }
+
+                @Override
+                public void prepareFailView(String message) {
+                    planError = message;
+                }
+            });
+        }
 
         @Override
         public void prepareSuccessView(SavedTripsOutputData data) {

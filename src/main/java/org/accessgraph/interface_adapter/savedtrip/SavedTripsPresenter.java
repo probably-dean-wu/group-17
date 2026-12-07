@@ -3,18 +3,32 @@ package org.accessgraph.interface_adapter.savedtrip;
 
 import org.accessgraph.entity.RouteSnapshot;
 import org.accessgraph.entity.SavedTrip;
+import org.accessgraph.use_case.plan_route.PlanRouteInputData;
+import org.accessgraph.use_case.plan_route.TransitRouteSearch;
 import org.accessgraph.use_case.savedtrip.SavedTripsOutputBoundary;
 import org.accessgraph.use_case.savedtrip.SavedTripsOutputData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiConsumer;
 
 /** Translates route-comparison results to plain Swing text. */
 public final class SavedTripsPresenter implements SavedTripsOutputBoundary {
     private final SavedTripsViewModel viewModel;
+    private final BiConsumer<PlanRouteInputData, TransitRouteSearch.Result> showLoadedRoute;
 
-    public SavedTripsPresenter(SavedTripsViewModel viewModel) {
+    /** Connects the comparison view and the planner output for an explicit load. */
+    public SavedTripsPresenter(SavedTripsViewModel viewModel,
+                               BiConsumer<PlanRouteInputData, TransitRouteSearch.Result> showLoadedRoute) {
         this.viewModel = viewModel;
+        this.showLoadedRoute = showLoadedRoute;
+    }
+
+    @Override
+    public void prepareLoadedView(SavedTripsOutputData data, TransitRouteSearch.Result route) {
+        prepareSuccessView(data);
+        SavedTrip trip = data.getSelected();
+        showLoadedRoute.accept(new PlanRouteInputData(trip.getOriginId(), trip.getDestinationId()), route);
     }
 
     @Override
@@ -38,8 +52,6 @@ public final class SavedTripsPresenter implements SavedTripsOutputBoundary {
         viewModel.setState(new SavedTripsState(
                 choices,
                 selected == null ? null : selected.getId(),
-                selected == null ? null : selected.getOriginId(),
-                selected == null ? null : selected.getDestinationId(),
                 details,
                 data.getNotice(),
                 ""));

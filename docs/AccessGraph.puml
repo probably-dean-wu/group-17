@@ -32,6 +32,7 @@ package "Interface Adapters" #FFF3E0 {
     class LiveAlertsPresenter
     class SavedTripsController
     class SavedTripsPresenter
+    class SavedTripsViewModel
 
     class JourneyRecorder <<Decorator>>
 }
@@ -57,6 +58,7 @@ package "Use Cases" #E3F2FD {
     interface SavedTripsOutputBoundary
     class SavedTripsInteractor
 
+    class TransitRouteSearch
     interface RouteFinder
     class DijkstraRouteFinder <<Strategy>>
 
@@ -106,10 +108,11 @@ PlanRouteInteractor ..|> PlanRouteInputBoundary
 PlanRouteInteractor --> PlanRouteOutputBoundary
 PlanRoutePresenter ..|> PlanRouteOutputBoundary
 
-PlanRouteInteractor --> RouteFinder
+PlanRouteInteractor --> TransitRouteSearch
 PlanRouteInteractor --> TransitNetworkDataAccessInterface
 PlanRouteInteractor --> ProfileDataAccessInterface
 
+TransitRouteSearch --> RouteFinder
 DijkstraRouteFinder ..|> RouteFinder
 DijkstraRouteFinder ..> Route
 DijkstraRouteFinder ..> TransitNetwork
@@ -152,15 +155,18 @@ TtcAlertGateway ..> ServiceAlert
 ' Feature 4: Saved trips and comparison
 
 SavedTripsPanel --> SavedTripsController
+SavedTripsPanel --> SavedTripsViewModel
+SavedTripsPanel --> PlanRoutePanel : reads stations to save
 SavedTripsController --> SavedTripsInputBoundary
 SavedTripsInteractor ..|> SavedTripsInputBoundary
 SavedTripsInteractor --> SavedTripsOutputBoundary
 SavedTripsPresenter ..|> SavedTripsOutputBoundary
+SavedTripsPresenter --> SavedTripsViewModel
 
 SavedTripsInteractor --> SavedTripDataAccessInterface
 SavedTripsInteractor --> TransitNetworkDataAccessInterface
 SavedTripsInteractor --> ProfileDataAccessInterface
-SavedTripsInteractor --> RouteFinder
+SavedTripsInteractor --> TransitRouteSearch
 SavedTripsInteractor ..> SavedTrip
 SavedTripsInteractor ..> RouteSnapshot
 
@@ -192,6 +198,7 @@ TransitNetwork ..> Disruption
 
 AppFactory ..> AccessGraphPanel : creates
 AppFactory ..> JourneyTabs : creates
+AppFactory ..> SavedTripsPresenter : connects loaded trip to planner
 AccessGraphPanel --> SignIn
 AccessGraphPanel --> MapSession
 

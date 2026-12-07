@@ -6,9 +6,11 @@ import org.accessgraph.entity.RouteSnapshot;
 import org.accessgraph.entity.SavedTrip;
 import org.accessgraph.entity.Station;
 import org.accessgraph.entity.TransitNetwork;
+import org.accessgraph.use_case.plan_route.PlanRouteInputData;
 import org.accessgraph.use_case.plan_route.ProfileDataAccessInterface;
 import org.accessgraph.use_case.plan_route.RouteFinder;
 import org.accessgraph.use_case.plan_route.TransitNetworkDataAccessInterface;
+import org.accessgraph.use_case.plan_route.TransitRouteSearch;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -20,7 +22,7 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
     private final SavedTripDataAccessInterface trips;
     private final TransitNetworkDataAccessInterface networkAccess;
     private final ProfileDataAccessInterface profileAccess;
-    private final RouteFinder routeFinder;
+    private final TransitRouteSearch search;
     private final SavedTripsOutputBoundary presenter;
     private String loadedTripId;
 
@@ -31,7 +33,7 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
         this.trips = trips;
         this.networkAccess = networkAccess;
         this.profileAccess = profileAccess;
-        this.routeFinder = routeFinder;
+        this.search = new TransitRouteSearch(routeFinder);
         this.presenter = presenter;
     }
 
@@ -53,13 +55,14 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
                 throw new IllegalArgumentException("Enter a name for this trip.");
             }
             AccessibilityProfile profile = profileAccess.getProfile();
-            RouteSnapshot snapshot = findCurrentSnapshot(network, profile, originId, destinationId);
+            RouteSnapshot snapshot = search.find(network, profile, new PlanRouteInputData(originId, destinationId))
+                    .getRoute().map(RouteSnapshot::fromRoute).orElse(null);
             SavedTrip trip = new SavedTrip(UUID.randomUUID().toString(), name, originId,
                     destinationId, snapshot);
             trips.save(trip);
             loadedTripId = trip.getId();
-            showLoaded(trip, snapshot, network, profile,
-                    "Trip saved. Route snapshots use the conditions at the time of saving.");
+            presenter.prepareSuccessView(comparison(trips.findAll(), trip, snapshot, network, profile,
+                    "Trip saved. Route snapshots use the conditions at the time of saving."));
         } catch (IOException exception) {
             presenter.prepareFailView("Cannot save trip: " + exception.getMessage());
         } catch (IllegalArgumentException exception) {
@@ -69,15 +72,26 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
 
     @Override
     public void load(String tripId) {
+        load(tripId, true);
+    }
+
+    private void load(String tripId, boolean updatePlanner) {
         try {
-            SavedTrip trip = requireTrip(tripId);
+            List<SavedTrip> saved = trips.findAll();
+            SavedTrip trip = requireTrip(saved, tripId);
             loadedTripId = trip.getId();
             TransitNetwork network = networkAccess.getNetwork();
             AccessibilityProfile profile = profileAccess.getProfile();
-            RouteSnapshot currentRoute = findCurrentSnapshot(
-                    network, profile, trip.getOriginId(), trip.getDestinationId());
-            showLoaded(trip, currentRoute, network, profile,
+            TransitRouteSearch.Result result = search.find(network, profile,
+                    new PlanRouteInputData(trip.getOriginId(), trip.getDestinationId()));
+            RouteSnapshot current = result.getRoute().map(RouteSnapshot::fromRoute).orElse(null);
+            SavedTripsOutputData data = comparison(saved, trip, current, network, profile,
                     "Recalculated using current accessibility and disruption settings.");
+            if (updatePlanner) {
+                presenter.prepareLoadedView(data, result);
+            } else {
+                presenter.prepareSuccessView(data);
+            }
         } catch (IOException exception) {
             presenter.prepareFailView("Cannot load trip: " + exception.getMessage());
         } catch (IllegalArgumentException exception) {
@@ -88,7 +102,7 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
     @Override
     public void delete(String tripId) {
         try {
-            requireTrip(tripId);
+            requireTrip(trips.findAll(), tripId);
             trips.delete(tripId);
             if (tripId.equals(loadedTripId)) {
                 loadedTripId = null;
@@ -104,22 +118,23 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
     @Override
     public void refreshLoadedTrip() {
         if (loadedTripId != null) {
-            load(loadedTripId);
+            load(loadedTripId, false);
         }
     }
 
-    private SavedTrip requireTrip(String id) throws IOException {
-        return trips.findAll().stream().filter(trip -> trip.getId().equals(id)).findFirst()
+    private static SavedTrip requireTrip(List<SavedTrip> saved, String id) {
+        return saved.stream().filter(trip -> trip.getId().equals(id)).findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Select an existing saved trip."));
     }
 
-    private void showLoaded(SavedTrip trip, RouteSnapshot currentRoute, TransitNetwork network,
-                            AccessibilityProfile profile, String notice) throws IOException {
+    private static SavedTripsOutputData comparison(List<SavedTrip> saved, SavedTrip trip, RouteSnapshot currentRoute,
+                                                   TransitNetwork network, AccessibilityProfile profile,
+                                                   String notice) {
         RouteSnapshot previous = trip.getPreviousRoute();
         boolean feasible = previous != null && isFeasible(previous, network, profile);
-        presenter.prepareSuccessView(new SavedTripsOutputData(trips.findAll(), trip, currentRoute,
+        return new SavedTripsOutputData(saved, trip, currentRoute,
                 previous == null ? List.of() : stationNames(network, previous),
-                currentRoute == null ? List.of() : stationNames(network, currentRoute), feasible, notice));
+                currentRoute == null ? List.of() : stationNames(network, currentRoute), feasible, notice);
     }
 
     private static SavedTripsOutputData empty(List<SavedTrip> saved, String notice) {
@@ -134,18 +149,6 @@ public final class SavedTripsInteractor implements SavedTripsInputBoundary {
         if (origin.equals(destination)) {
             throw new IllegalArgumentException("Choose two different stations.");
         }
-    }
-
-    private RouteSnapshot findCurrentSnapshot(TransitNetwork network, AccessibilityProfile profile,
-                                              String origin, String destination) {
-        if (origin == null || destination == null || !network.hasStation(origin)
-                || !network.hasStation(destination) || origin.equals(destination)) {
-            return null;
-        }
-        if (!profile.canUse(network.getStation(origin)) || !profile.canUse(network.getStation(destination))) {
-            return null;
-        }
-        return routeFinder.findRoute(network, origin, destination, profile).map(RouteSnapshot::fromRoute).orElse(null);
     }
 
     /** Validates each saved directed leg AND line, all transfers and accessible boarding/exit points. */

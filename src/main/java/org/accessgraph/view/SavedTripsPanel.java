@@ -3,7 +3,6 @@ package org.accessgraph.view;
 import org.accessgraph.interface_adapter.savedtrip.SavedTripsController;
 import org.accessgraph.interface_adapter.savedtrip.SavedTripsState;
 import org.accessgraph.interface_adapter.savedtrip.SavedTripsViewModel;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteController;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JLabel;
@@ -18,9 +17,7 @@ import java.awt.Dimension;
 /** Third journey tab: persists a named trip and shows side-by-side-in-time route comparisons. */
 public final class SavedTripsPanel extends JPanel {
     private final SavedTripsController controller;
-    private final SavedTripsViewModel viewModel;
     private final PlanRoutePanel planner;
-    private final PlanRouteController routeController;
     private final JTextField tripName = Fields.text(18);
     private final DefaultListModel<SavedTripsState.TripChoice> choices = new DefaultListModel<>();
     private final JList<SavedTripsState.TripChoice> trips = new GlassList<>(choices);
@@ -31,12 +28,10 @@ public final class SavedTripsPanel extends JPanel {
     private String shown = "";
 
     public SavedTripsPanel(SavedTripsController controller, SavedTripsViewModel viewModel,
-                           PlanRoutePanel planner, PlanRouteController routeController) {
+                           PlanRoutePanel planner) {
         super(new BorderLayout());
         this.controller = controller;
-        this.viewModel = viewModel;
         this.planner = planner;
-        this.routeController = routeController;
         setOpaque(false);
 
         GlassButton save = new GlassButton("Save current trip", GlassButton.Kind.TINT);
@@ -52,11 +47,6 @@ public final class SavedTripsPanel extends JPanel {
                 return;
             }
             controller.load(chosen.getId());
-            SavedTripsState state = viewModel.getState();
-            if (state.getError().isEmpty() && state.getSelectedId() != null
-                    && planner.selectStations(state.getOriginId(), state.getDestinationId())) {
-                routeController.execute(state.getOriginId(), state.getDestinationId());
-            }
         });
         delete.addActionListener(event -> {
             SavedTripsState.TripChoice chosen = trips.getSelectedValue();

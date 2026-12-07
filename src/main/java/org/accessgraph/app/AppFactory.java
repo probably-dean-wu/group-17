@@ -202,6 +202,12 @@ public final class AppFactory {
 
             SavedTripsViewModel savedViewModel =
                     new SavedTripsViewModel();
+            SavedTripsPresenter savedPresenter = new SavedTripsPresenter(savedViewModel, (journey, result) -> {
+                if (routePlanner.selectStations(journey.getOriginId(), journey.getDestinationId())) {
+                    journeys.remember(journey);
+                    result.presentTo(presenter);
+                }
+            });
 
             SavedTripsInteractor savedInteractor =
                     new SavedTripsInteractor(
@@ -209,7 +215,7 @@ public final class AppFactory {
                             currentNetwork,
                             profileAccess,
                             routeFinder,
-                            new SavedTripsPresenter(savedViewModel));
+                            savedPresenter);
 
             SavedTripsController savedController =
                     new SavedTripsController(savedInteractor);
@@ -218,8 +224,7 @@ public final class AppFactory {
                     new SavedTripsPanel(
                             savedController,
                             savedViewModel,
-                            routePlanner,
-                            routeController);
+                            routePlanner);
 
             rerouteViewModel.addPropertyChangeListener(
                     event -> savedController.refreshLoadedTrip());
