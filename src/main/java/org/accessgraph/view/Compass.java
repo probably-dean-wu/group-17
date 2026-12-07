@@ -1,8 +1,5 @@
 package org.accessgraph.view;
 
-import javax.accessibility.AccessibleRole;
-import javax.swing.AbstractAction;
-import javax.swing.KeyStroke;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -21,6 +18,9 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.function.DoubleConsumer;
+import javax.accessibility.AccessibleRole;
+import javax.swing.AbstractAction;
+import javax.swing.KeyStroke;
 
 /**
  * A compass floating over the map. Its dial turns with the map, so the red mark always points north, and the
@@ -45,6 +45,8 @@ final class Compass extends Painted implements Glass.Padded {
     private boolean dragged;
 
     /**
+     * Creates the compass, which turns the map and points it north.
+     *
      * @param turn  asked to turn the map clockwise by a number of degrees
      * @param north asked to put north back at the top
      */
@@ -54,8 +56,13 @@ final class Compass extends Painted implements Glass.Padded {
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         setToolTipText("Drag to turn the map. Click to put north at the top.");
         MouseAdapter mouse = new MouseAdapter() {
-            @Override public void mouseEntered(MouseEvent event) { hover.to(1); }
-            @Override public void mouseExited(MouseEvent event) { hover.to(0); }
+            @Override public void mouseEntered(MouseEvent event) {
+                hover.to(1);
+            }
+
+            @Override public void mouseExited(MouseEvent event) {
+                hover.to(0);
+            }
 
             @Override public void mousePressed(MouseEvent event) {
                 held = event.getPoint();
@@ -64,17 +71,23 @@ final class Compass extends Painted implements Glass.Padded {
             }
 
             @Override public void mouseDragged(MouseEvent event) {
-                if (held == null) { return; }
+                if (held == null) {
+                    return;
+                }
                 int across = event.getX() - held.x;
                 // A hand is never quite still, so a few pixels of movement still count as a click.
-                if (!dragged && Math.abs(across) < 4) { return; }
+                if (!dragged && Math.abs(across) < 4) {
+                    return;
+                }
                 dragged = true;
                 held = event.getPoint();
                 turn.accept(across * TURN_PER_PIXEL);
             }
 
             @Override public void mouseReleased(MouseEvent event) {
-                if (held != null && !dragged) { north.run(); }
+                if (held != null && !dragged) {
+                    north.run();
+                }
                 held = null;
             }
         };
@@ -100,35 +113,51 @@ final class Compass extends Painted implements Glass.Padded {
     private void bind(String key, String name, Runnable action) {
         getInputMap(WHEN_FOCUSED).put(KeyStroke.getKeyStroke(key), name);
         getActionMap().put(name, new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent event) { action.run(); }
+            @Override public void actionPerformed(ActionEvent event) {
+                action.run();
+            }
         });
     }
 
     /** Shows the direction at the top of the map, in degrees clockwise from north. */
     void setBearing(double degrees) {
-        if (degrees == bearing) { return; }
+        if (degrees == bearing) {
+            return;
+        }
         bearing = degrees;
         repaint();
     }
 
-    double bearing() { return bearing; }
+    double bearing() {
+        return bearing;
+    }
 
     /** The direction at the top of the map, to the nearest of eight. */
-    private int heading() { return (int) Math.round(bearing / 45) % 8; }
+    private int heading() {
+        return (int) Math.round(bearing / 45) % 8;
+    }
 
     @Override String described() {
         return "Compass. " + WORDS[heading()] + " is at the top of the map."
                 + (bearing == 0 ? "" : " Press Enter to put north at the top.");
     }
 
-    @Override public int pad() { return PAD; }
+    @Override public int pad() {
+        return PAD;
+    }
 
-    @Override public Dimension getPreferredSize() { return new Dimension(SIZE + 2 * PAD, SIZE + 2 * PAD); }
+    @Override public Dimension getPreferredSize() {
+        return new Dimension(SIZE + 2 * PAD, SIZE + 2 * PAD);
+    }
 
-    private RoundRectangle2D disc() { return new RoundRectangle2D.Float(PAD, PAD, SIZE, SIZE, SIZE, SIZE); }
+    private RoundRectangle2D disc() {
+        return new RoundRectangle2D.Float(PAD, PAD, SIZE, SIZE, SIZE, SIZE);
+    }
 
     /** Only the disc itself takes clicks; its shadow lets them through to the map. */
-    @Override public boolean contains(int x, int y) { return disc().contains(x, y); }
+    @Override public boolean contains(int x, int y) {
+        return disc().contains(x, y);
+    }
 
     @Override protected void paintComponent(Graphics graphics) {
         Graphics2D g = Ui.smooth(graphics);

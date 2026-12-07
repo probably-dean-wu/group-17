@@ -1,9 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.data_access.GtfsRealtimeText.Block;
-import org.accessgraph.entity.ServiceAlert;
-import org.accessgraph.use_case.live_alerts.ServiceAlertDataAccessInterface;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,6 +19,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.accessgraph.data_access.GtfsRealtimeText.Block;
+import org.accessgraph.entity.ServiceAlert;
+import org.accessgraph.use_case.live_alerts.ServiceAlertDataAccessInterface;
 
 /**
  * Downloads the TTC's GTFS-Realtime subway alerts and turns the no-service alerts into

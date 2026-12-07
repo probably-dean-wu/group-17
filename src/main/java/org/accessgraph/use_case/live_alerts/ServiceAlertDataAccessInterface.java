@@ -1,9 +1,8 @@
 package org.accessgraph.use_case.live_alerts;
 
-import org.accessgraph.entity.ServiceAlert;
-
 import java.io.IOException;
 import java.util.List;
+import org.accessgraph.entity.ServiceAlert;
 
 /** Supplies the transit agency's published no-service notices. Implemented in the data access layer. */
 public interface ServiceAlertDataAccessInterface {

@@ -1,21 +1,20 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileController;
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileState;
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
-
-import javax.accessibility.AccessibleContext;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextArea;
 import java.awt.BorderLayout;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.util.List;
+import javax.accessibility.AccessibleContext;
+import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileController;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileState;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
 
 /** Lets the passenger choose and save their accessibility needs, and explains what they mean for routes. */
 public final class ProfilePanel extends JPanel {
@@ -28,7 +27,11 @@ public final class ProfilePanel extends JPanel {
     private final JTextArea wheelchairHint = Ui.prose();
     private ManageProfileState active;
 
-    /** @param maxTransfersLimit the largest transfer limit offered in the drop-down */
+    /**
+     * Creates the panel for editing the accessibility profile.
+     *
+     * @param maxTransfersLimit the largest transfer limit offered in the drop-down
+     */
     public ProfilePanel(ManageProfileController controller, ManageProfileViewModel viewModel,
                         int maxTransfersLimit) {
         super(new BorderLayout());
@@ -47,10 +50,11 @@ public final class ProfilePanel extends JPanel {
         save.addActionListener(event -> controller.save(wheelchair.isSelected(), stairs.isSelected(),
                 escalators.isSelected(), (Integer) transfers.getSelectedItem()));
 
-        Card needs = new Card();
+        final Card needs = new Card();
         wheelchairHint.setText("Wheelchair access excludes stairs and escalators.");
         JTextArea escalatorHint = Ui.prose();
-        escalatorHint.setText("Escalator preferences are saved. Station data cannot verify escalator access or avoidance.");
+        escalatorHint.setText("Escalator preferences are saved. "
+                + "Station data cannot verify escalator access or avoidance.");
         wheelchairHint.setFocusable(false);
         escalatorHint.setFocusable(false);
         wheelchair.getAccessibleContext().setAccessibleDescription(wheelchairHint.getText());
@@ -97,7 +101,9 @@ public final class ProfilePanel extends JPanel {
         show(viewModel.getState());
     }
 
-    public void focusFirstSetting() { wheelchair.requestFocusInWindow(); }
+    public void focusFirstSetting() {
+        wheelchair.requestFocusInWindow();
+    }
 
     private void show(ManageProfileState state) {
         if (!state.getError().isEmpty()) {
@@ -115,7 +121,9 @@ public final class ProfilePanel extends JPanel {
     }
 
     private void draftChanged() {
-        if (active == null) { return; }
+        if (active == null) {
+            return;
+        }
         boolean dirty = wheelchair.isSelected() != active.isWheelchairRequired()
                 || stairs.isSelected() != active.isStairsAllowed()
                 || escalators.isSelected() != active.isEscalatorsAllowed()
@@ -130,7 +138,9 @@ public final class ProfilePanel extends JPanel {
         message.getAccessibleContext().firePropertyChange(AccessibleContext.ACCESSIBLE_VISIBLE_DATA_PROPERTY,
                 previous, text);
         status.setVisible(!text.isEmpty());
-        if (!text.equals(previous)) { status.appear(); }
+        if (!text.equals(previous)) {
+            status.appear();
+        }
         revalidate();
     }
 

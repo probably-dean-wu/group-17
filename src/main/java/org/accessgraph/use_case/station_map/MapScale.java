@@ -25,6 +25,8 @@ public final class MapScale {
     }
 
     /**
+     * Chooses a round distance for the scale bar that fits in the given room.
+     *
      * @param metresPerPixel how much ground one pixel of the map covers
      * @param longestPixels  the longest the bar may be
      * @param miles          whether to measure in feet and miles instead of metres and kilometres
@@ -45,20 +47,32 @@ public final class MapScale {
         }
         double chosen = MILES[0];
         for (double candidate : MILES) {
-            if (candidate * METRES_PER_MILE <= most) { chosen = candidate; }
+            if (candidate * METRES_PER_MILE <= most) {
+                chosen = candidate;
+            }
         }
         String label = (chosen < 1 ? String.format(Locale.ROOT, "%s", chosen) : whole(chosen)) + " mi";
         return new MapScale(label, chosen * METRES_PER_MILE, chosen * METRES_PER_MILE / metresPerPixel);
     }
 
     /** Whether distances are usually given in miles where this locale is from. */
-    public static boolean usesMiles(Locale locale) { return MILE_COUNTRIES.contains(locale.getCountry()); }
+    public static boolean usesMiles(Locale locale) {
+        return MILE_COUNTRIES.contains(locale.getCountry());
+    }
 
     /** The distance in words, such as "500 m" or "2 km". */
-    public String getLabel() { return label; }
-    public double getMetres() { return metres; }
+    public String getLabel() {
+        return label;
+    }
+
+    public double getMetres() {
+        return metres;
+    }
+
     /** The length of the bar that stands for the distance. */
-    public double getPixels() { return pixels; }
+    public double getPixels() {
+        return pixels;
+    }
 
     /** The largest of 1, 2 or 5 times a power of ten that is no more than {@code most}, and at least 1. */
     private static double round(double most) {
@@ -67,5 +81,7 @@ public final class MapScale {
         return (leading >= 5 ? 5 : leading >= 2 ? 2 : 1) * power;
     }
 
-    private static String whole(double value) { return Long.toString(Math.round(value)); }
+    private static String whole(double value) {
+        return Long.toString(Math.round(value));
+    }
 }

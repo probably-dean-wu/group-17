@@ -10,6 +10,7 @@ public final class ManageProfileOutputData {
     private final int maxTransfers;
     private final boolean stepFreeRouting;
 
+    /** Creates the accessibility settings now in use, and whether routes are step-free. */
     public ManageProfileOutputData(boolean wheelchairRequired, boolean stairsAllowed, boolean escalatorsAllowed,
                                    int maxTransfers, boolean stepFreeRouting) {
         this.wheelchairRequired = wheelchairRequired;

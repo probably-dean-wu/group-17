@@ -1,19 +1,5 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JList;
-import javax.swing.JPopupMenu;
-import javax.swing.Popup;
-import javax.swing.PopupFactory;
-import javax.swing.SwingUtilities;
-import javax.swing.plaf.basic.BasicComboBoxUI;
-import javax.swing.plaf.basic.BasicComboPopup;
-import javax.swing.plaf.basic.BasicPopupMenuUI;
-import javax.swing.plaf.basic.ComboPopup;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
@@ -30,6 +16,20 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JList;
+import javax.swing.JPopupMenu;
+import javax.swing.Popup;
+import javax.swing.PopupFactory;
+import javax.swing.SwingUtilities;
+import javax.swing.plaf.basic.BasicComboBoxUI;
+import javax.swing.plaf.basic.BasicComboPopup;
+import javax.swing.plaf.basic.BasicPopupMenuUI;
+import javax.swing.plaf.basic.ComboPopup;
 
 /**
  * Draws a combo box as a pop-up button: its value with a pair of chevrons, and a rounded glass menu that
@@ -41,7 +41,9 @@ final class GlassCombo extends BasicComboBoxUI {
     private final boolean compact;
     private Anim.Value hover;
 
-    private GlassCombo(boolean compact) { this.compact = compact; }
+    private GlassCombo(boolean compact) {
+        this.compact = compact;
+    }
 
     /** A combo box that fills its row, with the value on the left. */
     static <T> JComboBox<T> wide(JComboBox<T> combo) {
@@ -65,14 +67,21 @@ final class GlassCombo extends BasicComboBoxUI {
         comboBox.setRenderer(new Item());
         comboBox.setMaximumRowCount(8);
         MouseAdapter pointer = new MouseAdapter() {
-            @Override public void mouseEntered(MouseEvent event) { hover.to(1); }
-            @Override public void mouseExited(MouseEvent event) { hover.to(0); }
+            @Override public void mouseEntered(MouseEvent event) {
+                hover.to(1);
+            }
+
+            @Override public void mouseExited(MouseEvent event) {
+                hover.to(0);
+            }
         };
         comboBox.addMouseListener(pointer);
         arrowButton.addMouseListener(pointer);
     }
 
-    @Override protected JButton createArrowButton() { return new Chevrons(); }
+    @Override protected JButton createArrowButton() {
+        return new Chevrons();
+    }
 
     @Override protected LayoutManager createLayoutManager() {
         return new ComboBoxLayoutManager() {
@@ -82,7 +91,9 @@ final class GlassCombo extends BasicComboBoxUI {
         };
     }
 
-    @Override protected ComboPopup createPopup() { return new Menu(comboBox, compact); }
+    @Override protected ComboPopup createPopup() {
+        return new Menu(comboBox, compact);
+    }
 
     @Override public Dimension getPreferredSize(JComponent component) {
         FontMetrics metrics = comboBox.getFontMetrics(comboBox.getFont());
@@ -93,7 +104,9 @@ final class GlassCombo extends BasicComboBoxUI {
         return new Dimension(widest + 8 + 6 + CHEVRONS + (compact ? 4 : 0), HEIGHT);
     }
 
-    @Override public Dimension getMinimumSize(JComponent component) { return new Dimension(60, HEIGHT); }
+    @Override public Dimension getMinimumSize(JComponent component) {
+        return new Dimension(60, HEIGHT);
+    }
 
     @Override public void paint(Graphics graphics, JComponent component) {
         Graphics2D g = Ui.smooth(graphics);
@@ -104,7 +117,9 @@ final class GlassCombo extends BasicComboBoxUI {
                 g.fill(new RoundRectangle2D.Float(0, 0, comboBox.getWidth(), comboBox.getHeight(), 20, 20));
             }
             Object value = comboBox.getSelectedItem();
-            if (value == null) { return; }
+            if (value == null) {
+                return;
+            }
             g.setFont(comboBox.getFont());
             g.setColor(comboBox.isEnabled() ? comboBox.getForeground() : Ui.OFF);
             FontMetrics metrics = g.getFontMetrics();
@@ -129,7 +144,7 @@ final class GlassCombo extends BasicComboBoxUI {
         }
 
         @Override protected void paintComponent(Graphics graphics) {
-            Graphics2D g = Ui.smooth(graphics);
+            final Graphics2D g = Ui.smooth(graphics);
             double x = getWidth() / 2.0 - 1;
             double y = getHeight() / 2.0;
             Path2D marks = new Path2D.Double();
@@ -256,7 +271,9 @@ final class GlassCombo extends BasicComboBoxUI {
             Container holder = getParent();
             Window window = SwingUtilities.getWindowAncestor(this);
             if (window == null || window == SwingUtilities.getWindowAncestor(comboBox)) {
-                if (holder instanceof JComponent) { ((JComponent) holder).setOpaque(false); }
+                if (holder instanceof JComponent) {
+                    ((JComponent) holder).setOpaque(false);
+                }
                 return true;
             }
             // The menu did not fit inside the main window, so it was given a small window of its own.
@@ -265,7 +282,9 @@ final class GlassCombo extends BasicComboBoxUI {
                 return false;
             }
             for (Container parent = holder; parent != null && parent != window; parent = parent.getParent()) {
-                if (parent instanceof JComponent) { ((JComponent) parent).setOpaque(false); }
+                if (parent instanceof JComponent) {
+                    ((JComponent) parent).setOpaque(false);
+                }
             }
             try {
                 window.setBackground(new Color(0, 0, 0, 0));
@@ -281,7 +300,9 @@ final class GlassCombo extends BasicComboBoxUI {
                 return;
             }
             Graphics2D moved = entrance.begin(graphics);
-            if (moved == null) { return; }
+            if (moved == null) {
+                return;
+            }
             try {
                 super.paint(moved);
             } finally {

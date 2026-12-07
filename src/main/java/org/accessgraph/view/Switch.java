@@ -1,7 +1,5 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.JCheckBox;
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -15,6 +13,8 @@ import java.awt.event.FocusEvent;
 import java.awt.geom.RoundRectangle2D;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
 
 /**
  * A check box drawn as a row with its label on the left and a sliding switch on the right. The knob moves
@@ -94,9 +94,11 @@ final class Switch extends JCheckBox {
                 y += LINE;
             }
 
-            if (!isEnabled()) { g.setComposite(AlphaComposite.SrcOver.derive(0.45f)); }
+            if (!isEnabled()) {
+                g.setComposite(AlphaComposite.SrcOver.derive(0.45f));
+            }
             double on = slide.get();
-            double pressed = isEnabled() ? squeeze.get() : 0;
+            final double pressed = isEnabled() ? squeeze.get() : 0;
             double left = getWidth() - insets.right - TRACK_WIDTH;
             double top = (getHeight() - TRACK_HEIGHT) / 2.0;
             RoundRectangle2D track = new RoundRectangle2D.Double(left, top, TRACK_WIDTH, TRACK_HEIGHT, TRACK_HEIGHT,

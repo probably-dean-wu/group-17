@@ -1,10 +1,9 @@
 package org.accessgraph.interface_adapter.manage_profile;
 
-import org.accessgraph.use_case.manage_profile.ManageProfileOutputBoundary;
-import org.accessgraph.use_case.manage_profile.ManageProfileOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.use_case.manage_profile.ManageProfileOutputBoundary;
+import org.accessgraph.use_case.manage_profile.ManageProfileOutputData;
 
 /** Formats the use case result into text for the view model. */
 public final class ManageProfilePresenter implements ManageProfileOutputBoundary {
@@ -39,7 +38,8 @@ public final class ManageProfilePresenter implements ManageProfileOutputBoundary
 
     private void show(ManageProfileOutputData data, String status, boolean needsConfirmation) {
         viewModel.setState(new ManageProfileState(data.isWheelchairRequired(), data.isStairsAllowed(),
-                data.isEscalatorsAllowed(), data.getMaxTransfers(), status, details(data), "", needsConfirmation, summary(data)));
+                data.isEscalatorsAllowed(), data.getMaxTransfers(), status, details(data), "", needsConfirmation,
+                summary(data)));
         viewModel.firePropertyChanged();
     }
 

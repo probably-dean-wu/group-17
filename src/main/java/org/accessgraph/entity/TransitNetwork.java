@@ -13,6 +13,7 @@ public final class TransitNetwork {
     private final Map<String, Station> stations = new LinkedHashMap<>();
     private final Map<String, List<Connection>> outgoing = new HashMap<>();
 
+    /** Creates a network of the given stations and the connections between them. */
     public TransitNetwork(Collection<Station> stations, Collection<Connection> connections) {
         for (Station station : stations) {
             this.stations.put(station.getId(), station);

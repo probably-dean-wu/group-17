@@ -1,13 +1,12 @@
 package org.accessgraph.interface_adapter;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.use_case.station_map.LocationGateway;
-import org.accessgraph.use_case.station_map.MapSession;
-
 import java.io.IOException;
 import java.time.Clock;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.use_case.station_map.LocationGateway;
+import org.accessgraph.use_case.station_map.MapSession;
 
 /** Translates what the system's location service reports into map-session updates. Call on the UI thread. */
 public final class LocationController {
@@ -27,6 +26,7 @@ public final class LocationController {
     private boolean started;
     private long generation;
 
+    /** Creates the controller that keeps the map's device position up to date. */
     public LocationController(MapSession session, LocationGateway locations, Clock clock, Executor dispatch,
                               Runnable mapChanged, Consumer<Status> showStatus) {
         this.session = session;
@@ -45,22 +45,30 @@ public final class LocationController {
         }
         session.centerOnNextFix();
         // Asking again from scratch makes the system look for the device afresh.
-        if (started) { locations.stop(); }
+        if (started) {
+            locations.stop();
+        }
         long current = ++generation;
         started = true;
         try {
             locations.start(new LocationGateway.Listener() {
                 @Override public void onPosition(GeoPosition fix) {
                     dispatch.execute(() -> {
-                        if (current != generation || !fix.isRecent(clock.instant())) { return; }
-                        if (session.accept(fix, clock.instant())) { mapChanged.run(); }
+                        if (current != generation || !fix.isRecent(clock.instant())) {
+                            return;
+                        }
+                        if (session.accept(fix, clock.instant())) {
+                            mapChanged.run();
+                        }
                         showStatus.accept(Status.SHARING);
                     });
                 }
 
                 @Override public void onFailure(LocationGateway.Failure failure) {
                     dispatch.execute(() -> {
-                        if (current == generation) { fail(failure); }
+                        if (current == generation) {
+                            fail(failure);
+                        }
                     });
                 }
             });
@@ -70,6 +78,7 @@ public final class LocationController {
         }
     }
 
+    /** Forgets the device position once it is too old to show, and says so. */
     public void expire() {
         if (session.expire(clock.instant())) {
             mapChanged.run();
@@ -77,7 +86,21 @@ public final class LocationController {
         }
     }
 
-    public void stop() { stop(Status.OFF); }
+    public void stop() {
+        stop(Status.OFF);
+    }
+
+    private void stop(Status status) {
+        generation++;
+        if (started) {
+            started = false;
+            locations.stop();
+        }
+        if (session.clearPosition()) {
+            mapChanged.run();
+        }
+        showStatus.accept(status);
+    }
 
     private void fail(LocationGateway.Failure failure) {
         switch (failure) {
@@ -88,18 +111,10 @@ public final class LocationController {
                 stop(Status.ERROR);
                 break;
             default:
-                if (session.clearPosition()) { mapChanged.run(); }
+                if (session.clearPosition()) {
+                    mapChanged.run();
+                }
                 showStatus.accept(Status.UNAVAILABLE);
         }
-    }
-
-    private void stop(Status status) {
-        generation++;
-        if (started) {
-            started = false;
-            locations.stop();
-        }
-        if (session.clearPosition()) { mapChanged.run(); }
-        showStatus.accept(status);
     }
 }

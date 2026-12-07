@@ -6,11 +6,19 @@ import org.accessgraph.use_case.find_station.FindStationInputBoundary;
 public final class FindStationController {
     private final FindStationInputBoundary findStation;
 
-    public FindStationController(FindStationInputBoundary findStation) { this.findStation = findStation; }
+    public FindStationController(FindStationInputBoundary findStation) {
+        this.findStation = findStation;
+    }
 
-    public void search(String query) { findStation.search(query); }
+    public void search(String query) {
+        findStation.search(query);
+    }
 
-    public void choose(String stationId) { findStation.choose(stationId); }
+    public void choose(String stationId) {
+        findStation.choose(stationId);
+    }
 
-    public void dismiss() { findStation.dismiss(); }
+    public void dismiss() {
+        findStation.dismiss();
+    }
 }

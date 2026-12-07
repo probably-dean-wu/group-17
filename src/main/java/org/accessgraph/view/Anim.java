@@ -1,12 +1,12 @@
 package org.accessgraph.view;
 
-import javax.swing.JComponent;
-import javax.swing.Timer;
 import java.awt.AlphaComposite;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GraphicsEnvironment;
 import java.util.function.DoubleConsumer;
+import javax.swing.JComponent;
+import javax.swing.Timer;
 
 /**
  * Short animations that can be interrupted at any time. With no display, or when the system property
@@ -29,7 +29,9 @@ final class Anim {
     private static final int FRAME_MILLIS = 12;
     private final Timer timer;
 
-    private Anim(Timer timer) { this.timer = timer; }
+    private Anim(Timer timer) {
+        this.timer = timer;
+    }
 
     static boolean enabled() {
         return !GraphicsEnvironment.isHeadless() && !Boolean.getBoolean("accessgraph.reduceMotion");
@@ -47,9 +49,13 @@ final class Anim {
         timer.setInitialDelay(delay);
         timer.addActionListener(event -> {
             long now = System.nanoTime();
-            if (start[0] == 0) { start[0] = now; }
+            if (start[0] == 0) {
+                start[0] = now;
+            }
             double progress = Math.min(1, (now - start[0]) / 1e6 / millis);
-            if (progress >= 1) { timer.stop(); }
+            if (progress >= 1) {
+                timer.stop();
+            }
             frame.accept(ease.at(progress));
         });
         timer.start();
@@ -59,13 +65,21 @@ final class Anim {
     /** A repeating tick for continuous motion. It never starts when motion is reduced. */
     static Timer loop(int millis, Runnable tick) {
         Timer timer = new Timer(millis, event -> tick.run()) {
-            @Override public void start() { if (enabled()) { super.start(); } }
+            @Override public void start() {
+                if (enabled()) {
+                    super.start();
+                }
+            }
         };
         timer.setCoalesce(true);
         return timer;
     }
 
-    void stop() { if (timer != null) { timer.stop(); } }
+    void stop() {
+        if (timer != null) {
+            timer.stop();
+        }
+    }
 
     /** A number that glides to each new target and repaints its owner while it moves. */
     static final class Value {
@@ -84,19 +98,30 @@ final class Anim {
             target = initial;
         }
 
-        double get() { return value; }
-        double target() { return target; }
+        double get() {
+            return value;
+        }
+
+        double target() {
+            return target;
+        }
 
         void jump(double next) {
-            if (running != null) { running.stop(); }
+            if (running != null) {
+                running.stop();
+            }
             value = next;
             target = next;
             owner.repaint();
         }
 
         void to(double next) {
-            if (next == target) { return; }
-            if (running != null) { running.stop(); }
+            if (next == target) {
+                return;
+            }
+            if (running != null) {
+                running.stop();
+            }
             double from = value;
             target = next;
             running = run(0, millis, ease, progress -> {
@@ -126,11 +151,15 @@ final class Anim {
             this.originY = originY;
         }
 
-        Entrance(JComponent owner) { this(owner, 0.94, 0.5, 0.5); }
+        Entrance(JComponent owner) {
+            this(owner, 0.94, 0.5, 0.5);
+        }
 
         /** Starts {@code dx}, {@code dy} pixels away from the resting position. */
         void play(int delay, int millis, double dx, double dy) {
-            if (running != null) { running.stop(); }
+            if (running != null) {
+                running.stop();
+            }
             this.dx = dx;
             this.dy = dy;
             running = run(delay, millis, LINEAR, value -> {
@@ -149,23 +178,31 @@ final class Anim {
 
         /** Stops any entrance under way and shows the component where it rests. */
         void settle() {
-            if (running != null) { running.stop(); }
+            if (running != null) {
+                running.stop();
+            }
             progress = 1;
             owner.repaint();
         }
 
-                boolean resting() { return progress >= 1 && nudge == 0; }
+        boolean resting() {
+            return progress >= 1 && nudge == 0;
+        }
 
         /** Graphics moved to where the component appears right now, or null while it is still invisible. */
         Graphics2D begin(Graphics graphics) {
             double opacity = Math.min(1, progress * 2.2);
-            if (opacity <= 0) { return null; }
+            if (opacity <= 0) {
+                return null;
+            }
             double moved = SPRING.at(progress);
             double scale = fromScale + (1 - fromScale) * moved;
             double pivotX = owner.getWidth() * originX;
             double pivotY = owner.getHeight() * originY;
             Graphics2D g = (Graphics2D) graphics.create();
-            if (opacity < 1) { g.setComposite(AlphaComposite.SrcOver.derive((float) opacity)); }
+            if (opacity < 1) {
+                g.setComposite(AlphaComposite.SrcOver.derive((float) opacity));
+            }
             g.translate(pivotX + (1 - moved) * dx + nudge, pivotY + (1 - moved) * dy);
             g.scale(scale, scale);
             g.translate(-pivotX, -pivotY);

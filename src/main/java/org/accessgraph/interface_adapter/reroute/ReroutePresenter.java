@@ -1,12 +1,11 @@
 package org.accessgraph.interface_adapter.reroute;
 
-import org.accessgraph.use_case.reroute.DisruptedConnection;
-import org.accessgraph.use_case.reroute.RerouteOutputBoundary;
-import org.accessgraph.use_case.reroute.RerouteOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import org.accessgraph.use_case.reroute.DisruptedConnection;
+import org.accessgraph.use_case.reroute.RerouteOutputBoundary;
+import org.accessgraph.use_case.reroute.RerouteOutputData;
 
 /** Formats the result of a disruption or a restore into text for the view model. */
 public final class ReroutePresenter implements RerouteOutputBoundary {

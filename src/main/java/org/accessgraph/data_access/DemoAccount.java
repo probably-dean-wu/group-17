@@ -1,8 +1,7 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.use_case.sign_in.Authenticator;
-
 import java.util.Arrays;
+import org.accessgraph.use_case.sign_in.Authenticator;
 
 /** Public credentials for the local demo account. */
 public final class DemoAccount implements Authenticator {

@@ -1,10 +1,9 @@
 package org.accessgraph.interface_adapter.plan_route;
 
-import org.accessgraph.use_case.plan_route.PlanRouteOutputBoundary;
-import org.accessgraph.use_case.plan_route.PlanRouteOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.use_case.plan_route.PlanRouteOutputBoundary;
+import org.accessgraph.use_case.plan_route.PlanRouteOutputData;
 
 /** Formats the use case result into text for the view model. */
 public final class PlanRoutePresenter implements PlanRouteOutputBoundary {

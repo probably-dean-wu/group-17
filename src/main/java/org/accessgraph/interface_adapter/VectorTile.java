@@ -17,10 +17,14 @@ public final class VectorTile {
     private static final Layer NOTHING = new Layer(4096, List.of());
     private final Map<String, Layer> layers;
 
-    public VectorTile(Map<String, Layer> layers) { this.layers = Map.copyOf(layers); }
+    public VectorTile(Map<String, Layer> layers) {
+        this.layers = Map.copyOf(layers);
+    }
 
     /** The layer with this name, or an empty layer when the tile has none. */
-    public Layer layer(String name) { return layers.getOrDefault(name, NOTHING); }
+    public Layer layer(String name) {
+        return layers.getOrDefault(name, NOTHING);
+    }
 
     /** One kind of map content, such as water, roads or place names. */
     public static final class Layer {
@@ -41,6 +45,7 @@ public final class VectorTile {
         public final int[][] parts;
         private final Map<String, Object> tags;
 
+        /** Creates a feature of the given type, with its attributes and parts. */
         public Feature(int type, Map<String, Object> tags, int[][] parts) {
             this.type = type;
             this.tags = tags;

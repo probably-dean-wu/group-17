@@ -10,6 +10,14 @@ public final class PlanRouteInteractor implements PlanRouteInputBoundary {
     private final TransitRouteSearch search;
     private final PlanRouteOutputBoundary presenter;
 
+    /**
+     * Creates the interactor that plans accessible routes.
+     *
+     * @param networkAccess where the transit network is read from
+     * @param profileAccess where the passenger's accessibility profile is read from
+     * @param routeFinder   the search used to find a route through the network
+     * @param presenter     receives the route found, or the reason none was found
+     */
     public PlanRouteInteractor(TransitNetworkDataAccessInterface networkAccess,
                                ProfileDataAccessInterface profileAccess,
                                RouteFinder routeFinder,

@@ -9,6 +9,7 @@ public final class Connection {
     private final String line;
     private final int minutes;
 
+    /** Creates a connection between two stations on one line, taking the given number of minutes. */
     public Connection(String fromId, String toId, String line, int minutes) {
         if (minutes < 0) {
             throw new IllegalArgumentException("Travel time cannot be negative.");

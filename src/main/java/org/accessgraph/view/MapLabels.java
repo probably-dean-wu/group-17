@@ -1,8 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.VectorTile;
-import org.accessgraph.use_case.station_map.MapViewport;
-
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -31,6 +28,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.accessgraph.interface_adapter.VectorTile;
+import org.accessgraph.use_case.station_map.MapViewport;
 
 /**
  * Draws names over the map: towns and districts, streets, water, and a small coloured disc with a name for
@@ -96,16 +95,22 @@ final class MapLabels {
     private final Map<Mark, Sprite> discs = new EnumMap<>(Mark.class);
     private boolean landmarks = true;
 
-    MapLabels(DrawnTiles tiles) { this.tiles = tiles; }
+    MapLabels(DrawnTiles tiles) {
+        this.tiles = tiles;
+    }
 
     /** Shows or leaves out the landmarks, for a map that is about something else, such as the subway lines. */
-    void setLandmarks(boolean shown) { landmarks = shown; }
+    void setLandmarks(boolean shown) {
+        landmarks = shown;
+    }
 
     /** The names in one square of map data. */
     static final class Sheet {
         final Label[] labels;
 
-        Sheet(Label[] labels) { this.labels = labels; }
+        Sheet(Label[] labels) {
+            this.labels = labels;
+        }
     }
 
     /** One name, where it belongs on the map, and the zoom levels between which it is shown. */
@@ -132,7 +137,7 @@ final class MapLabels {
         private final List<Sprite> sprites = new ArrayList<>(1);
 
         Label(int kind, String text, double x, double y, double[] line, double from, double to, int weight,
-              Mark mark) {
+                Mark mark) {
             this.kind = kind;
             this.text = text;
             this.x = x;
@@ -146,7 +151,9 @@ final class MapLabels {
 
         /** Breaks the name into lines and measures them, the first time it is needed. */
         private void measure() {
-            if (lines != null) { return; }
+            if (lines != null) {
+                return;
+            }
             Font font = FONTS[kind];
             lines = wrap(kind == DISTRICT || kind == REGION ? text.toUpperCase(Locale.ROOT) : text, font, WRAP[kind]);
             widths = new float[lines.length];
@@ -168,7 +175,9 @@ final class MapLabels {
         private Sprite nearest(MapStyle style, double scale, int align) {
             for (int index = sprites.size() - 1; index >= 0; index--) {
                 Sprite made = sprites.get(index);
-                if (made.style == style && made.scale == scale && made.align == align) { return made; }
+                if (made.style == style && made.scale == scale && made.align == align) {
+                    return made;
+                }
             }
             return null;
         }
@@ -194,7 +203,9 @@ final class MapLabels {
                     return made;
                 }
             }
-            if (!make) { return null; }
+            if (!make) {
+                return null;
+            }
             double boxWidth = width + 2 * PAD;
             double boxHeight = height + 2 * PAD;
             double cos = Math.abs(Math.cos(angle));
@@ -245,7 +256,9 @@ final class MapLabels {
                 g.dispose();
             }
             Sprite sprite = new Sprite(image, spanX, spanY, style, scale, align, angle);
-            if (sprites.size() >= SPRITES_KEPT) { sprites.remove(0); }
+            if (sprites.size() >= SPRITES_KEPT) {
+                sprites.remove(0);
+            }
             sprites.add(sprite);
             return sprite;
         }
@@ -262,7 +275,7 @@ final class MapLabels {
         final double angle;
 
         Sprite(BufferedImage image, double width, double height, MapStyle style, double scale, int align,
-               double angle) {
+                double angle) {
             this.image = image;
             this.width = width;
             this.height = height;
@@ -302,7 +315,9 @@ final class MapLabels {
         private final Map<String, List<double[]>> names = new HashMap<>();
 
         void add(double left, double top, double right, double bottom) {
-            if (count + 4 > boxes.length) { boxes = java.util.Arrays.copyOf(boxes, boxes.length * 2); }
+            if (count + 4 > boxes.length) {
+                boxes = java.util.Arrays.copyOf(boxes, boxes.length * 2);
+            }
             boxes[count++] = left;
             boxes[count++] = top;
             boxes[count++] = right;
@@ -322,7 +337,9 @@ final class MapLabels {
         /** Whether the same name already stands within {@code apart} of this point. */
         boolean repeats(String name, double x, double y, double apart) {
             for (double[] point : names.getOrDefault(name, List.of())) {
-                if (Math.hypot(point[0] - x, point[1] - y) < apart) { return true; }
+                if (Math.hypot(point[0] - x, point[1] - y) < apart) {
+                    return true;
+                }
             }
             return false;
         }
@@ -356,7 +373,9 @@ final class MapLabels {
         }
         int px = feature.parts[0][0];
         int py = feature.parts[0][1];
-        if (px < 0 || py < 0 || px >= extent || py >= extent) { return null; }
+        if (px < 0 || py < 0 || px >= extent || py >= extent) {
+            return null;
+        }
         return new double[]{(x + px / (double) extent) / across, (y + py / (double) extent) / across};
     }
 
@@ -364,11 +383,18 @@ final class MapLabels {
         for (VectorTile.Feature feature : layer.features) {
             String name = feature.text("name");
             double[] at = point(feature, layer.extent, x, y, across);
-            if (at == null || name.isEmpty()) { continue; }
+            if (at == null || name.isEmpty()) {
+                continue;
+            }
             int rank = (int) feature.number("rank", 50);
             switch (feature.text("class")) {
-                case "country": add(labels, REGION, name, at, 1, 5.5, 60 + rank, null); break;
-                case "state": case "province": add(labels, REGION, name, at, 4, 8.5, 80 + rank, null); break;
+                case "country":
+                    add(labels, REGION, name, at, 1, 5.5, 60 + rank, null);
+                    break;
+                case "state":
+                case "province":
+                    add(labels, REGION, name, at, 4, 8.5, 80 + rank, null);
+                    break;
                 case "city":
                     // The few largest cities are set larger than the rest.
                     if (rank <= 4) {
@@ -377,11 +403,22 @@ final class MapLabels {
                         add(labels, TOWN, name, at, 6, 13.6, 90 + rank, null);
                     }
                     break;
-                case "town": add(labels, TOWN, name, at, 9, 14.6, 100 + rank, null); break;
-                case "village": add(labels, TOWN, name, at, 11.5, 15.6, 150 + rank, null); break;
-                case "borough": case "suburb": add(labels, DISTRICT, name, at, 11, 15.2, 380 + rank, null); break;
-                case "quarter": add(labels, DISTRICT, name, at, 12.5, 16.2, 400 + rank, null); break;
-                case "neighbourhood": add(labels, DISTRICT, name, at, 13.6, 17.2, 420 + rank, null); break;
+                case "town":
+                    add(labels, TOWN, name, at, 9, 14.6, 100 + rank, null);
+                    break;
+                case "village":
+                    add(labels, TOWN, name, at, 11.5, 15.6, 150 + rank, null);
+                    break;
+                case "borough":
+                case "suburb":
+                    add(labels, DISTRICT, name, at, 11, 15.2, 380 + rank, null);
+                    break;
+                case "quarter":
+                    add(labels, DISTRICT, name, at, 12.5, 16.2, 400 + rank, null);
+                    break;
+                case "neighbourhood":
+                    add(labels, DISTRICT, name, at, 13.6, 17.2, 420 + rank, null);
+                    break;
                 default:
             }
         }
@@ -395,20 +432,36 @@ final class MapLabels {
         for (VectorTile.Feature feature : layer.features) {
             String name = feature.text("name");
             double[] at = point(feature, layer.extent, x, y, across);
-            if (at == null || name.isEmpty()) { continue; }
+            if (at == null || name.isEmpty()) {
+                continue;
+            }
             String sort = feature.text("subclass");
             int rank = (int) feature.number("rank", 30);
             switch (feature.text("class")) {
                 case "railway":
-                    if (sort.equals("station") || sort.equals("halt")) { add(labels, name, at, 13, 300, rank, Mark.RAIL); }
+                    if (sort.equals("station") || sort.equals("halt")) {
+                        add(labels, name, at, 13, 300, rank, Mark.RAIL);
+                    }
                     break;
                 case "hospital":
-                    if (sort.equals("hospital")) { add(labels, name, at, 13.5, 310, rank, Mark.HEALTH); }
+                    if (sort.equals("hospital")) {
+                        add(labels, name, at, 13.5, 310, rank, Mark.HEALTH);
+                    }
                     break;
-                case "stadium": add(labels, name, at, 13.5, 320, rank, Mark.SIGHT); break;
-                case "zoo": case "aquarium": case "castle": add(labels, name, at, 13.5, 325, rank, Mark.SIGHT); break;
-                case "museum": add(labels, name, at, 14.5, 330, rank, Mark.MUSEUM); break;
-                case "attraction": add(labels, name, at, rank <= 3 ? 14.5 : 16, 340, rank, Mark.SIGHT); break;
+                case "stadium":
+                    add(labels, name, at, 13.5, 320, rank, Mark.SIGHT);
+                    break;
+                case "zoo":
+                case "aquarium":
+                case "castle":
+                    add(labels, name, at, 13.5, 325, rank, Mark.SIGHT);
+                    break;
+                case "museum":
+                    add(labels, name, at, 14.5, 330, rank, Mark.MUSEUM);
+                    break;
+                case "attraction":
+                    add(labels, name, at, rank <= 3 ? 14.5 : 16, 340, rank, Mark.SIGHT);
+                    break;
                 case "college":
                     add(labels, name, at, sort.equals("university") ? 14.5 : 15.5, 350, rank, Mark.CAMPUS);
                     break;
@@ -419,17 +472,32 @@ final class MapLabels {
                         add(labels, name, at, 16.5, 640, rank, Mark.CIVIC);
                     }
                     break;
-                case "park": add(labels, name, at, rank <= 2 ? 13.5 : rank <= 6 ? 15 : 16.5, 500, rank, Mark.PARK); break;
+                case "park":
+                    add(labels, name, at, rank <= 2 ? 13.5 : rank <= 6 ? 15 : 16.5, 500, rank, Mark.PARK);
+                    break;
                 case "shop":
-                    if (sort.equals("mall")) { add(labels, name, at, 15, 520, rank, Mark.SHOPS); }
+                    if (sort.equals("mall")) {
+                        add(labels, name, at, 15, 520, rank, Mark.SHOPS);
+                    }
                     break;
-                case "theatre": case "cinema": add(labels, name, at, 16, 600, rank, Mark.SIGHT); break;
+                case "theatre":
+                case "cinema":
+                    add(labels, name, at, 16, 600, rank, Mark.SIGHT);
+                    break;
                 case "library":
-                    if (sort.equals("library")) { add(labels, name, at, 16, 610, rank, Mark.LIBRARY); }
+                    if (sort.equals("library")) {
+                        add(labels, name, at, 16, 610, rank, Mark.LIBRARY);
+                    }
                     break;
-                case "school": add(labels, name, at, 16.5, 620, rank, Mark.CAMPUS); break;
-                case "art_gallery": add(labels, name, at, 16.8, 630, rank, Mark.MUSEUM); break;
-                case "monument": add(labels, name, at, 16.8, 650, rank, Mark.SIGHT); break;
+                case "school":
+                    add(labels, name, at, 16.5, 620, rank, Mark.CAMPUS);
+                    break;
+                case "art_gallery":
+                    add(labels, name, at, 16.8, 630, rank, Mark.MUSEUM);
+                    break;
+                case "monument":
+                    add(labels, name, at, 16.8, 650, rank, Mark.SIGHT);
+                    break;
                 default:
             }
         }
@@ -439,9 +507,13 @@ final class MapLabels {
         for (VectorTile.Feature feature : layer.features) {
             String name = feature.text("name");
             double[] at = point(feature, layer.extent, x, y, across);
-            if (at == null || name.isEmpty()) { continue; }
+            if (at == null || name.isEmpty()) {
+                continue;
+            }
             // Airfields with an airline code are airports; the rest are heliports and private strips.
-            if (feature.text("iata").isEmpty()) { continue; }
+            if (feature.text("iata").isEmpty()) {
+                continue;
+            }
             boolean large = feature.text("class").equals("international");
             add(labels, name, at, large ? 9 : 10.5, 290, large ? 0 : 5, Mark.AIRPORT);
         }
@@ -449,35 +521,64 @@ final class MapLabels {
 
     private static void streets(VectorTile.Layer layer, int x, int y, double across, List<Label> labels) {
         for (VectorTile.Feature feature : layer.features) {
-            if (feature.type != VectorTile.LINE) { continue; }
+            if (feature.type != VectorTile.LINE) {
+                continue;
+            }
             double from;
             int weight;
             switch (feature.text("class")) {
-                case "motorway": from = 11.5; weight = 1000; break;
-                case "trunk": from = 11.5; weight = 1010; break;
-                case "primary": from = 13; weight = 1020; break;
-                case "secondary": from = 13.5; weight = 1030; break;
-                case "tertiary": from = 14.5; weight = 1040; break;
-                case "minor": from = 15.5; weight = 1050; break;
-                case "service": from = 17.5; weight = 1060; break;
+                case "motorway":
+                    from = 11.5;
+                    weight = 1000;
+                    break;
+                case "trunk":
+                    from = 11.5;
+                    weight = 1010;
+                    break;
+                case "primary":
+                    from = 13;
+                    weight = 1020;
+                    break;
+                case "secondary":
+                    from = 13.5;
+                    weight = 1030;
+                    break;
+                case "tertiary":
+                    from = 14.5;
+                    weight = 1040;
+                    break;
+                case "minor":
+                    from = 15.5;
+                    weight = 1050;
+                    break;
+                case "service":
+                    from = 17.5;
+                    weight = 1060;
+                    break;
                 default: continue;
             }
             String name = feature.text("name");
             String number = feature.text("ref");
             for (int[] part : feature.parts) {
-                if (part.length < 4) { continue; }
+                if (part.length < 4) {
+                    continue;
+                }
                 double[] line = new double[part.length];
                 double length = 0;
                 for (int index = 0; index < part.length; index += 2) {
                     line[index] = (x + part[index] / (double) layer.extent) / across;
                     line[index + 1] = (y + part[index + 1] / (double) layer.extent) / across;
-                    if (index > 0) { length += Math.hypot(part[index] - part[index - 2], part[index + 1] - part[index - 1]); }
+                    if (index > 0) {
+                        length += Math.hypot(part[index] - part[index - 2], part[index + 1] - part[index - 1]);
+                    }
                 }
                 if (!name.isEmpty() && length >= 40) {
                     labels.add(new Label(STREET, name, 0, 0, line, from, 99, weight, null));
                 }
                 // A numbered highway carries its number on a small plate, halfway along the line.
-                if (number.isEmpty() || number.length() > 5 || weight > 1020) { continue; }
+                if (number.isEmpty() || number.length() > 5 || weight > 1020) {
+                    continue;
+                }
                 double half = length / 2;
                 for (int index = 2; index < part.length; index += 2) {
                     double step = Math.hypot(part[index] - part[index - 2], part[index + 1] - part[index - 1]);
@@ -503,7 +604,9 @@ final class MapLabels {
         for (VectorTile.Feature feature : layer.features) {
             String name = feature.text("name");
             double[] at = point(feature, layer.extent, x, y, across);
-            if (at == null || name.isEmpty()) { continue; }
+            if (at == null || name.isEmpty()) {
+                continue;
+            }
             add(labels, WATER, name, at, zoom <= 12 ? 0 : 16.5, 99, 1500, null);
         }
     }
@@ -537,7 +640,9 @@ final class MapLabels {
             for (Label label : sheet.labels) {
                 float alpha = (float) Math.max(0, Math.min(1, Math.min((zoom - label.from) / FADE,
                         (label.to - zoom) / FADE)));
-                if (alpha <= 0 || (!landmarks && label.kind == LANDMARK)) { continue; }
+                if (alpha <= 0 || (!landmarks && label.kind == LANDMARK)) {
+                    continue;
+                }
                 if (label.line != null) {
                     along(label, view, world, alpha, spots);
                     continue;
@@ -551,10 +656,14 @@ final class MapLabels {
         }
         spots.sort(Comparator.comparingInt(spot -> spot.label.weight));
         Taken taken = new Taken();
-        for (Rectangle box : reserved) { taken.add(box.x, box.y, box.x + box.width, box.y + box.height); }
+        for (Rectangle box : reserved) {
+            taken.add(box.x, box.y, box.x + box.width, box.y + box.height);
+        }
         List<Spot> placed = new ArrayList<>();
         for (Spot spot : spots) {
-            if (place(spot, taken)) { placed.add(spot); }
+            if (place(spot, taken)) {
+                placed.add(spot);
+            }
         }
 
         boolean waiting = false;
@@ -567,7 +676,9 @@ final class MapLabels {
                 for (Spot spot : placed) {
                     int kind = spot.label.kind;
                     int belongs = kind == STREET ? 0 : kind == LANDMARK ? 3 : kind == CITY || kind == TOWN ? 2 : 1;
-                    if (belongs != layer) { continue; }
+                    if (belongs != layer) {
+                        continue;
+                    }
                     Sprite name = spot.label.sprite(style, scale, spot.align, spot.angle,
                             System.nanoTime() < deadline);
                     double turn = 0;
@@ -576,10 +687,14 @@ final class MapLabels {
                         // While the map is turning, a street's name is needed at a new slant on every frame.
                         // Until its sharp picture is made, the picture for another slant is turned to fit.
                         name = spot.label.nearest(style, scale, spot.align);
-                        if (name == null) { continue; }
+                        if (name == null) {
+                            continue;
+                        }
                         turn = spot.angle - name.angle;
                     }
-                    if (kind == LANDMARK) { stamp(g, disc(spot.label.mark, style, scale), spot.x, spot.y, spot.alpha); }
+                    if (kind == LANDMARK) {
+                        stamp(g, disc(spot.label.mark, style, scale), spot.x, spot.y, spot.alpha);
+                    }
                     if (turn == 0) {
                         stamp(g, name, spot.textX, spot.textY, spot.alpha);
                     } else {
@@ -623,13 +738,17 @@ final class MapLabels {
                         Sheet sheet = tiles.names(zoom - up, x >> up, y >> up);
                         known = sheet != null;
                         seen.put(key, known);
-                        if (sheet != null) { found.add(sheet); }
+                        if (sheet != null) {
+                            found.add(sheet);
+                        }
                         if (sheet == null && up == 0 && zoom != drawnFrom && (x + 1) * size > reachLeft
                                 && x * size < reachRight && (y + 1) * size > reachTop && y * size < reachBottom) {
                             tiles.fetchNames(zoom, x, y);
                         }
                     }
-                    if (known) { break; }
+                    if (known) {
+                        break;
+                    }
                 }
             }
         }
@@ -652,13 +771,17 @@ final class MapLabels {
                     line[2 * index + 1] * world - view.getTop());
             xs[index] = at.x;
             ys[index] = at.y;
-            if (index > 0) { reach[index] = reach[index - 1] + Math.hypot(xs[index] - xs[index - 1], ys[index] - ys[index - 1]); }
+            if (index > 0) {
+                reach[index] = reach[index - 1] + Math.hypot(xs[index] - xs[index - 1], ys[index] - ys[index - 1]);
+            }
             visible |= xs[index] > -MARGIN && ys[index] > -MARGIN && xs[index] < view.getWidth() + MARGIN
                     && ys[index] < view.getHeight() + MARGIN;
         }
         double length = reach[points - 1];
         label.measure();
-        if (length < label.width + 16 || (!visible && length < 2 * MARGIN)) { return; }
+        if (length < label.width + 16 || (!visible && length < 2 * MARGIN)) {
+            return;
+        }
         int repeats = Math.max(1, (int) Math.round(length / STREET_EVERY));
         double[] start = new double[2];
         double[] end = new double[2];
@@ -672,9 +795,15 @@ final class MapLabels {
                 continue;
             }
             // A name set straight across a sharp bend would leave the street, so it is not put there.
-            if (Math.hypot(end[0] - start[0], end[1] - start[1]) < 0.92 * label.width) { continue; }
+            if (Math.hypot(end[0] - start[0], end[1] - start[1]) < 0.92 * label.width) {
+                continue;
+            }
             double angle = Math.atan2(end[1] - start[1], end[0] - start[0]);
-            if (angle > Math.PI / 2) { angle -= Math.PI; } else if (angle < -Math.PI / 2) { angle += Math.PI; }
+            if (angle > Math.PI / 2) {
+                angle -= Math.PI;
+            } else if (angle < -Math.PI / 2) {
+                angle += Math.PI;
+            }
             // Whole degrees, so that the name's picture is not made again for every tiny change of slant.
             spots.add(new Spot(label, x, y, Math.toRadians(Math.round(Math.toDegrees(angle))), alpha));
         }
@@ -683,7 +812,9 @@ final class MapLabels {
     /** The point a given distance along a line. */
     private static void at(double[] xs, double[] ys, double[] reach, double distance, double[] point) {
         int index = 1;
-        while (index < reach.length - 1 && reach[index] < distance) { index++; }
+        while (index < reach.length - 1 && reach[index] < distance) {
+            index++;
+        }
         double span = reach[index] - reach[index - 1];
         double part = span <= 0 ? 0 : Math.max(0, Math.min(1, (distance - reach[index - 1]) / span));
         point[0] = xs[index - 1] + (xs[index] - xs[index - 1]) * part;
@@ -698,7 +829,9 @@ final class MapLabels {
         double halfWidth = label.width / 2.0;
         double halfHeight = label.height / 2.0;
         if (label.kind == STREET) {
-            if (taken.repeats(label.text, spot.x, spot.y, SAME_NAME_APART)) { return false; }
+            if (taken.repeats(label.text, spot.x, spot.y, SAME_NAME_APART)) {
+                return false;
+            }
             // A slanted name is fenced in by a row of small squares, which hug it far closer than one box.
             int squares = Math.max(1, (int) Math.ceil(label.width / label.height));
             double cos = Math.cos(spot.angle);
@@ -710,7 +843,9 @@ final class MapLabels {
                     double x = spot.x + cos * along;
                     double y = spot.y + sin * along;
                     if (pass == 0) {
-                        if (!taken.free(x - half, y - half, x + half, y + half)) { return false; }
+                        if (!taken.free(x - half, y - half, x + half, y + half)) {
+                            return false;
+                        }
                     } else {
                         taken.add(x - half, y - half, x + half, y + half);
                     }
@@ -719,7 +854,9 @@ final class MapLabels {
             taken.name(label.text, spot.x, spot.y);
             return true;
         }
-        if (taken.repeats(label.text, spot.x, spot.y, SAME_NAME_APART)) { return false; }
+        if (taken.repeats(label.text, spot.x, spot.y, SAME_NAME_APART)) {
+            return false;
+        }
         if (label.kind != LANDMARK) {
             // A town's name may step aside for something in its way; lesser names are simply left out.
             double stepX = halfWidth + 24;
@@ -758,7 +895,9 @@ final class MapLabels {
             double top = side[1] - halfHeight - room / 2;
             double right = side[0] + halfWidth + room;
             double bottom = side[1] + halfHeight + room / 2;
-            if (!taken.free(left, top, right, bottom)) { continue; }
+            if (!taken.free(left, top, right, bottom)) {
+                continue;
+            }
             taken.add(left, top, right, bottom);
             taken.add(spot.x - disc - room, spot.y - disc - room, spot.x + disc + room, spot.y + disc + room);
             taken.name(label.text, spot.x, spot.y);
@@ -776,8 +915,11 @@ final class MapLabels {
         Point2D corner = frame.transform(new Point2D.Double(x - sprite.width / 2, y - sprite.height / 2), null);
         Graphics2D direct = (Graphics2D) g.create();
         try {
-            direct.setTransform(AffineTransform.getTranslateInstance(Math.round(corner.getX()), Math.round(corner.getY())));
-            if (alpha < 1) { direct.setComposite(AlphaComposite.SrcOver.derive(alpha)); }
+            direct.setTransform(AffineTransform.getTranslateInstance(Math.round(corner.getX()),
+                    Math.round(corner.getY())));
+            if (alpha < 1) {
+                direct.setComposite(AlphaComposite.SrcOver.derive(alpha));
+            }
             direct.drawImage(sprite.image, 0, 0, null);
         } finally {
             direct.dispose();
@@ -792,7 +934,9 @@ final class MapLabels {
             direct.setTransform(AffineTransform.getTranslateInstance(middle.getX(), middle.getY()));
             direct.rotate(turn);
             direct.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            if (alpha < 1) { direct.setComposite(AlphaComposite.SrcOver.derive(alpha)); }
+            if (alpha < 1) {
+                direct.setComposite(AlphaComposite.SrcOver.derive(alpha));
+            }
             direct.drawImage(sprite.image, -sprite.image.getWidth() / 2, -sprite.image.getHeight() / 2, null);
         } finally {
             direct.dispose();
@@ -802,7 +946,9 @@ final class MapLabels {
     /** The disc for one kind of landmark: a coloured circle with a white picture, ringed to lift it off the map. */
     private Sprite disc(Mark mark, MapStyle style, double scale) {
         Sprite sprite = discs.get(mark);
-        if (sprite != null && sprite.style == style && sprite.scale == scale) { return sprite; }
+        if (sprite != null && sprite.style == style && sprite.scale == scale) {
+            return sprite;
+        }
         double size = 2 * DISC + 6;
         BufferedImage image = new BufferedImage((int) Math.ceil(size * scale) + 1, (int) Math.ceil(size * scale) + 1,
                 BufferedImage.TYPE_INT_ARGB_PRE);
@@ -842,7 +988,9 @@ final class MapLabels {
 
     /** Breaks a long name at spaces into at most three lines. */
     private static String[] wrap(String text, Font font, double limit) {
-        if (limit <= 0 || wide(text, font) <= limit) { return new String[]{text}; }
+        if (limit <= 0 || wide(text, font) <= limit) {
+            return new String[]{text};
+        }
         List<String> lines = new ArrayList<>();
         StringBuilder line = new StringBuilder();
         for (String word : text.split(" ")) {
@@ -850,7 +998,9 @@ final class MapLabels {
                 lines.add(line.toString());
                 line.setLength(0);
             }
-            if (line.length() > 0) { line.append(' '); }
+            if (line.length() > 0) {
+                line.append(' ');
+            }
             line.append(word);
         }
         lines.add(line.toString());
@@ -930,7 +1080,9 @@ final class MapLabels {
     private static Path2D polygon(double... points) {
         Path2D.Double path = new Path2D.Double();
         path.moveTo(points[0], points[1]);
-        for (int index = 2; index < points.length; index += 2) { path.lineTo(points[index], points[index + 1]); }
+        for (int index = 2; index < points.length; index += 2) {
+            path.lineTo(points[index], points[index + 1]);
+        }
         path.closePath();
         return path;
     }

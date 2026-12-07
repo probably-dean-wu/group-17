@@ -22,8 +22,13 @@ abstract class Painted extends JComponent {
     @Override public AccessibleContext getAccessibleContext() {
         if (accessibleContext == null) {
             accessibleContext = new AccessibleJComponent() {
-                @Override public AccessibleRole getAccessibleRole() { return role; }
-                @Override public String getAccessibleName() { return described(); }
+                @Override public AccessibleRole getAccessibleRole() {
+                    return role;
+                }
+
+                @Override public String getAccessibleName() {
+                    return described();
+                }
             };
         }
         return accessibleContext;

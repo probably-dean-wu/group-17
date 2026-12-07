@@ -1,16 +1,15 @@
 package org.accessgraph.interface_adapter.street_route;
 
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
-import org.accessgraph.use_case.street_route.StreetRouteOutputBoundary;
-import org.accessgraph.use_case.street_route.StreetRouteOutputData;
-import org.accessgraph.use_case.street_route.TravelMode;
-
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
+import org.accessgraph.use_case.street_route.StreetRouteOutputBoundary;
+import org.accessgraph.use_case.street_route.StreetRouteOutputData;
+import org.accessgraph.use_case.street_route.TravelMode;
 
 /**
  * Words a walking or driving route for the route planner. It writes to the planner's own view model, so the
@@ -38,7 +37,8 @@ public final class StreetRoutePresenter implements StreetRouteOutputBoundary {
     public void prepareSuccessView(StreetRouteOutputData data) {
         boolean walking = data.getMode() == TravelMode.WALK;
         long minutes = Math.max(1, Math.round(data.getSeconds() / 60));
-        String summary = "About " + minutes + " min · " + distance(data.getMetres()) + (walking ? " on foot" : " by car");
+        final String summary = "About " + minutes + " min · " + distance(data.getMetres()) + (walking ? " on foot"
+                : " by car");
         List<String> steps = new ArrayList<>();
         steps.add((walking ? "Walk from " : "Drive from ") + data.getOriginName());
         steps.add("Arrive at " + data.getDestinationName());
@@ -75,7 +75,9 @@ public final class StreetRoutePresenter implements StreetRouteOutputBoundary {
 
     /** Short distances in metres to the nearest ten, longer ones in kilometres to one decimal place. */
     private static String distance(double metres) {
-        if (metres < 1000) { return Math.max(10, Math.round(metres / 10) * 10) + " m"; }
+        if (metres < 1000) {
+            return Math.max(10, Math.round(metres / 10) * 10) + " m";
+        }
         return String.format(Locale.ROOT, "%.1f km", metres / 1000);
     }
 }

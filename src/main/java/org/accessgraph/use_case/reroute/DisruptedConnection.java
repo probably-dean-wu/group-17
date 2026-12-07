@@ -1,10 +1,9 @@
 package org.accessgraph.use_case.reroute;
 
-import org.accessgraph.entity.Disruption;
-import org.accessgraph.entity.TransitNetwork;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.entity.Disruption;
+import org.accessgraph.entity.TransitNetwork;
 
 /**
  * A disruption as plain data the presenter can format: its type, its line, the two stations it lies
@@ -19,6 +18,7 @@ public final class DisruptedConnection {
     private final String otherStationName;
     private final boolean live;
 
+    /** Creates a disrupted connection as it is shown to the passenger, with both stations' names. */
     public DisruptedConnection(String typeLabel, String line, String stationId, String stationName,
                                String otherStationId, String otherStationName, boolean live) {
         this.typeLabel = typeLabel;

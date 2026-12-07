@@ -16,14 +16,22 @@ final class Card extends Stack {
     private final Skin skin = new Skin();
 
     /** {@code inset} is the space between the card's edge and its contents. */
-    Card(int gap, int inset) { super(gap, PAD + inset, PAD + inset, PAD + inset, PAD + inset); }
+    Card(int gap, int inset) {
+        super(gap, PAD + inset, PAD + inset, PAD + inset, PAD + inset);
+    }
 
-    Card() { this(0, 0); }
+    Card() {
+        this(0, 0);
+    }
 
-    @Override public int pad() { return PAD; }
+    @Override public int pad() {
+        return PAD;
+    }
 
     /** Makes the card appear again, to show that its contents have just changed. */
-    void appear() { entrance.play(0, 480, 0, 0); }
+    void appear() {
+        entrance.play(0, 480, 0, 0);
+    }
 
     @Override public void paint(Graphics graphics) {
         if (entrance.resting()) {
@@ -31,7 +39,9 @@ final class Card extends Stack {
             return;
         }
         Graphics2D moved = entrance.begin(graphics);
-        if (moved == null) { return; }
+        if (moved == null) {
+            return;
+        }
         try {
             super.paint(moved);
         } finally {

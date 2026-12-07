@@ -1,7 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.VectorTile;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -9,6 +7,7 @@ import java.awt.RenderingHints;
 import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
 import java.util.function.Predicate;
+import org.accessgraph.interface_adapter.VectorTile;
 
 /**
  * Draws the ground of the map (land, water, green space, buildings and roads) for one tile from raw map data.
@@ -112,17 +111,23 @@ final class TilePainter {
         Path2D[] lines = new Path2D[ROADS.length];
         Path2D[] ramps = new Path2D[ROADS.length];
         for (int kind = 0; kind < ROADS.length; kind++) {
-            if (zoom < FROM_ZOOM[kind]) { continue; }
+            if (zoom < FROM_ZOOM[kind]) {
+                continue;
+            }
             String name = ROADS[kind];
             Predicate<VectorTile.Feature> here = feature -> is(feature, "class", name)
                     && is(feature, "brunnel", "bridge") == bridges;
-            lines[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp", 0) == 0));
-            ramps[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp", 0) != 0));
+            lines[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp",
+                    0) == 0));
+            ramps[kind] = shapes("transportation", VectorTile.LINE, here.and(feature -> feature.number("ramp",
+                    0) != 0));
         }
         for (int pass = 0; pass < 2; pass++) {
             boolean surface = pass == 1;
             for (int kind = 0; kind < ROADS.length; kind++) {
-                if (lines[kind] == null) { continue; }
+                if (lines[kind] == null) {
+                    continue;
+                }
                 boolean fast = kind >= 5;
                 g.setColor(surface ? (fast ? style.highway : style.road)
                         : fast ? style.highwayEdge : kind >= 3 ? style.mainRoadEdge : style.roadEdge);
@@ -130,7 +135,8 @@ final class TilePainter {
                 double edge = surface ? 0 : 2 * Math.max(0.6, Math.min(1.1, width * 0.28)) * pixels / 256.0;
                 g.setStroke(new BasicStroke((float) (width + edge), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                 g.draw(lines[kind]);
-                g.setStroke(new BasicStroke((float) (width * 0.62 + edge), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.setStroke(new BasicStroke((float) (width * 0.62 + edge), BasicStroke.CAP_ROUND,
+                        BasicStroke.JOIN_ROUND));
                 g.draw(ramps[kind]);
             }
         }
@@ -175,7 +181,9 @@ final class TilePainter {
         // Anything wholly outside this tile, allowing for the width of a line, need not be drawn.
         double margin = size * 0.25;
         for (VectorTile.Feature feature : layer.features) {
-            if (feature.type != type || !wanted.test(feature)) { continue; }
+            if (feature.type != type || !wanted.test(feature)) {
+                continue;
+            }
             for (int[] part : feature.parts) {
                 if (part.length < (type == VectorTile.AREA ? 6 : 4) || outside(part, left, top, size, margin)) {
                     continue;
@@ -184,7 +192,9 @@ final class TilePainter {
                 for (int index = 2; index < part.length; index += 2) {
                     path.lineTo((part[index] - left) * scale, (part[index + 1] - top) * scale);
                 }
-                if (type == VectorTile.AREA) { path.closePath(); }
+                if (type == VectorTile.AREA) {
+                    path.closePath();
+                }
             }
         }
         return path;
@@ -207,7 +217,9 @@ final class TilePainter {
     private static boolean is(VectorTile.Feature feature, String key, String... values) {
         String actual = feature.text(key);
         for (String value : values) {
-            if (value.equals(actual)) { return true; }
+            if (value.equals(actual)) {
+                return true;
+            }
         }
         return false;
     }

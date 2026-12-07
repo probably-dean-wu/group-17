@@ -1,8 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.TileGateway;
-
-
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.HashSet;
@@ -13,6 +10,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.LinkedBlockingDeque;
+import org.accessgraph.interface_adapter.TileGateway;
 
 /**
  * Keeps recently shown tiles in memory as pictures and prepares missing ones in the background, newest view
@@ -66,22 +64,36 @@ final class TileLoader {
         }
     }
 
-    static long key(int zoom, int x, int y) { return (long) zoom << 40 | (long) x << 20 | y; }
+    static long key(int zoom, int x, int y) {
+        return (long) zoom << 40 | (long) x << 20 | y;
+    }
 
-    BufferedImage get(int zoom, int x, int y) { return memory.get(key(zoom, x, y)); }
+    BufferedImage get(int zoom, int x, int y) {
+        return memory.get(key(zoom, x, y));
+    }
 
     /** Replaces the tiles on screen, most important first. Tiles that scrolled away are not prepared. */
     void want(List<Long> keys) {
         wanted = Set.copyOf(keys);
         for (int index = keys.size() - 1; index >= 0; index--) {
             long key = keys.get(index);
-            if (!memory.containsKey(key) && !failed.contains(key) && queued.add(key)) { pending.offerFirst(key); }
+            if (!memory.containsKey(key) && !failed.contains(key) && queued.add(key)) {
+                pending.offerFirst(key);
+            }
         }
     }
 
-    boolean isLoading() { return queued.stream().anyMatch(wanted::contains); }
-    boolean hasFailures() { return failed.stream().anyMatch(wanted::contains); }
-    void retry() { failed.clear(); }
+    boolean isLoading() {
+        return queued.stream().anyMatch(wanted::contains);
+    }
+
+    boolean hasFailures() {
+        return failed.stream().anyMatch(wanted::contains);
+    }
+
+    void retry() {
+        failed.clear();
+    }
 
     void cancel() {
         wanted = Set.of();
@@ -123,7 +135,11 @@ final class TileLoader {
                     pending.offerFirst(key);
                     return;
                 }
-                if (loaded != null) { memory.put(key, loaded); } else { failed.add(key); }
+                if (loaded != null) {
+                    memory.put(key, loaded);
+                } else {
+                    failed.add(key);
+                }
                 queued.remove(key);
                 changed.run();
             });
@@ -138,7 +154,9 @@ final class TileLoader {
         int width = image.getWidth();
         int height = image.getHeight();
         int[] pixels = image.getRGB(0, 0, width, height, null, 0, width);
-        for (int index = 0; index < pixels.length; index++) { pixels[index] = calm(pixels[index]); }
+        for (int index = 0; index < pixels.length; index++) {
+            pixels[index] = calm(pixels[index]);
+        }
         // The pixels go in through setRGB, which leaves the copy eligible for fast drawing.
         BufferedImage copy = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         copy.setRGB(0, 0, width, height, pixels, 0, width);

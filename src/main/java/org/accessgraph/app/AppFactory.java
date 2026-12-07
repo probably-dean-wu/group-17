@@ -250,12 +250,6 @@ public final class AppFactory {
 
             profileController.load();
 
-            profileViewModel.addPropertyChangeListener(event -> {
-                if (profileViewModel.getState().getError().isEmpty()) {
-                    savedController.refreshLoadedTrip();
-                }
-            });
-
             TransitNetwork network = networkAccess.getNetwork();
             return new Journeys(tabs, transitLines(network), new StationSearch.Ends() {
                 @Override public boolean reaches(String stationId) { return network.hasStation(stationId); }

@@ -1,9 +1,8 @@
 package org.accessgraph.interface_adapter.reroute;
 
+import java.time.Clock;
 import org.accessgraph.use_case.live_alerts.LiveAlertsInputBoundary;
 import org.accessgraph.use_case.live_alerts.LiveAlertsInputData;
-
-import java.time.Clock;
 
 /**
  * Starts the live-alerts use case with the journey the passenger last searched for and the current
@@ -14,6 +13,7 @@ public final class LiveAlertsController {
     private final JourneyRecorder journeys;
     private final Clock clock;
 
+    /** Creates the controller that loads and clears the TTC's live alerts. */
     public LiveAlertsController(LiveAlertsInputBoundary interactor, JourneyRecorder journeys, Clock clock) {
         this.interactor = interactor;
         this.journeys = journeys;

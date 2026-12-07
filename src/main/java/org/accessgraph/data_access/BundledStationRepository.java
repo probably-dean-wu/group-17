@@ -1,24 +1,26 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.Station;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.accessgraph.entity.Station;
 
 /** Loads the independently verified snapshot; GTFS's parent wheelchair flag is not used as evidence. */
 public final class BundledStationRepository {
+    /** Reads the TTC stations and their accessibility from the catalogue bundled with the app. */
     public List<Station> load() throws IOException {
         InputStream stream = getClass().getResourceAsStream("/data/ttc-stations.tsv");
-        if (stream == null) { throw new IOException("The bundled TTC station catalogue is missing."); }
+        if (stream == null) {
+            throw new IOException("The bundled TTC station catalogue is missing.");
+        }
         List<Station> stations = new ArrayList<>();
         Set<String> ids = new HashSet<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
@@ -29,7 +31,9 @@ public final class BundledStationRepository {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] values = line.split("\t", -1);
-                if (values.length != 7) { throw new IOException("Invalid station catalogue row."); }
+                if (values.length != 7) {
+                    throw new IOException("Invalid station catalogue row.");
+                }
                 URI source = URI.create(values[5]);
                 if (!"https".equals(source.getScheme()) || !"www.ttc.ca".equals(source.getHost())
                         || !source.getPath().startsWith("/subway-stations/") || !ids.add(values[0])) {
@@ -42,7 +46,9 @@ public final class BundledStationRepository {
         } catch (IllegalArgumentException | java.time.DateTimeException exception) {
             throw new IOException("The bundled TTC station catalogue could not be read.", exception);
         }
-        if (stations.isEmpty()) { throw new IOException("The bundled TTC station catalogue is empty."); }
+        if (stations.isEmpty()) {
+            throw new IOException("The bundled TTC station catalogue is empty.");
+        }
         return List.copyOf(stations);
     }
 }

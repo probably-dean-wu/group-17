@@ -9,6 +9,7 @@ public final class Route {
     private final int totalMinutes;
     private final int transfers;
 
+    /** Creates a route through the given stations, with the line used for each leg between them. */
     public Route(List<Station> stations, List<String> legLines, int totalMinutes, int transfers) {
         if (stations.isEmpty() || legLines.size() != stations.size() - 1) {
             throw new IllegalArgumentException("A route needs one line per leg between its stations.");
