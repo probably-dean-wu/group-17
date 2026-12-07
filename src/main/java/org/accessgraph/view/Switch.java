@@ -94,7 +94,9 @@ final class Switch extends JCheckBox {
                 y += LINE;
             }
 
-            if (!isEnabled()) { g.setComposite(AlphaComposite.SrcOver.derive(0.45f)); }
+            if (!isEnabled()) {
+                g.setComposite(AlphaComposite.SrcOver.derive(0.45f));
+            }
             double on = slide.get();
             double pressed = isEnabled() ? squeeze.get() : 0;
             double left = getWidth() - insets.right - TRACK_WIDTH;

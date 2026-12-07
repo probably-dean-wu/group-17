@@ -55,7 +55,9 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
         URI uri = URI.create(service.toString().replaceAll("/+$", "") + "/" + profile + places
                 + "?overview=full&geometries=polyline6&steps=false&alternatives=false");
         long wait = lastRequest + millisBetweenRequests - System.currentTimeMillis();
-        if (wait > 0) { Thread.sleep(wait); }
+        if (wait > 0) {
+            Thread.sleep(wait);
+        }
         lastRequest = System.currentTimeMillis();
         HttpResponse<String> response;
         try {
@@ -107,7 +109,9 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
                 int shift = 0;
                 int piece;
                 do {
-                    if (index >= packed.length()) { return; }
+                    if (index >= packed.length()) {
+                        return;
+                    }
                     piece = packed.charAt(index++) - 63;
                     value |= (long) (piece & 0x1F) << shift;
                     shift += 5;
@@ -123,7 +127,9 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
 
     /** Undoes the escaping of a piece of text taken from between quotes in JSON. */
     private static String unescape(String text) {
-        if (text.indexOf('\\') < 0) { return text; }
+        if (text.indexOf('\\') < 0) {
+            return text;
+        }
         StringBuilder plain = new StringBuilder();
         for (int index = 0; index < text.length(); index++) {
             char letter = text.charAt(index);

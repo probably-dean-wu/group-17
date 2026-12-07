@@ -18,9 +18,13 @@ public final class StreetRouteController {
         this.background = background;
     }
 
-    public void walk(String originId, String destinationId) { execute(originId, destinationId, TravelMode.WALK); }
+    public void walk(String originId, String destinationId) {
+        execute(originId, destinationId, TravelMode.WALK);
+    }
 
-    public void drive(String originId, String destinationId) { execute(originId, destinationId, TravelMode.DRIVE); }
+    public void drive(String originId, String destinationId) {
+        execute(originId, destinationId, TravelMode.DRIVE);
+    }
 
     public void execute(String originId, String destinationId, TravelMode mode) {
         background.execute(() -> interactor.execute(new StreetRouteInputData(originId, destinationId, mode)));

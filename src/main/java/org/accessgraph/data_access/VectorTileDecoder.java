@@ -61,7 +61,9 @@ final class VectorTileDecoder {
         }
         // Features refer to the names and values by position, and those lists may follow the features.
         List<VectorTile.Feature> decoded = new ArrayList<>(features.size());
-        for (Reader feature : features) { decoded.add(readFeature(feature, keys, values)); }
+        for (Reader feature : features) {
+            decoded.add(readFeature(feature, keys, values));
+        }
         layers.put(name, new VectorTile.Layer(extent, decoded));
     }
 
@@ -95,7 +97,9 @@ final class VectorTileDecoder {
                     while (pairs.more()) {
                         int name = (int) pairs.varint();
                         int value = (int) pairs.varint();
-                        if (name < keys.size() && value < values.size()) { tags.put(keys.get(name), values.get(value)); }
+                        if (name < keys.size() && value < values.size()) {
+                            tags.put(keys.get(name), values.get(value));
+                        }
                     }
                     break;
                 case 3: type = (int) feature.varint(); break;
@@ -103,7 +107,9 @@ final class VectorTileDecoder {
                 default: feature.skip(key & 7);
             }
         }
-        if (shape != null) { parts = readShape(shape, type); }
+        if (shape != null) {
+            parts = readShape(shape, type);
+        }
         return new VectorTile.Feature(type, tags, parts);
     }
 
@@ -121,7 +127,9 @@ final class VectorTileDecoder {
             int command = (int) shape.varint();
             int count = command >>> 3;
             int kind = command & 7;
-            if (kind != MOVE_TO && kind != LINE_TO) { continue; }
+            if (kind != MOVE_TO && kind != LINE_TO) {
+                continue;
+            }
             for (int index = 0; index < count; index++) {
                 // Each move starts a new line or ring. The points of a point set stay together in one run.
                 if (kind == MOVE_TO && type != VectorTile.POINT && length > 0) {
@@ -130,16 +138,22 @@ final class VectorTileDecoder {
                 }
                 x += (int) unzigzag(shape.varint());
                 y += (int) unzigzag(shape.varint());
-                if (length + 2 > run.length) { run = Arrays.copyOf(run, run.length * 2); }
+                if (length + 2 > run.length) {
+                    run = Arrays.copyOf(run, run.length * 2);
+                }
                 run[length++] = x;
                 run[length++] = y;
             }
         }
-        if (length > 0) { parts.add(Arrays.copyOf(run, length)); }
+        if (length > 0) {
+            parts.add(Arrays.copyOf(run, length));
+        }
         return parts.toArray(new int[0][]);
     }
 
-    private static long unzigzag(long encoded) { return (encoded >>> 1) ^ -(encoded & 1); }
+    private static long unzigzag(long encoded) {
+        return (encoded >>> 1) ^ -(encoded & 1);
+    }
 
     /** A cursor over one message. */
     private static final class Reader {
@@ -153,32 +167,46 @@ final class VectorTileDecoder {
             this.end = end;
         }
 
-        boolean more() { return position < end; }
+        boolean more() {
+            return position < end;
+        }
 
-        int key() { return (int) varint(); }
+        int key() {
+            return (int) varint();
+        }
 
         long varint() {
             long value = 0;
             for (int shift = 0; shift < 64; shift += 7) {
-                if (position >= end) { throw new IndexOutOfBoundsException("Number cut short."); }
+                if (position >= end) {
+                    throw new IndexOutOfBoundsException("Number cut short.");
+                }
                 byte next = bytes[position++];
                 value |= (long) (next & 0x7F) << shift;
-                if (next >= 0) { return value; }
+                if (next >= 0) {
+                    return value;
+                }
             }
             throw new IllegalArgumentException("Number too long.");
         }
 
         long fixed(int size) {
-            if (position + size > end) { throw new IndexOutOfBoundsException("Number cut short."); }
+            if (position + size > end) {
+                throw new IndexOutOfBoundsException("Number cut short.");
+            }
             long value = 0;
-            for (int index = 0; index < size; index++) { value |= (long) (bytes[position++] & 0xFF) << (8 * index); }
+            for (int index = 0; index < size; index++) {
+                value |= (long) (bytes[position++] & 0xFF) << (8 * index);
+            }
             return value;
         }
 
         /** The nested message that starts here. */
         Reader message() {
             int length = (int) varint();
-            if (length < 0 || position + length > end) { throw new IndexOutOfBoundsException("Message cut short."); }
+            if (length < 0 || position + length > end) {
+                throw new IndexOutOfBoundsException("Message cut short.");
+            }
             Reader inner = new Reader(bytes, position, position + length);
             position += length;
             return inner;

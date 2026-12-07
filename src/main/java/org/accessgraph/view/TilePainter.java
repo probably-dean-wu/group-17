@@ -111,7 +111,9 @@ final class TilePainter {
         Path2D[] lines = new Path2D[ROADS.length];
         Path2D[] ramps = new Path2D[ROADS.length];
         for (int kind = 0; kind < ROADS.length; kind++) {
-            if (zoom < FROM_ZOOM[kind]) { continue; }
+            if (zoom < FROM_ZOOM[kind]) {
+                continue;
+            }
             String name = ROADS[kind];
             Predicate<VectorTile.Feature> here = feature -> is(feature, "class", name)
                     && is(feature, "brunnel", "bridge") == bridges;
@@ -121,7 +123,9 @@ final class TilePainter {
         for (int pass = 0; pass < 2; pass++) {
             boolean surface = pass == 1;
             for (int kind = 0; kind < ROADS.length; kind++) {
-                if (lines[kind] == null) { continue; }
+                if (lines[kind] == null) {
+                    continue;
+                }
                 boolean fast = kind >= 5;
                 g.setColor(surface ? (fast ? style.highway : style.road)
                         : fast ? style.highwayEdge : kind >= 3 ? style.mainRoadEdge : style.roadEdge);
@@ -174,7 +178,9 @@ final class TilePainter {
         // Anything wholly outside this tile, allowing for the width of a line, need not be drawn.
         double margin = size * 0.25;
         for (VectorTile.Feature feature : layer.features) {
-            if (feature.type != type || !wanted.test(feature)) { continue; }
+            if (feature.type != type || !wanted.test(feature)) {
+                continue;
+            }
             for (int[] part : feature.parts) {
                 if (part.length < (type == VectorTile.AREA ? 6 : 4) || outside(part, left, top, size, margin)) {
                     continue;
@@ -183,7 +189,9 @@ final class TilePainter {
                 for (int index = 2; index < part.length; index += 2) {
                     path.lineTo((part[index] - left) * scale, (part[index + 1] - top) * scale);
                 }
-                if (type == VectorTile.AREA) { path.closePath(); }
+                if (type == VectorTile.AREA) {
+                    path.closePath();
+                }
             }
         }
         return path;
@@ -206,7 +214,9 @@ final class TilePainter {
     private static boolean is(VectorTile.Feature feature, String key, String... values) {
         String actual = feature.text(key);
         for (String value : values) {
-            if (value.equals(actual)) { return true; }
+            if (value.equals(actual)) {
+                return true;
+            }
         }
         return false;
     }

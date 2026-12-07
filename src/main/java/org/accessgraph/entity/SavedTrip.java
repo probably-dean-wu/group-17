@@ -35,9 +35,19 @@ public final class SavedTrip {
         return value.trim();
     }
 
-    public String getId() { return id; }
-    public String getName() { return name; }
-    public String getOriginId() { return originId; }
-    public String getDestinationId() { return destinationId; }
-    public RouteSnapshot getPreviousRoute() { return previousRoute; }
+    public String getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+    public String getOriginId() {
+        return originId;
+    }
+    public String getDestinationId() {
+        return destinationId;
+    }
+    public RouteSnapshot getPreviousRoute() {
+        return previousRoute;
+    }
 }

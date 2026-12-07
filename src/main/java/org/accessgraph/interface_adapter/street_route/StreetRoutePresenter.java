@@ -74,7 +74,9 @@ public final class StreetRoutePresenter implements StreetRouteOutputBoundary {
 
     /** Short distances in metres to the nearest ten, longer ones in kilometres to one decimal place. */
     private static String distance(double metres) {
-        if (metres < 1000) { return Math.max(10, Math.round(metres / 10) * 10) + " m"; }
+        if (metres < 1000) {
+            return Math.max(10, Math.round(metres / 10) * 10) + " m";
+        }
         return String.format(Locale.ROOT, "%.1f km", metres / 1000);
     }
 }

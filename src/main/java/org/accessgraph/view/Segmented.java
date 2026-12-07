@@ -51,7 +51,9 @@ final class Segmented extends JPanel {
         segments.add(segment);
         group.add(segment);
         add(segment);
-        if (index == 0) { segment.setSelected(true); }
+        if (index == 0) {
+            segment.setSelected(true);
+        }
         revalidate();
     }
 
@@ -76,10 +78,14 @@ final class Segmented extends JPanel {
         repaint();
     }
 
-    @Override public Dimension getPreferredSize() { return new Dimension(0, HEADROOM + TRACK); }
+    @Override public Dimension getPreferredSize() {
+        return new Dimension(0, HEADROOM + TRACK);
+    }
 
     @Override public void doLayout() {
-        if (segments.isEmpty()) { return; }
+        if (segments.isEmpty()) {
+            return;
+        }
         double each = (getWidth() - 2 * INSET) / (double) segments.size();
         for (int index = 0; index < segments.size(); index++) {
             int left = INSET + (int) Math.round(index * each);
@@ -89,7 +95,9 @@ final class Segmented extends JPanel {
     }
 
     @Override protected void paintComponent(Graphics graphics) {
-        if (segments.isEmpty()) { return; }
+        if (segments.isEmpty()) {
+            return;
+        }
         Graphics2D g = Ui.smooth(graphics);
         try {
             RoundRectangle2D track = new RoundRectangle2D.Float(0, HEADROOM, getWidth(), TRACK, TRACK, TRACK);
@@ -120,7 +128,9 @@ final class Segmented extends JPanel {
         try {
             for (Segment segment : segments) {
                 double size = segment.badge == null ? 0 : segment.pop.get();
-                if (size <= 0) { continue; }
+                if (size <= 0) {
+                    continue;
+                }
                 g.setFont(Ui.font(11, true));
                 FontMetrics metrics = g.getFontMetrics();
                 double width = Math.max(16, metrics.stringWidth(segment.badge) + 8) * size;

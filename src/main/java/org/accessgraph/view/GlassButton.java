@@ -125,9 +125,13 @@ final class GlassButton extends JButton implements Glass.Padded {
         return arrow;
     }
 
-    void enter(int delay, double dx, double dy) { entrance.play(delay, 620, dx, dy); }
+    void enter(int delay, double dx, double dy) {
+        entrance.play(delay, 620, dx, dy);
+    }
 
-    @Override public int pad() { return pad; }
+    @Override public int pad() {
+        return pad;
+    }
 
     /** Less room around the capsule, for a small button set inside another control. */
     GlassButton padding(int pixels) {
@@ -136,22 +140,30 @@ final class GlassButton extends JButton implements Glass.Padded {
     }
 
     @Override public Dimension getPreferredSize() {
-        if (isPreferredSizeSet()) { return super.getPreferredSize(); }
+        if (isPreferredSizeSet()) {
+            return super.getPreferredSize();
+        }
         FontMetrics metrics = getFontMetrics(getFont());
         int content = metrics.stringWidth(getText()) + (glyph == null ? 0 : 20);
         int width = kind == Kind.BARE || symbolOnly ? height : content + 2 * kind.inset;
         return new Dimension(width + 2 * pad, height + 2 * pad);
     }
 
-    @Override public Dimension getMinimumSize() { return getPreferredSize(); }
-    @Override public Dimension getMaximumSize() { return getPreferredSize(); }
+    @Override public Dimension getMinimumSize() {
+        return getPreferredSize();
+    }
+    @Override public Dimension getMaximumSize() {
+        return getPreferredSize();
+    }
 
     private RoundRectangle2D shape() {
         int tall = getHeight() - 2 * pad;
         return new RoundRectangle2D.Float(pad, pad, getWidth() - 2 * pad, tall, tall, tall);
     }
 
-    @Override public boolean contains(int x, int y) { return shape().contains(x, y); }
+    @Override public boolean contains(int x, int y) {
+        return shape().contains(x, y);
+    }
 
     @Override public void paint(Graphics graphics) {
         if (entrance.resting()) {
@@ -159,7 +171,9 @@ final class GlassButton extends JButton implements Glass.Padded {
             return;
         }
         Graphics2D moved = entrance.begin(graphics);
-        if (moved == null) { return; }
+        if (moved == null) {
+            return;
+        }
         try {
             super.paint(moved);
         } finally {
@@ -178,7 +192,9 @@ final class GlassButton extends JButton implements Glass.Padded {
             g.translate(getWidth() / 2.0, getHeight() / 2.0 - over * (kind == Kind.BARE ? 0 : 1));
             g.scale(1 + grow, 1 + grow);
             g.translate(-getWidth() / 2.0, -getHeight() / 2.0);
-            if (!isEnabled()) { g.setComposite(AlphaComposite.SrcOver.derive(0.5f)); }
+            if (!isEnabled()) {
+                g.setComposite(AlphaComposite.SrcOver.derive(0.5f));
+            }
             switch (kind) {
                 case TINT: paintTint(g, shape, over, down); break;
                 case GLASS: paintGlass(g, shape, over, down); break;
@@ -233,7 +249,9 @@ final class GlassButton extends JButton implements Glass.Padded {
     }
 
     private void paintBare(Graphics2D g, RoundRectangle2D shape, float over, float down) {
-        if (over <= 0 || !isEnabled()) { return; }
+        if (over <= 0 || !isEnabled()) {
+            return;
+        }
         g.setColor(Glass.raised(0.7f * over + 0.2f * down));
         g.fill(Glass.inset(shape, 4));
     }
@@ -254,7 +272,9 @@ final class GlassButton extends JButton implements Glass.Padded {
             double y = shape.getCenterY();
             g.setStroke(new BasicStroke(1.9f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.draw(new Line2D.Double(x - 6.5, y, x + 6.5, y));
-            if ("+".equals(getText())) { g.draw(new Line2D.Double(x, y - 6.5, x, y + 6.5)); }
+            if ("+".equals(getText())) {
+                g.draw(new Line2D.Double(x, y - 6.5, x, y + 6.5));
+            }
             return;
         }
         FontMetrics metrics = g.getFontMetrics();

@@ -17,13 +17,17 @@ public final class SystemAppearance implements AppearanceGateway {
     @Override
     public boolean prefersDark() {
         String chosen = System.getProperty("accessgraph.appearance", "").toLowerCase(Locale.ROOT);
-        if (chosen.equals("dark") || chosen.equals("light")) { return chosen.equals("dark"); }
+        if (chosen.equals("dark") || chosen.equals("light")) {
+            return chosen.equals("dark");
+        }
         String system = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
         try {
             if (system.contains("win")) {
                 return windowsSaysDark(ask("reg", "query", WINDOWS_KEY, "/v", "AppsUseLightTheme"));
             }
-            if (system.contains("mac")) { return macSaysDark(ask("defaults", "read", "-g", "AppleInterfaceStyle")); }
+            if (system.contains("mac")) {
+                return macSaysDark(ask("defaults", "read", "-g", "AppleInterfaceStyle"));
+            }
         } catch (IOException exception) {
             // Not knowing is treated as light, the appearance every system starts with.
         } catch (InterruptedException exception) {
@@ -38,13 +42,17 @@ public final class SystemAppearance implements AppearanceGateway {
     }
 
     /** macOS answers "Dark" in dark mode, and has no such setting at all in light mode. */
-    static boolean macSaysDark(String answer) { return answer.trim().equalsIgnoreCase("Dark"); }
+    static boolean macSaysDark(String answer) {
+        return answer.trim().equalsIgnoreCase("Dark");
+    }
 
     private static String ask(String... command) throws IOException, InterruptedException {
         Process process = new ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start();
         process.getOutputStream().close();
         String answer = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-        if (!process.waitFor(3, TimeUnit.SECONDS)) { process.destroyForcibly(); }
+        if (!process.waitFor(3, TimeUnit.SECONDS)) {
+            process.destroyForcibly();
+        }
         return answer;
     }
 }

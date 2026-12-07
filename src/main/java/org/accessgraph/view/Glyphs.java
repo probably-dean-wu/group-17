@@ -99,7 +99,9 @@ final class Glyphs {
     }
 
     /** A plain dot, for a section that has no symbol of its own. */
-    static Shape dot() { return new Ellipse2D.Double(6, 6, 6, 6); }
+    static Shape dot() {
+        return new Ellipse2D.Double(6, 6, 6, 6);
+    }
 
     /** The symbol for one of the journey panel's sections, chosen by its title. */
     static Shape forSection(String title) {
@@ -115,7 +117,9 @@ final class Glyphs {
     /** The outlines of some shapes as one filled shape, as if drawn with a round pen. */
     private static Area drawn(Shape... outlines) {
         Area shape = new Area();
-        for (Shape outline : outlines) { shape.add(new Area(PEN.createStrokedShape(outline))); }
+        for (Shape outline : outlines) {
+            shape.add(new Area(PEN.createStrokedShape(outline)));
+        }
         return shape;
     }
 }

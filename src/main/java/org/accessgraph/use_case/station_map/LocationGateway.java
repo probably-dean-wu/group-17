@@ -27,5 +27,7 @@ public interface LocationGateway {
     void stop();
 
     /** The page of the system's settings where location is turned on for applications, or null if unknown. */
-    default URI settings() { return null; }
+    default URI settings() {
+        return null;
+    }
 }

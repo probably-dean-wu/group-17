@@ -96,7 +96,9 @@ public final class ProfilePanel extends JPanel {
         show(viewModel.getState());
     }
 
-    public void focusFirstSetting() { wheelchair.requestFocusInWindow(); }
+    public void focusFirstSetting() {
+        wheelchair.requestFocusInWindow();
+    }
 
     private void show(ManageProfileState state) {
         if (!state.getError().isEmpty()) {
@@ -114,7 +116,9 @@ public final class ProfilePanel extends JPanel {
     }
 
     private void draftChanged() {
-        if (active == null) { return; }
+        if (active == null) {
+            return;
+        }
         boolean dirty = wheelchair.isSelected() != active.isWheelchairRequired()
                 || stairs.isSelected() != active.isStairsAllowed()
                 || escalators.isSelected() != active.isEscalatorsAllowed()
@@ -129,7 +133,9 @@ public final class ProfilePanel extends JPanel {
         message.getAccessibleContext().firePropertyChange(AccessibleContext.ACCESSIBLE_VISIBLE_DATA_PROPERTY,
                 previous, text);
         status.setVisible(!text.isEmpty());
-        if (!text.equals(previous)) { status.appear(); }
+        if (!text.equals(previous)) {
+            status.appear();
+        }
         revalidate();
     }
 

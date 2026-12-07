@@ -22,11 +22,19 @@ public final class FindStationState {
             this.standing = standing;
         }
 
-        public String getId() { return id; }
-        public String getName() { return name; }
+        public String getId() {
+            return id;
+        }
+        public String getName() {
+            return name;
+        }
         /** A few words on the station's accessibility. */
-        public String getNote() { return note; }
-        public Standing getStanding() { return standing; }
+        public String getNote() {
+            return note;
+        }
+        public Standing getStanding() {
+            return standing;
+        }
     }
 
     /** Everything shown about the station that is open. */
@@ -52,17 +60,33 @@ public final class FindStationState {
             this.longitude = longitude;
         }
 
-        public String getId() { return id; }
-        public String getName() { return name; }
-        public Standing getStanding() { return standing; }
+        public String getId() {
+            return id;
+        }
+        public String getName() {
+            return name;
+        }
+        public Standing getStanding() {
+            return standing;
+        }
         /** The station's accessibility in a few words. */
-        public String getStatus() { return status; }
+        public String getStatus() {
+            return status;
+        }
         /** Where that comes from, when it was checked, and what it does not promise. */
-        public String getDetail() { return detail; }
+        public String getDetail() {
+            return detail;
+        }
         /** The TTC's own page for the station. */
-        public URI getSource() { return source; }
-        public double getLatitude() { return latitude; }
-        public double getLongitude() { return longitude; }
+        public URI getSource() {
+            return source;
+        }
+        public double getLatitude() {
+            return latitude;
+        }
+        public double getLongitude() {
+            return longitude;
+        }
     }
 
     private final List<Match> matches;
@@ -75,11 +99,19 @@ public final class FindStationState {
         this.message = message;
     }
 
-    public static FindStationState empty() { return new FindStationState(List.of(), null, ""); }
+    public static FindStationState empty() {
+        return new FindStationState(List.of(), null, "");
+    }
 
-    public List<Match> getMatches() { return matches; }
+    public List<Match> getMatches() {
+        return matches;
+    }
     /** The open station, or null when none is open. */
-    public Card getCard() { return card; }
+    public Card getCard() {
+        return card;
+    }
     /** Something to tell the passenger, such as that nothing matched; empty when there is nothing to say. */
-    public String getMessage() { return message; }
+    public String getMessage() {
+        return message;
+    }
 }

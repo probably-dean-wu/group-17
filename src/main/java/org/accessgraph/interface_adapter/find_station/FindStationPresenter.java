@@ -12,7 +12,9 @@ public final class FindStationPresenter implements FindStationOutputBoundary {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.CANADA);
     private final FindStationViewModel viewModel;
 
-    public FindStationPresenter(FindStationViewModel viewModel) { this.viewModel = viewModel; }
+    public FindStationPresenter(FindStationViewModel viewModel) {
+        this.viewModel = viewModel;
+    }
 
     @Override
     public void presentMatches(List<FindStationOutputData> matches) {
@@ -35,10 +37,14 @@ public final class FindStationPresenter implements FindStationOutputBoundary {
     }
 
     @Override
-    public void presentNothing() { show(FindStationState.empty()); }
+    public void presentNothing() {
+        show(FindStationState.empty());
+    }
 
     @Override
-    public void presentFailure(String message) { show(new FindStationState(List.of(), null, message)); }
+    public void presentFailure(String message) {
+        show(new FindStationState(List.of(), null, message));
+    }
 
     private void show(FindStationState state) {
         viewModel.setState(state);

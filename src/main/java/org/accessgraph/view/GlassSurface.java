@@ -56,28 +56,40 @@ class GlassSurface extends JPanel implements Glass.Padded {
         addMouseWheelListener(event -> { });
     }
 
-    @Override public int pad() { return pad; }
+    @Override public int pad() {
+        return pad;
+    }
 
     /** Lets a pool of light follow the pointer across this surface. */
-    void followPointer() { followsPointer = true; }
+    void followPointer() {
+        followsPointer = true;
+    }
 
     /**
      * Keeps a picture of everything inside the surface. A surface with a lot in it can then follow a moving
      * backdrop cheaply: see {@link #holdContents}.
      */
-    void keepContents() { keepsContents = true; }
+    void keepContents() {
+        keepsContents = true;
+    }
 
     /**
      * While held, painting reuses the saved picture of the contents and redraws only the glass behind them.
      * Whoever moves the backdrop holds the contents around each frame it paints itself; every other repaint
      * still paints the contents afresh, so a change inside the surface is never missed.
      */
-    void holdContents(boolean hold) { holding = hold; }
+    void holdContents(boolean hold) {
+        holding = hold;
+    }
 
     /** Plays the arrival: the surface fades in while sliding from {@code dx}, {@code dy} pixels away. */
-    void enter(int delay, double dx, double dy) { entrance.play(delay, 760, dx, dy); }
+    void enter(int delay, double dx, double dy) {
+        entrance.play(delay, 760, dx, dy);
+    }
 
-    void shake() { entrance.shake(); }
+    void shake() {
+        entrance.shake();
+    }
 
     RoundRectangle2D shape() {
         return new RoundRectangle2D.Float(pad, pad, getWidth() - 2 * pad, getHeight() - 2 * pad,
@@ -85,7 +97,9 @@ class GlassSurface extends JPanel implements Glass.Padded {
     }
 
     /** Clicks on the shadow fall through to whatever is underneath. */
-    @Override public boolean contains(int x, int y) { return shape().contains(x, y); }
+    @Override public boolean contains(int x, int y) {
+        return shape().contains(x, y);
+    }
 
     @Override public void addNotify() {
         super.addNotify();
@@ -103,7 +117,9 @@ class GlassSurface extends JPanel implements Glass.Padded {
 
     /** Children take the mouse events over them, so the pointer is watched for the whole window instead. */
     private void pointerMoved(AWTEvent event) {
-        if (!(event instanceof MouseEvent) || !isShowing()) { return; }
+        if (!(event instanceof MouseEvent) || !isShowing()) {
+            return;
+        }
         MouseEvent mouse = (MouseEvent) event;
         Component source = mouse.getComponent();
         if (source == null || SwingUtilities.getWindowAncestor(source) != SwingUtilities.getWindowAncestor(this)) {
@@ -125,7 +141,9 @@ class GlassSurface extends JPanel implements Glass.Padded {
             return;
         }
         Graphics2D moved = entrance.begin(graphics);
-        if (moved == null) { return; }
+        if (moved == null) {
+            return;
+        }
         try {
             super.paint(moved);
         } finally {
@@ -151,7 +169,9 @@ class GlassSurface extends JPanel implements Glass.Padded {
         if (blank || !holding) {
             // Repaint the part that was asked for, or all of a new picture, onto a cleared patch.
             Rectangle patch = blank ? null : graphics.getClipBounds();
-            if (patch == null) { patch = new Rectangle(0, 0, getWidth(), getHeight()); }
+            if (patch == null) {
+                patch = new Rectangle(0, 0, getWidth(), getHeight());
+            }
             Graphics2D pen = contents.createGraphics();
             pen.scale(sharp, sharp);
             pen.setClip(patch);

@@ -61,7 +61,9 @@ public final class OpenFreeMapGateway implements VectorTileGateway {
         if (saved != null) {
             try {
                 savedTile = decode(saved.image);
-                if (saved.isFresh()) { return savedTile; }
+                if (saved.isFresh()) {
+                    return savedTile;
+                }
             } catch (IOException ignored) {
                 saved = null;
             }
@@ -72,8 +74,12 @@ public final class OpenFreeMapGateway implements VectorTileGateway {
             HttpRequest.Builder request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(10))
                     .header("User-Agent", USER_AGENT).header("Accept-Encoding", "gzip");
             if (saved != null) {
-                if (!saved.etag.isEmpty()) { request.header("If-None-Match", saved.etag); }
-                if (!saved.lastModified.isEmpty()) { request.header("If-Modified-Since", saved.lastModified); }
+                if (!saved.etag.isEmpty()) {
+                    request.header("If-None-Match", saved.etag);
+                }
+                if (!saved.lastModified.isEmpty()) {
+                    request.header("If-Modified-Since", saved.lastModified);
+                }
             }
             HttpResponse<byte[]> response = download(request.build());
             if (response.statusCode() == 304 && saved != null) {
@@ -88,7 +94,9 @@ public final class OpenFreeMapGateway implements VectorTileGateway {
             return tile;
         } catch (IOException exception) {
             // Map data from an earlier week is better than a blank square while offline.
-            if (savedTile != null) { return savedTile; }
+            if (savedTile != null) {
+                return savedTile;
+            }
             throw exception;
         }
     }
@@ -117,7 +125,9 @@ public final class OpenFreeMapGateway implements VectorTileGateway {
             try (GZIPInputStream unpacked = new GZIPInputStream(new ByteArrayInputStream(bytes))) {
                 plain = unpacked.readNBytes(MAX_BYTES + 1);
             }
-            if (plain.length > MAX_BYTES) { throw new IOException("The map service returned too much map data."); }
+            if (plain.length > MAX_BYTES) {
+                throw new IOException("The map service returned too much map data.");
+            }
         }
         return VectorTileDecoder.decode(plain);
     }

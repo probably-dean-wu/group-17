@@ -97,7 +97,9 @@ public final class JourneyTabs extends GlassSurface {
      * Whoever shows the panel decides what putting it away means, so the panel only reports the request.
      */
     void onCollapse(Runnable collapse) {
-        if (fold != null) { return; }
+        if (fold != null) {
+            return;
+        }
         fold = new GlassButton("Collapse", GlassButton.Kind.BARE).height(30).symbol(Glyphs.sidebar());
         fold.addActionListener(event -> collapse.run());
         JLabel name = Ui.caption("AccessGraph");
@@ -111,10 +113,14 @@ public final class JourneyTabs extends GlassSurface {
 
     /** Puts the keyboard focus on the button that puts the panel away, for when the panel has just come back. */
     void focusFold() {
-        if (fold != null) { fold.requestFocusInWindow(); }
+        if (fold != null) {
+            fold.requestFocusInWindow();
+        }
     }
 
-    int getTabCount() { return sections.size(); }
+    int getTabCount() {
+        return sections.size();
+    }
 
     void setSelectedIndex(int index) {
         if (index >= 0 && index < sections.size() && index != selected) {
@@ -131,9 +137,13 @@ public final class JourneyTabs extends GlassSurface {
     }
 
     /** The section's title; for Disruptions it ends with the number of active disruptions in brackets. */
-    public String getTitleAt(int index) { return titles.get(index); }
+    public String getTitleAt(int index) {
+        return titles.get(index);
+    }
 
-    public int getSelectedIndex() { return selected; }
+    public int getSelectedIndex() {
+        return selected;
+    }
 
     public void setSelectedComponent(JComponent section) {
         int index = sections.indexOf(section);
@@ -160,7 +170,9 @@ public final class JourneyTabs extends GlassSurface {
 
     private void playSection() {
         Stack content = Stack.find(sections.get(selected));
-        if (content != null) { content.playEnter(); }
+        if (content != null) {
+            content.playEnter();
+        }
     }
 
     /** Arrives from the left, with the open section's contents following it in. */

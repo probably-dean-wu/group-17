@@ -127,7 +127,9 @@ public final class PlanRoutePanel extends JPanel {
             // Changing how to travel finds the new route straight away once a journey is on show.
             Segmented modes = new Segmented(chosen -> {
                 mode = chosen;
-                if (result.isVisible()) { find(); }
+                if (result.isVisible()) {
+                    find();
+                }
             });
             modes.addSegment("Transit");
             modes.addSegment("Walk");
@@ -179,7 +181,9 @@ public final class PlanRoutePanel extends JPanel {
         error.setText(state.getError());
         error.setVisible(!state.getError().isEmpty());
         result.setVisible(found);
-        if (!found) { return; }
+        if (!found) {
+            return;
+        }
 
         // The summary leads with the travel time; whatever follows it is set smaller underneath.
         int split = state.getSummary().indexOf(" · ");
@@ -257,7 +261,9 @@ public final class PlanRoutePanel extends JPanel {
         @Override public AccessibleContext getAccessibleContext() {
             if (accessibleContext == null) {
                 accessibleContext = new AccessibleJComponent() {
-                    @Override public AccessibleRole getAccessibleRole() { return AccessibleRole.LIST; }
+                    @Override public AccessibleRole getAccessibleRole() {
+                        return AccessibleRole.LIST;
+                    }
                 };
                 accessibleContext.setAccessibleName("Route steps");
             }
@@ -267,7 +273,9 @@ public final class PlanRoutePanel extends JPanel {
         void show(List<String> steps) {
             lines = new ArrayList<>(steps);
             getAccessibleContext().setAccessibleDescription(String.join(". ", lines));
-            if (running != null) { running.stop(); }
+            if (running != null) {
+                running.stop();
+            }
             int total = 120 + RISE_MILLIS + STAGGER_MILLIS * Math.max(0, lines.size() - 1);
             running = Anim.run(0, total, Anim.LINEAR, progress -> {
                 elapsed = progress >= 1 ? -1 : progress * total;
@@ -276,7 +284,9 @@ public final class PlanRoutePanel extends JPanel {
             revalidate();
         }
 
-        @Override public Dimension getPreferredSize() { return new Dimension(0, lines.size() * ROW + 16); }
+        @Override public Dimension getPreferredSize() {
+            return new Dimension(0, lines.size() * ROW + 16);
+        }
 
         @Override protected void paintComponent(Graphics graphics) {
             Graphics2D g = Ui.smooth(graphics);
@@ -284,7 +294,9 @@ public final class PlanRoutePanel extends JPanel {
                 for (int index = 0; index < lines.size(); index++) {
                     double arrived = elapsed < 0 ? 1
                             : Anim.SETTLE.at(Math.max(0, Math.min(1, (elapsed - 120 - index * STAGGER_MILLIS) / RISE_MILLIS)));
-                    if (arrived <= 0) { continue; }
+                    if (arrived <= 0) {
+                        continue;
+                    }
                     int middle = 8 + index * ROW + ROW / 2 + (int) Math.round((1 - arrived) * 10);
                     int alpha = (int) Math.round(255 * arrived);
                     g.setColor(new Color(Ui.ACCENT.getRed(), Ui.ACCENT.getGreen(), Ui.ACCENT.getBlue(), alpha));

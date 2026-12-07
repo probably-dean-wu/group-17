@@ -143,7 +143,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
                         yFraction);
             }
 
-            @Override public void zoomStep(int direction) { step(direction); }
+            @Override public void zoomStep(int direction) {
+                step(direction);
+            }
 
             @Override public void pan(double xFraction, double yFraction) {
                 flying = false;
@@ -152,7 +154,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
                 present(true);
             }
 
-            @Override public void turn(double degrees) { turnBy(degrees); }
+            @Override public void turn(double degrees) {
+                turnBy(degrees);
+            }
         });
         canvas.setStations(session.getStations());
         if (drawn != null) {
@@ -168,7 +172,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         nextFrame.setRepeats(false);
         slowLoad.setRepeats(false);
         canvas.addComponentListener(new ComponentAdapter() {
-            @Override public void componentResized(ComponentEvent event) { resizeViewport(); }
+            @Override public void componentResized(ComponentEvent event) {
+                resizeViewport();
+            }
         });
         addControls(signOut);
         add(canvas);
@@ -203,7 +209,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         add(compass);
         // A press on the map puts the menu away, as a press outside a menu does.
         canvas.addMouseListener(new MouseAdapter() {
-            @Override public void mousePressed(MouseEvent event) { showModeMenu(false); }
+            @Override public void mousePressed(MouseEvent event) {
+                showModeMenu(false);
+            }
         });
 
         zoomIn.getAccessibleContext().setAccessibleName("Zoom in");
@@ -225,7 +233,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         retry.setVisible(false);
         retry.setToolTipText("Some map tiles could not load. Try again.");
         retry.addActionListener(event -> {
-            if (drawn != null) { drawn.retryNames(); }
+            if (drawn != null) {
+                drawn.retryNames();
+            }
             canvas.reloadTiles();
             updateMapStatus();
         });
@@ -263,7 +273,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     private void showTrail(List<PlanRouteState.Point> path) {
         canvas.setTrail(path);
-        if (!active || path.size() < 2) { return; }
+        if (!active || path.size() < 2) {
+            return;
+        }
         double south = 90;
         double north = -90;
         double west = 180;
@@ -281,9 +293,13 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     /** Opens or closes the sheet beside the map-mode button. */
     private void showModeMenu(boolean open) {
-        if (open == modeMenu.isVisible()) { return; }
+        if (open == modeMenu.isVisible()) {
+            return;
+        }
         modeMenu.setVisible(open);
-        if (open) { modeMenu.enter(0, 14, 0); }
+        if (open) {
+            modeMenu.enter(0, 14, 0);
+        }
         revalidate();
         doLayout();
         repaint();
@@ -295,17 +311,25 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         refresh();
     }
 
-    private void chooseAppearance(int choice) { appearanceChoice.accept(choice); }
+    private void chooseAppearance(int choice) {
+        appearanceChoice.accept(choice);
+    }
 
     /** Has {@code choice} told which appearance is picked in the map-mode menu: automatic, light or dark. */
-    void onAppearanceChoice(IntConsumer choice) { appearanceChoice = choice; }
+    void onAppearanceChoice(IntConsumer choice) {
+        appearanceChoice = choice;
+    }
 
     /** The transit lines, station to station, which the transit map mode draws. */
-    void setTransitLines(List<TransitLine> lines) { canvas.setTracks(lines); }
+    void setTransitLines(List<TransitLine> lines) {
+        canvas.setTracks(lines);
+    }
 
     /** Turns the map about the middle of the view, clockwise by this many degrees. */
     private void turnBy(double degrees) {
-        if (!active) { return; }
+        if (!active) {
+            return;
+        }
         stopGlide();
         session.turn(session.getViewport().getBearing() + degrees);
         present(true);
@@ -313,7 +337,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     /** Glides the map round until north is at the top again. */
     private void faceNorth() {
-        if (active && session.getViewport().getBearing() != 0) { flyTo(session.getViewport().turned(0)); }
+        if (active && session.getViewport().getBearing() != 0) {
+            flyTo(session.getViewport().turned(0));
+        }
     }
 
     /** Carries the map to another view. Any zoom in progress gives way, and a gesture ends the flight. */
@@ -336,7 +362,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     private void flyFrame() {
         flightPending = false;
-        if (!flying || !active) { return; }
+        if (!flying || !active) {
+            return;
+        }
         long now = System.nanoTime();
         double progress = Math.min(1, (now - flightStart) / (FLIGHT_MILLIS * 1e6));
         flying = progress < 1;
@@ -354,7 +382,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
      */
     void setSearch(StationSearch stationSearch) {
         search = stationSearch;
-        if (railSearch != null) { railSearch.setVisible(true); }
+        if (railSearch != null) {
+            railSearch.setVisible(true);
+        }
         add(stationSearch, 0);
         canvas.onPick(station -> stationSearch.choose(station.getId()));
         stationSearch.viewModel().addPropertyChangeListener(
@@ -368,7 +398,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         }
         canvas.setChosen(card.getName(), card.getLatitude(), card.getLongitude(),
                 StationSearch.tone(card.getStanding()));
-        if (!active) { return; }
+        if (!active) {
+            return;
+        }
         // The station is brought to the lower middle of the open map, below the card that describes it.
         MapViewport view = session.getViewport();
         flyTo(view.framing(card.getLatitude(), card.getLongitude(), card.getLatitude(), card.getLongitude(),
@@ -390,14 +422,18 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
     void setSidebar(JComponent panel) {
         sidebar = panel;
         add(panel, 0);
-        if (!(panel instanceof JourneyTabs)) { return; }
+        if (!(panel instanceof JourneyTabs)) {
+            return;
+        }
         // The panel can be put away into a strip of symbols, one for each of its sections, and brought back.
         JourneyTabs tabs = (JourneyTabs) panel;
         rail = new SideRail();
         rail.add("Expand", Glyphs.sidebar(), () -> setCollapsed(false));
         rail.addSeparator();
         railSearch = rail.add("Search stations", Glyphs.magnifier(), () -> {
-            if (search != null) { search.focusField(); }
+            if (search != null) {
+                search.focusField();
+            }
         });
         railSearch.setVisible(search != null);
         for (int index = 0; index < tabs.getTabCount(); index++) {
@@ -415,7 +451,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     /** Puts the journey panel away into its strip of symbols, or brings it back. The map gains the room. */
     void setCollapsed(boolean collapse) {
-        if (rail == null || collapse == collapsed) { return; }
+        if (rail == null || collapse == collapsed) {
+            return;
+        }
         collapsed = collapse;
         sidebar.setVisible(!collapse);
         rail.setVisible(collapse);
@@ -432,19 +470,25 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         refresh();
     }
 
-    boolean isCollapsed() { return collapsed; }
+    boolean isCollapsed() {
+        return collapsed;
+    }
 
     /** The map as seen through glass: a blurred copy, lined up behind whichever control asks for it. */
     @Override public boolean paintBehind(Graphics2D g, JComponent over) {
         BufferedImage frosted = canvas.frosted();
-        if (frosted == null) { return false; }
+        if (frosted == null) {
+            return false;
+        }
         Point origin = SwingUtilities.convertPoint(canvas, 0, 0, over);
         g.drawImage(frosted, origin.x, origin.y, canvas.getWidth(), canvas.getHeight(), null);
         return true;
     }
 
     /** Controls overlap the map, so a change to the map must repaint whatever floats above it too. */
-    @Override public boolean isOptimizedDrawingEnabled() { return false; }
+    @Override public boolean isOptimizedDrawingEnabled() {
+        return false;
+    }
 
     @Override public void doLayout() {
         int width = getWidth();
@@ -464,7 +508,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
         int x = width - EDGE;
         for (GlassButton button : new GlassButton[]{exit, stopSharing, locationSettings}) {
-            if (!button.isVisible()) { continue; }
+            if (!button.isVisible()) {
+                continue;
+            }
             Dimension size = box(button);
             x -= size.width;
             place(button, x, EDGE, size.width, size.height);
@@ -516,12 +562,16 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         List<Rectangle> covered = new ArrayList<>();
         for (JComponent control : new JComponent[]{sidebar, rail, tools, compass, modeMenu, stopSharing,
                 locationSettings, exit, zoomGroup, statusPill, attribution}) {
-            if (control == null || !control.isVisible()) { continue; }
+            if (control == null || !control.isVisible()) {
+                continue;
+            }
             int pad = Glass.bleed(control);
             covered.add(new Rectangle(control.getX() + pad, control.getY() + pad, control.getWidth() - 2 * pad,
                     control.getHeight() - 2 * pad));
         }
-        if (search != null) { covered.addAll(search.covering()); }
+        if (search != null) {
+            covered.addAll(search.covering());
+        }
         canvas.setCovered(covered);
     }
 
@@ -566,7 +616,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
     void deactivate() {
         active = false;
         stopGlide();
-        if (search != null) { search.reset(); }
+        if (search != null) {
+            search.reset();
+        }
         scale.clear();
         slowLoad.stop();
         expiry.stop();
@@ -576,13 +628,19 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         retry.setVisible(false);
     }
 
-    private void expireLocation() { location.expire(); }
+    private void expireLocation() {
+        location.expire();
+    }
 
     private void resizeViewport() {
         int width = canvas.getWidth();
         int height = canvas.getHeight();
-        if (!active || width < 1 || height < 1) { return; }
-        if (session.resize(width, height)) { refresh(); }
+        if (!active || width < 1 || height < 1) {
+            return;
+        }
+        if (session.resize(width, height)) {
+            refresh();
+        }
     }
 
     /** Buttons and keys move to the next whole zoom level, around the map's center. */
@@ -596,7 +654,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
      * still. The map stays wherever the glide ends; it is not pulled back to a whole level.
      */
     private void glideTo(double target, double xFraction, double yFraction) {
-        if (!active) { return; }
+        if (!active) {
+            return;
+        }
         zoomTarget = Math.max(0, Math.min(MapViewport.MAX_ZOOM, target));
         anchorX = xFraction;
         anchorY = yFraction;
@@ -620,7 +680,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
      */
     private void glideFrame() {
         framePending = false;
-        if (!gliding || !active) { return; }
+        if (!gliding || !active) {
+            return;
+        }
         long now = System.nanoTime();
         // A late frame slows the glide for a moment; it must not make the map lurch to catch up.
         double seconds = Math.min(0.03, (now - lastFrame) / 1e9);
@@ -634,7 +696,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
             level += zoomSpeed * step;
         }
         boolean arrived = Math.abs(zoomTarget - level) < 0.002 && Math.abs(zoomSpeed) < 0.05;
-        if (arrived) { level = zoomTarget; }
+        if (arrived) {
+            level = zoomTarget;
+        }
         gliding = !arrived;
         session.zoomTo(level, anchorX * viewport.getWidth(), anchorY * viewport.getHeight());
         present(true);
@@ -659,7 +723,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     /** The location changed. If that moved the map to a new zoom level, a glide in progress is dropped. */
     private void located() {
-        if (session.getViewport().getZoom() != shownZoom) { stopGlide(); }
+        if (session.getViewport().getZoom() != shownZoom) {
+            stopGlide();
+        }
         refresh();
     }
 
@@ -685,14 +751,18 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         repaint();
     }
 
-    private void refresh() { present(false); }
+    private void refresh() {
+        present(false);
+    }
 
     /**
      * Brings the canvas and the controls up to date with the session. With {@code now}, the whole map is
      * painted before this returns, instead of waiting its turn with other repaints.
      */
     private void present(boolean now) {
-        if (!active) { return; }
+        if (!active) {
+            return;
+        }
         MapViewport viewport = session.getViewport();
         compass.setBearing(viewport.getBearing());
         canvas.setPosition(session.getPosition(clock.instant()));
@@ -704,11 +774,15 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
             canvas.prepare(viewport, heading);
             // Only the map has changed, so the journey panel reuses the picture it keeps of its contents.
             GlassSurface panel = sidebar instanceof GlassSurface ? (GlassSurface) sidebar : null;
-            if (panel != null) { panel.holdContents(true); }
+            if (panel != null) {
+                panel.holdContents(true);
+            }
             try {
                 paintImmediately(0, 0, getWidth(), getHeight());
             } finally {
-                if (panel != null) { panel.holdContents(false); }
+                if (panel != null) {
+                    panel.holdContents(false);
+                }
             }
         } else {
             canvas.setViewport(viewport, heading);
@@ -721,9 +795,13 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
     /** A tile arrived. During a glide the next frame shows it; otherwise one frame is painted for it. */
     private void tilesChanged() {
-        if (!active) { return; }
+        if (!active) {
+            return;
+        }
         updateMapStatus();
-        if (gliding || flying || tilePending) { return; }
+        if (gliding || flying || tilePending) {
+            return;
+        }
         tilePending = true;
         SwingUtilities.invokeLater(() -> {
             tilePending = false;
@@ -731,10 +809,14 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
         });
     }
 
-    private void showSlowLoad() { showMapStatus(tiles.isLoading() ? "Loading map…" : ""); }
+    private void showSlowLoad() {
+        showMapStatus(tiles.isLoading() ? "Loading map…" : "");
+    }
 
     private void updateMapStatus() {
-        if (!active) { return; }
+        if (!active) {
+            return;
+        }
         boolean failed = tiles.hasFailures();
         if (retry.isVisible() != failed) {
             retry.setVisible(failed);
@@ -761,14 +843,18 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
 
         @Override public void addLayoutComponent(String name, Component component) { }
         @Override public void removeLayoutComponent(Component component) { }
-        @Override public Dimension minimumLayoutSize(Container pill) { return preferredLayoutSize(pill); }
+        @Override public Dimension minimumLayoutSize(Container pill) {
+            return preferredLayoutSize(pill);
+        }
 
         @Override public Dimension preferredLayoutSize(Container pill) {
             Insets insets = pill.getInsets();
             int width = 0;
             int height = 0;
             for (Component item : pill.getComponents()) {
-                if (!item.isVisible()) { continue; }
+                if (!item.isVisible()) {
+                    continue;
+                }
                 Dimension size = item.getPreferredSize();
                 width += size.width + (width == 0 ? 0 : BETWEEN);
                 height = Math.max(height, size.height);
@@ -782,7 +868,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
             int end = pill.getWidth() - insets.right;
             int tall = pill.getHeight() - insets.top - insets.bottom;
             for (Component item : pill.getComponents()) {
-                if (!item.isVisible()) { continue; }
+                if (!item.isVisible()) {
+                    continue;
+                }
                 Dimension size = item.getPreferredSize();
                 if (x + size.width > end) {
                     item.setBounds(0, 0, 0, 0);
@@ -796,7 +884,9 @@ final class MapPanel extends JPanel implements Glass.Backdrop {
     }
 
     private void showMapStatus(String text) {
-        if (text.equals(mapStatus.getText())) { return; }
+        if (text.equals(mapStatus.getText())) {
+            return;
+        }
         mapStatus.setText(text);
         mapStatus.setVisible(!text.isEmpty());
         revalidate();

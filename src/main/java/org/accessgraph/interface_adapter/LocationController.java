@@ -44,22 +44,30 @@ public final class LocationController {
         }
         session.centerOnNextFix();
         // Asking again from scratch makes the system look for the device afresh.
-        if (started) { locations.stop(); }
+        if (started) {
+            locations.stop();
+        }
         long current = ++generation;
         started = true;
         try {
             locations.start(new LocationGateway.Listener() {
                 @Override public void onPosition(GeoPosition fix) {
                     dispatch.execute(() -> {
-                        if (current != generation || !fix.isRecent(clock.instant())) { return; }
-                        if (session.accept(fix, clock.instant())) { mapChanged.run(); }
+                        if (current != generation || !fix.isRecent(clock.instant())) {
+                            return;
+                        }
+                        if (session.accept(fix, clock.instant())) {
+                            mapChanged.run();
+                        }
                         showStatus.accept(Status.SHARING);
                     });
                 }
 
                 @Override public void onFailure(LocationGateway.Failure failure) {
                     dispatch.execute(() -> {
-                        if (current == generation) { fail(failure); }
+                        if (current == generation) {
+                            fail(failure);
+                        }
                     });
                 }
             });
@@ -76,7 +84,9 @@ public final class LocationController {
         }
     }
 
-    public void stop() { stop(Status.OFF); }
+    public void stop() {
+        stop(Status.OFF);
+    }
 
     private void fail(LocationGateway.Failure failure) {
         switch (failure) {
@@ -87,7 +97,9 @@ public final class LocationController {
                 stop(Status.ERROR);
                 break;
             default:
-                if (session.clearPosition()) { mapChanged.run(); }
+                if (session.clearPosition()) {
+                    mapChanged.run();
+                }
                 showStatus.accept(Status.UNAVAILABLE);
         }
     }
@@ -98,7 +110,9 @@ public final class LocationController {
             started = false;
             locations.stop();
         }
-        if (session.clearPosition()) { mapChanged.run(); }
+        if (session.clearPosition()) {
+            mapChanged.run();
+        }
         showStatus.accept(status);
     }
 }

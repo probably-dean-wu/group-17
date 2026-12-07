@@ -44,8 +44,16 @@ public final class RouteSnapshot {
         }
     }
 
-    public List<String> getStationIds() { return stationIds; }
-    public List<String> getLegLines() { return legLines; }
-    public int getTotalMinutes() { return totalMinutes; }
-    public int getTransfers() { return transfers; }
+    public List<String> getStationIds() {
+        return stationIds;
+    }
+    public List<String> getLegLines() {
+        return legLines;
+    }
+    public int getTotalMinutes() {
+        return totalMinutes;
+    }
+    public int getTransfers() {
+        return transfers;
+    }
 }

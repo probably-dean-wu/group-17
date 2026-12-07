@@ -25,7 +25,9 @@ final class MapTileCache {
     private final int maxBytes;
     private final long longestLife;
 
-    MapTileCache(Path directory) { this(directory, MAX_TILE_BYTES, Long.MAX_VALUE); }
+    MapTileCache(Path directory) {
+        this(directory, MAX_TILE_BYTES, Long.MAX_VALUE);
+    }
 
     /**
      * @param maxBytes the largest tile this cache keeps
@@ -44,7 +46,9 @@ final class MapTileCache {
             String etag = input.readUTF();
             String lastModified = input.readUTF();
             byte[] image = input.readNBytes(maxBytes + 1);
-            if (image.length == 0 || image.length > maxBytes) { return null; }
+            if (image.length == 0 || image.length > maxBytes) {
+                return null;
+            }
             return new Entry(expiresAt, cacheControl, etag, lastModified, image);
         } catch (IOException ignored) {
             return null;
@@ -86,7 +90,9 @@ final class MapTileCache {
 
     private static long expiration(HttpHeaders headers, String directives) {
         long now = Instant.now().getEpochSecond();
-        if (hasDirective(directives, "no-cache")) { return now; }
+        if (hasDirective(directives, "no-cache")) {
+            return now;
+        }
         Matcher maxAge = MAX_AGE.matcher(directives);
         if (maxAge.find()) {
             long lifetime = duration(maxAge.group(1), DEFAULT_TTL);
@@ -104,7 +110,9 @@ final class MapTileCache {
 
     private static boolean hasDirective(String directives, String name) {
         for (String directive : directives.split(",")) {
-            if (directive.strip().split("=", 2)[0].equals(name)) { return true; }
+            if (directive.strip().split("=", 2)[0].equals(name)) {
+                return true;
+            }
         }
         return false;
     }
@@ -132,6 +140,8 @@ final class MapTileCache {
             this.image = image;
         }
 
-        boolean isFresh() { return expiresAt > Instant.now().getEpochSecond(); }
+        boolean isFresh() {
+            return expiresAt > Instant.now().getEpochSecond();
+        }
     }
 }

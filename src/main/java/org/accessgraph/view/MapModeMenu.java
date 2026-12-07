@@ -53,7 +53,9 @@ final class MapModeMenu extends GlassSurface {
         Insets insets = getInsets();
         int inner = WIDTH + 2 * PAD - insets.left - insets.right;
         // The rows report their height for the width they have, so they are given it first.
-        if (content.getWidth() != inner) { content.setSize(inner, content.getHeight()); }
+        if (content.getWidth() != inner) {
+            content.setSize(inner, content.getHeight());
+        }
         return new Dimension(WIDTH + 2 * PAD, content.getPreferredSize().height + insets.top + insets.bottom);
     }
 }

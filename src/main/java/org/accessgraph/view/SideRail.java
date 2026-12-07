@@ -38,8 +38,12 @@ final class SideRail extends GlassSurface {
     void addSeparator() {
         add(Box.createVerticalStrut(4));
         add(new JComponent() {
-            @Override public Dimension getPreferredSize() { return new Dimension(26, 1); }
-            @Override public Dimension getMaximumSize() { return new Dimension(26, 1); }
+            @Override public Dimension getPreferredSize() {
+                return new Dimension(26, 1);
+            }
+            @Override public Dimension getMaximumSize() {
+                return new Dimension(26, 1);
+            }
             @Override protected void paintComponent(Graphics g) {
                 g.setColor(Ui.HAIRLINE);
                 g.fillRect(0, 0, getWidth(), 1);

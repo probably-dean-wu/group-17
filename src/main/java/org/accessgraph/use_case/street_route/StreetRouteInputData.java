@@ -12,7 +12,13 @@ public final class StreetRouteInputData {
         this.mode = mode;
     }
 
-    public String getOriginId() { return originId; }
-    public String getDestinationId() { return destinationId; }
-    public TravelMode getMode() { return mode; }
+    public String getOriginId() {
+        return originId;
+    }
+    public String getDestinationId() {
+        return destinationId;
+    }
+    public TravelMode getMode() {
+        return mode;
+    }
 }

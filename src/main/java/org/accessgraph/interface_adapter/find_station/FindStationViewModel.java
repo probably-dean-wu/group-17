@@ -9,11 +9,17 @@ public final class FindStationViewModel {
     private final PropertyChangeSupport support = new PropertyChangeSupport(this);
     private FindStationState state = FindStationState.empty();
 
-    public FindStationState getState() { return state; }
+    public FindStationState getState() {
+        return state;
+    }
 
-    public void setState(FindStationState state) { this.state = state; }
+    public void setState(FindStationState state) {
+        this.state = state;
+    }
 
-    public void firePropertyChanged() { support.firePropertyChange(STATE_PROPERTY, null, state); }
+    public void firePropertyChanged() {
+        support.firePropertyChange(STATE_PROPERTY, null, state);
+    }
 
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         support.addPropertyChangeListener(listener);

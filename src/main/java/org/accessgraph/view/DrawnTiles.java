@@ -53,14 +53,22 @@ final class DrawnTiles implements TileLoader.Source {
     }
 
     /** How many pictures fit in the memory set aside for them. */
-    int capacity() { return (int) Math.max(96, Math.min(320, PICTURE_BYTES / (4L * pixels * pixels))); }
+    int capacity() {
+        return (int) Math.max(96, Math.min(320, PICTURE_BYTES / (4L * pixels * pixels)));
+    }
 
     /** The zoom level of the data that tiles at {@code zoom} are drawn from. */
-    static int dataZoom(int zoom) { return Math.max(0, Math.min(VectorTile.MAX_ZOOM, zoom - 1)); }
+    static int dataZoom(int zoom) {
+        return Math.max(0, Math.min(VectorTile.MAX_ZOOM, zoom - 1));
+    }
 
-    MapStyle style() { return style; }
+    MapStyle style() {
+        return style;
+    }
 
-    void setStyle(MapStyle style) { this.style = style; }
+    void setStyle(MapStyle style) {
+        this.style = style;
+    }
 
     @Override public BufferedImage tile(int zoom, int x, int y) throws IOException, InterruptedException {
         int dataZoom = dataZoom(zoom);
@@ -72,7 +80,9 @@ final class DrawnTiles implements TileLoader.Source {
 
     /** The names in one square of data, or null if that square is not in memory. */
     MapLabels.Sheet names(int zoom, int x, int y) {
-        synchronized (data) { return names.get(TileLoader.key(zoom, x, y)); }
+        synchronized (data) {
+            return names.get(TileLoader.key(zoom, x, y));
+        }
     }
 
     /** Has {@code arrived} run, by way of {@code dispatch}, whenever names asked for by themselves come in. */
@@ -88,11 +98,15 @@ final class DrawnTiles implements TileLoader.Source {
      */
     void fetchNames(int zoom, int x, int y) {
         long key = TileLoader.key(zoom, x, y);
-        if (!namesAsked.add(key)) { return; }
+        if (!namesAsked.add(key)) {
+            return;
+        }
         namesWanted.offerFirst(key);
         while (namesWanted.size() > NAMES_QUEUED) {
             Long dropped = namesWanted.pollLast();
-            if (dropped != null) { namesAsked.remove(dropped); }
+            if (dropped != null) {
+                namesAsked.remove(dropped);
+            }
         }
         if (!namesStarted) {
             namesStarted = true;
@@ -106,7 +120,9 @@ final class DrawnTiles implements TileLoader.Source {
 
     /** Lets names that could not be fetched be asked for again. */
     void retryNames() {
-        if (namesWanted.isEmpty()) { namesAsked.clear(); }
+        if (namesWanted.isEmpty()) {
+            namesAsked.clear();
+        }
     }
 
     private void fetchNames() {
@@ -117,10 +133,14 @@ final class DrawnTiles implements TileLoader.Source {
                 int x = (int) (key >>> 20 & 0xFFFFF);
                 int y = (int) (key & 0xFFFFF);
                 boolean known;
-                synchronized (data) { known = names.containsKey(key); }
+                synchronized (data) {
+                    known = names.containsKey(key);
+                }
                 if (!known) {
                     MapLabels.Sheet sheet = MapLabels.read(gateway.tile(zoom, x, y), zoom, x, y);
-                    synchronized (data) { names.put(key, sheet); }
+                    synchronized (data) {
+                        names.put(key, sheet);
+                    }
                 }
                 namesAsked.remove(key);
                 dispatch.execute(namesArrived);
@@ -139,16 +159,22 @@ final class DrawnTiles implements TileLoader.Source {
         try {
             synchronized (turn) {
                 VectorTile tile;
-                synchronized (data) { tile = data.get(key); }
+                synchronized (data) {
+                    tile = data.get(key);
+                }
                 if (tile == null) {
                     tile = gateway.tile(zoom, x, y);
                     boolean named;
-                    synchronized (data) { named = names.containsKey(key); }
+                    synchronized (data) {
+                        named = names.containsKey(key);
+                    }
                     // Names already read from this square are kept, along with the pictures made of them.
                     MapLabels.Sheet sheet = named ? null : MapLabels.read(tile, zoom, x, y);
                     synchronized (data) {
                         data.put(key, tile);
-                        if (sheet != null) { names.putIfAbsent(key, sheet); }
+                        if (sheet != null) {
+                            names.putIfAbsent(key, sheet);
+                        }
                     }
                 }
                 return tile;
@@ -160,7 +186,9 @@ final class DrawnTiles implements TileLoader.Source {
 
     private static <V> Map<Long, V> recent(int kept) {
         return new LinkedHashMap<>(kept, 0.75f, true) {
-            @Override protected boolean removeEldestEntry(Map.Entry<Long, V> eldest) { return size() > kept; }
+            @Override protected boolean removeEldestEntry(Map.Entry<Long, V> eldest) {
+                return size() > kept;
+            }
         };
     }
 }

@@ -17,7 +17,9 @@ import org.accessgraph.entity.Station;
 public final class BundledStationRepository {
     public List<Station> load() throws IOException {
         InputStream stream = getClass().getResourceAsStream("/data/ttc-stations.tsv");
-        if (stream == null) { throw new IOException("The bundled TTC station catalogue is missing."); }
+        if (stream == null) {
+            throw new IOException("The bundled TTC station catalogue is missing.");
+        }
         List<Station> stations = new ArrayList<>();
         Set<String> ids = new HashSet<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
@@ -28,7 +30,9 @@ public final class BundledStationRepository {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] values = line.split("\t", -1);
-                if (values.length != 7) { throw new IOException("Invalid station catalogue row."); }
+                if (values.length != 7) {
+                    throw new IOException("Invalid station catalogue row.");
+                }
                 URI source = URI.create(values[5]);
                 if (!"https".equals(source.getScheme()) || !"www.ttc.ca".equals(source.getHost())
                         || !source.getPath().startsWith("/subway-stations/") || !ids.add(values[0])) {
@@ -41,7 +45,9 @@ public final class BundledStationRepository {
         } catch (IllegalArgumentException | java.time.DateTimeException exception) {
             throw new IOException("The bundled TTC station catalogue could not be read.", exception);
         }
-        if (stations.isEmpty()) { throw new IOException("The bundled TTC station catalogue is empty."); }
+        if (stations.isEmpty()) {
+            throw new IOException("The bundled TTC station catalogue is empty.");
+        }
         return List.copyOf(stations);
     }
 }

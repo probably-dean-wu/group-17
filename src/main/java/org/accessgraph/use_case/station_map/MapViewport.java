@@ -77,8 +77,12 @@ public final class MapViewport {
      * a glide between two views looks like. The view turns the shorter way round.
      */
     public MapViewport toward(MapViewport target, double progress) {
-        if (progress <= 0) { return this; }
-        if (progress >= 1) { return target; }
+        if (progress <= 0) {
+            return this;
+        }
+        if (progress >= 1) {
+            return target;
+        }
         double level = zoom + (target.zoom - zoom) * progress;
         double fromX = (left + width / 2.0) / worldSize(zoom);
         double fromY = (top + height / 2.0) / worldSize(zoom);
@@ -96,26 +100,46 @@ public final class MapViewport {
         return direction == bearing ? this : new MapViewport(zoom, width, height, left, top, direction);
     }
 
-    public double getZoom() { return zoom; }
-    public int getWidth() { return width; }
-    public int getHeight() { return height; }
+    public double getZoom() {
+        return zoom;
+    }
+    public int getWidth() {
+        return width;
+    }
+    public int getHeight() {
+        return height;
+    }
     /** The compass direction at the top of the view, in degrees clockwise from north; 0 when north is up. */
-    public double getBearing() { return bearing; }
+    public double getBearing() {
+        return bearing;
+    }
     /**
      * Where the view's left edge would be on the map if the view were not turned. The turn is about the
      * middle of the view, so this and {@link #getTop()} also say where the map lies before it is turned.
      */
-    public double getLeft() { return left; }
-    public double getTop() { return top; }
+    public double getLeft() {
+        return left;
+    }
+    public double getTop() {
+        return top;
+    }
 
     /**
      * The part of the unturned map that can be seen: the view itself when north is up, and otherwise the
      * upright box around the turned view. Given as a left edge, a top edge, a width and a height.
      */
-    public double getReachLeft() { return left + width / 2.0 - reachAcross(); }
-    public double getReachTop() { return top + height / 2.0 - reachDown(); }
-    public double getReachWidth() { return 2 * reachAcross(); }
-    public double getReachHeight() { return 2 * reachDown(); }
+    public double getReachLeft() {
+        return left + width / 2.0 - reachAcross();
+    }
+    public double getReachTop() {
+        return top + height / 2.0 - reachDown();
+    }
+    public double getReachWidth() {
+        return 2 * reachAcross();
+    }
+    public double getReachHeight() {
+        return 2 * reachDown();
+    }
 
     private double reachAcross() {
         double turn = Math.toRadians(bearing);
@@ -135,15 +159,23 @@ public final class MapViewport {
         return EQUATOR_METRES * Math.cos(latitude) / world;
     }
 
-    public boolean canZoomIn() { return zoom < MAX_ZOOM; }
-    public boolean canZoomOut() { return zoom > 0; }
+    public boolean canZoomIn() {
+        return zoom < MAX_ZOOM;
+    }
+    public boolean canZoomOut() {
+        return zoom > 0;
+    }
 
-    public MapViewport zoomAt(double steps, double x, double y) { return zoomTo(zoom + steps, x, y); }
+    public MapViewport zoomAt(double steps, double x, double y) {
+        return zoomTo(zoom + steps, x, y);
+    }
 
     /** Zooms to an exact level, keeping the world point under (x, y) fixed on screen. */
     public MapViewport zoomTo(double target, double x, double y) {
         double next = Math.max(0, Math.min(MAX_ZOOM, target));
-        if (next == zoom) { return this; }
+        if (next == zoom) {
+            return this;
+        }
         double scale = Math.pow(2, next - zoom);
         double[] anchor = unturned(x, y);
         return new MapViewport(next, width, height, (left + anchor[0]) * scale - anchor[0],
@@ -159,7 +191,9 @@ public final class MapViewport {
     }
 
     public MapViewport resize(int newWidth, int newHeight) {
-        if (newWidth == width && newHeight == height) { return this; }
+        if (newWidth == width && newHeight == height) {
+            return this;
+        }
         return new MapViewport(zoom, newWidth, newHeight, left + (width - newWidth) / 2.0,
                 top + (height - newHeight) / 2.0, bearing);
     }
@@ -177,7 +211,9 @@ public final class MapViewport {
      * {@link #getLeft()} and {@link #getTop()}, which is where it would be drawn if the view were not turned.
      */
     public Pixel place(double mapX, double mapY) {
-        if (bearing == 0) { return new Pixel(mapX, mapY); }
+        if (bearing == 0) {
+            return new Pixel(mapX, mapY);
+        }
         double turn = Math.toRadians(bearing);
         double dx = mapX - width / 2.0;
         double dy = mapY - height / 2.0;
@@ -187,7 +223,9 @@ public final class MapViewport {
 
     /** The reverse of {@link #place}: where a point of the screen lies on the map before it is turned. */
     private double[] unturned(double x, double y) {
-        if (bearing == 0) { return new double[]{x, y}; }
+        if (bearing == 0) {
+            return new double[]{x, y};
+        }
         double turn = Math.toRadians(bearing);
         double dx = x - width / 2.0;
         double dy = y - height / 2.0;
@@ -198,12 +236,16 @@ public final class MapViewport {
     /** A direction brought into the range from 0 up to, but not including, 360 degrees. */
     private static double compass(double degrees) {
         double direction = degrees % 360;
-        if (direction < 0) { direction += 360; }
+        if (direction < 0) {
+            direction += 360;
+        }
         // The last sliver before a full turn is north itself, not almost north.
         return direction >= 360 - 1e-9 || direction < 1e-9 ? 0 : direction;
     }
 
-    private static double worldSize(double zoom) { return TILE_SIZE * Math.pow(2, zoom); }
+    private static double worldSize(double zoom) {
+        return TILE_SIZE * Math.pow(2, zoom);
+    }
 
     private static Pixel project(double latitude, double longitude, double zoom) {
         double world = worldSize(zoom);

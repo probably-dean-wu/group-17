@@ -59,7 +59,9 @@ public final class ManageProfileState {
         return maxTransfers;
     }
 
-    public String getSummary() { return summary; }
+    public String getSummary() {
+        return summary;
+    }
 
     public String getStatus() {
         return status;

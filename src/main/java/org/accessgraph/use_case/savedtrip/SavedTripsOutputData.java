@@ -26,11 +26,25 @@ public final class SavedTripsOutputData {
         this.notice = notice;
     }
 
-    public List<SavedTrip> getTrips() { return trips; }
-    public SavedTrip getSelected() { return selected; }
-    public RouteSnapshot getCurrentRoute() { return currentRoute; }
-    public List<String> getPreviousStationNames() { return previousStationNames; }
-    public List<String> getCurrentStationNames() { return currentStationNames; }
-    public boolean isPreviousFeasible() { return previousFeasible; }
-    public String getNotice() { return notice; }
+    public List<SavedTrip> getTrips() {
+        return trips;
+    }
+    public SavedTrip getSelected() {
+        return selected;
+    }
+    public RouteSnapshot getCurrentRoute() {
+        return currentRoute;
+    }
+    public List<String> getPreviousStationNames() {
+        return previousStationNames;
+    }
+    public List<String> getCurrentStationNames() {
+        return currentStationNames;
+    }
+    public boolean isPreviousFeasible() {
+        return previousFeasible;
+    }
+    public String getNotice() {
+        return notice;
+    }
 }

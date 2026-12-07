@@ -39,7 +39,9 @@ public final class FindStationInteractor implements FindStationInputBoundary {
         }
         List<Station> found = new ArrayList<>();
         for (Station station : stations) {
-            if (closeness(plain(station.getName()), wanted) < 3) { found.add(station); }
+            if (closeness(plain(station.getName()), wanted) < 3) {
+                found.add(station);
+            }
         }
         found.sort(Comparator.comparingInt((Station station) -> closeness(plain(station.getName()), wanted))
                 .thenComparing(Station::getName));
@@ -48,7 +50,9 @@ public final class FindStationInteractor implements FindStationInputBoundary {
             return;
         }
         List<FindStationOutputData> matches = new ArrayList<>();
-        for (Station station : found.subList(0, Math.min(MOST_MATCHES, found.size()))) { matches.add(describe(station)); }
+        for (Station station : found.subList(0, Math.min(MOST_MATCHES, found.size()))) {
+            matches.add(describe(station));
+        }
         presenter.presentMatches(matches);
     }
 
@@ -68,18 +72,26 @@ public final class FindStationInteractor implements FindStationInputBoundary {
     }
 
     @Override
-    public void dismiss() { presenter.presentNothing(); }
+    public void dismiss() {
+        presenter.presentNothing();
+    }
 
     /** 0 when the name starts with what is wanted, 1 when one of its later words does, 2 when it only contains it. */
     private static int closeness(String name, String wanted) {
-        if (name.startsWith(wanted)) { return 0; }
-        if (name.contains(" " + wanted)) { return 1; }
+        if (name.startsWith(wanted)) {
+            return 0;
+        }
+        if (name.contains(" " + wanted)) {
+            return 1;
+        }
         return name.contains(wanted) ? 2 : 3;
     }
 
     /** Lower case, with punctuation dropped and spaces evened out, so "st. clair" finds "St Clair". */
     private static String plain(String text) {
-        if (text == null) { return ""; }
+        if (text == null) {
+            return "";
+        }
         return text.toLowerCase(Locale.ROOT).replaceAll("[.'’]", "").replaceAll("[^\\p{L}\\p{N}]+", " ").trim();
     }
 

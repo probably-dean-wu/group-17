@@ -19,9 +19,17 @@ public final class StreetRoute {
         this.longitudes = List.copyOf(longitudes);
     }
 
-    public double getMetres() { return metres; }
-    public double getSeconds() { return seconds; }
+    public double getMetres() {
+        return metres;
+    }
+    public double getSeconds() {
+        return seconds;
+    }
     /** The course, point by point from start to finish; the longitudes run alongside. */
-    public List<Double> getLatitudes() { return latitudes; }
-    public List<Double> getLongitudes() { return longitudes; }
+    public List<Double> getLatitudes() {
+        return latitudes;
+    }
+    public List<Double> getLongitudes() {
+        return longitudes;
+    }
 }

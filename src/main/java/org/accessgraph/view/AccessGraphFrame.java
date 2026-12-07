@@ -8,13 +8,17 @@ import org.accessgraph.interface_adapter.AppearanceGateway;
 
 /** Desktop window; Swing components are constructed and updated on the event dispatch thread. */
 public final class AccessGraphFrame extends JFrame {
-    public AccessGraphFrame(AccessGraphPanel content) { this(content, null); }
+    public AccessGraphFrame(AccessGraphPanel content) {
+        this(content, null);
+    }
 
     /**
      * Sets the light or dark appearance for everything built from here on. Call it before building the
      * panel the window will show, so that the panel is made in the right colours from the start.
      */
-    public static void useAppearance(boolean dark) { Ui.setDark(dark); }
+    public static void useAppearance(boolean dark) {
+        Ui.setDark(dark);
+    }
 
     /**
      * @param appearance says whether the system is set to a dark appearance; asked again whenever the window
@@ -27,15 +31,23 @@ public final class AccessGraphFrame extends JFrame {
         if (appearance != null) {
             content.followSystemAppearance(appearance);
             addWindowListener(new WindowAdapter() {
-                @Override public void windowActivated(WindowEvent event) { content.systemAppearanceMayHaveChanged(); }
+                @Override public void windowActivated(WindowEvent event) {
+                    content.systemAppearanceMayHaveChanged();
+                }
             });
         }
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setContentPane(content);
         addWindowListener(new WindowAdapter() {
-            @Override public void windowOpened(WindowEvent event) { content.focusSignIn(); }
-            @Override public void windowClosing(WindowEvent event) { content.close(); }
-            @Override public void windowClosed(WindowEvent event) { content.close(); }
+            @Override public void windowOpened(WindowEvent event) {
+                content.focusSignIn();
+            }
+            @Override public void windowClosing(WindowEvent event) {
+                content.close();
+            }
+            @Override public void windowClosed(WindowEvent event) {
+                content.close();
+            }
         });
         setMinimumSize(new Dimension(740, 520));
         setSize(1050, 700);

@@ -29,7 +29,11 @@ final class GlassList<T> extends JList<T> {
         addListSelectionListener(event -> {
             int index = getSelectedIndex();
             if (index >= 0) {
-                if (hadSelection) { glide.to(index); } else { glide.jump(index); }
+                if (hadSelection) {
+                    glide.to(index);
+                } else {
+                    glide.jump(index);
+                }
             }
             hadSelection = index >= 0;
             repaint();

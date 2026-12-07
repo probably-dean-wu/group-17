@@ -87,13 +87,23 @@ public final class StationSearch extends Stack {
 
         field.getAccessibleContext().setAccessibleName("Search stations");
         field.getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent event) { typed(); }
-            @Override public void removeUpdate(DocumentEvent event) { typed(); }
-            @Override public void changedUpdate(DocumentEvent event) { typed(); }
+            @Override public void insertUpdate(DocumentEvent event) {
+                typed();
+            }
+            @Override public void removeUpdate(DocumentEvent event) {
+                typed();
+            }
+            @Override public void changedUpdate(DocumentEvent event) {
+                typed();
+            }
         });
         bind("DOWN", () -> highlight(highlighted + 1));
         bind("UP", () -> highlight(highlighted - 1));
-        bind("ENTER", () -> { if (!results.isEmpty()) { controller.choose(results.get(highlighted).match.getId()); } });
+        bind("ENTER", () -> {
+            if (!results.isEmpty()) {
+                controller.choose(results.get(highlighted).match.getId());
+            }
+        });
         bind("ESCAPE", this::close);
         clear.getAccessibleContext().setAccessibleName("Clear search");
         clear.setToolTipText("Clear search");
@@ -119,7 +129,9 @@ public final class StationSearch extends Stack {
         page.setFont(Ui.font(13, false));
         page.addActionListener(event -> {
             FindStationState.Card shown = viewModel.getState().getCard();
-            if (shown == null) { return; }
+            if (shown == null) {
+                return;
+            }
             try {
                 browser.open(shown.getSource());
             } catch (IOException exception) {
@@ -142,22 +154,32 @@ public final class StationSearch extends Stack {
         viewModel.addPropertyChangeListener(event -> show(viewModel.getState()));
     }
 
-    FindStationViewModel viewModel() { return viewModel; }
+    FindStationViewModel viewModel() {
+        return viewModel;
+    }
 
     /** Opens the card of a station picked some other way, such as by clicking it on the map. */
-    void choose(String stationId) { controller.choose(stationId); }
+    void choose(String stationId) {
+        controller.choose(stationId);
+    }
 
     /** Puts the keyboard focus in the search field, ready for typing. */
-    void focusField() { field.requestFocusInWindow(); }
+    void focusField() {
+        field.requestFocusInWindow();
+    }
 
     /** Empties the search and closes any open station. */
-    void reset() { close(); }
+    void reset() {
+        close();
+    }
 
     /** The parts of this component that can be seen, in its parent's coordinates. */
     List<Rectangle> covering() {
         List<Rectangle> covering = new ArrayList<>();
         for (Sheet sheet : new Sheet[]{bar, list, card}) {
-            if (!sheet.isVisible()) { continue; }
+            if (!sheet.isVisible()) {
+                continue;
+            }
             covering.add(new Rectangle(getX() + sheet.getX() + PAD, getY() + sheet.getY() + PAD,
                     sheet.getWidth() - 2 * PAD, sheet.getHeight() - 2 * PAD));
         }
@@ -167,13 +189,17 @@ public final class StationSearch extends Stack {
     private void bind(String key, Runnable action) {
         field.getInputMap(WHEN_FOCUSED).put(KeyStroke.getKeyStroke(key), key);
         field.getActionMap().put(key, new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent event) { action.run(); }
+            @Override public void actionPerformed(ActionEvent event) {
+                action.run();
+            }
         });
     }
 
     private void typed() {
         clear.setVisible(!field.getText().isEmpty());
-        if (!settingText) { controller.search(field.getText()); }
+        if (!settingText) {
+            controller.search(field.getText());
+        }
     }
 
     private void close() {
@@ -192,12 +218,20 @@ public final class StationSearch extends Stack {
 
     private void route(boolean start) {
         FindStationState.Card shown = viewModel.getState().getCard();
-        if (shown == null || ends == null) { return; }
-        if (start) { ends.startAt(shown.getId()); } else { ends.endAt(shown.getId()); }
+        if (shown == null || ends == null) {
+            return;
+        }
+        if (start) {
+            ends.startAt(shown.getId());
+        } else {
+            ends.endAt(shown.getId());
+        }
     }
 
     private void highlight(int index) {
-        if (results.isEmpty()) { return; }
+        if (results.isEmpty()) {
+            return;
+        }
         highlighted = Math.floorMod(index, results.size());
         list.repaint();
     }
@@ -261,7 +295,9 @@ public final class StationSearch extends Stack {
             Insets insets = getInsets();
             int inner = Math.max(0, getWidth() - insets.left - insets.right);
             // Wrapped text reports its height for the width it has, so the rows are given theirs first.
-            if (content.getWidth() != inner) { content.setSize(inner, content.getHeight()); }
+            if (content.getWidth() != inner) {
+                content.setSize(inner, content.getHeight());
+            }
             return new Dimension(getWidth(), content.getPreferredSize().height + insets.top + insets.bottom);
         }
     }
@@ -279,7 +315,9 @@ public final class StationSearch extends Stack {
 
         @Override protected void paintComponent(Graphics graphics) {
             super.paintComponent(graphics);
-            if (!getText().isEmpty()) { return; }
+            if (!getText().isEmpty()) {
+                return;
+            }
             Graphics2D g = Ui.smooth(graphics);
             try {
                 g.setFont(getFont());
@@ -295,7 +333,9 @@ public final class StationSearch extends Stack {
 
     /** The magnifying glass at the start of the search field. */
     private static final class Lens extends JComponent {
-        @Override public Dimension getPreferredSize() { return new Dimension(20, 20); }
+        @Override public Dimension getPreferredSize() {
+            return new Dimension(20, 20);
+        }
 
         @Override protected void paintComponent(Graphics graphics) {
             Graphics2D g = Ui.smooth(graphics);
@@ -322,20 +362,30 @@ public final class StationSearch extends Stack {
             this.index = index;
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             MouseAdapter mouse = new MouseAdapter() {
-                @Override public void mouseEntered(MouseEvent event) { highlight(index); }
-                @Override public void mouseClicked(MouseEvent event) { controller.choose(match.getId()); }
+                @Override public void mouseEntered(MouseEvent event) {
+                    highlight(index);
+                }
+                @Override public void mouseClicked(MouseEvent event) {
+                    controller.choose(match.getId());
+                }
             };
             addMouseListener(mouse);
         }
 
-        @Override public Dimension getPreferredSize() { return new Dimension(WIDTH, 42); }
+        @Override public Dimension getPreferredSize() {
+            return new Dimension(WIDTH, 42);
+        }
 
         /** A plain component has no accessible description of its own, so this one says what the row shows. */
         @Override public AccessibleContext getAccessibleContext() {
             if (accessibleContext == null) {
                 accessibleContext = new AccessibleJComponent() {
-                    @Override public AccessibleRole getAccessibleRole() { return AccessibleRole.LIST_ITEM; }
-                    @Override public String getAccessibleName() { return match.getName() + ", " + match.getNote(); }
+                    @Override public AccessibleRole getAccessibleRole() {
+                        return AccessibleRole.LIST_ITEM;
+                    }
+                    @Override public String getAccessibleName() {
+                        return match.getName() + ", " + match.getNote();
+                    }
                 };
             }
             return accessibleContext;

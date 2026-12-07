@@ -32,12 +32,28 @@ public final class Station {
         this.checkedOn = Objects.requireNonNull(checkedOn);
     }
 
-    public String getId() { return id; }
-    public String getName() { return name; }
-    public double getLatitude() { return latitude; }
-    public double getLongitude() { return longitude; }
-    public Accessibility getAccessibility() { return accessibility; }
-    public URI getSource() { return source; }
-    public LocalDate getCheckedOn() { return checkedOn; }
-    public String getCoordinates() { return Double.toString(latitude) + "," + Double.toString(longitude); }
+    public String getId() {
+        return id;
+    }
+    public String getName() {
+        return name;
+    }
+    public double getLatitude() {
+        return latitude;
+    }
+    public double getLongitude() {
+        return longitude;
+    }
+    public Accessibility getAccessibility() {
+        return accessibility;
+    }
+    public URI getSource() {
+        return source;
+    }
+    public LocalDate getCheckedOn() {
+        return checkedOn;
+    }
+    public String getCoordinates() {
+        return Double.toString(latitude) + "," + Double.toString(longitude);
+    }
 }
