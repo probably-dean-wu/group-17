@@ -11,6 +11,7 @@ public final class LiveAlertsInputData {
     private final String destinationId;
     private final Instant now;
 
+    /** Creates a request to apply the live alerts, for the journey between two stations at a moment. */
     public LiveAlertsInputData(String originId, String destinationId, Instant now) {
         this.originId = originId;
         this.destinationId = destinationId;

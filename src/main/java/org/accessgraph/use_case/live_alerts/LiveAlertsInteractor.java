@@ -1,5 +1,11 @@
 package org.accessgraph.use_case.live_alerts;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import org.accessgraph.entity.Connection;
 import org.accessgraph.entity.Disruption;
 import org.accessgraph.entity.Route;
@@ -13,13 +19,6 @@ import org.accessgraph.use_case.reroute.DisruptedConnection;
 import org.accessgraph.use_case.reroute.DisruptionDataAccessInterface;
 import org.accessgraph.use_case.reroute.JourneyRecalculator;
 import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
 /**
  * Brings the transit agency's live no-service alerts into the routing conditions. Each alert in effect
@@ -35,6 +34,8 @@ public final class LiveAlertsInteractor implements LiveAlertsInputBoundary {
     private final LiveAlertsOutputBoundary presenter;
 
     /**
+     * Creates the interactor that applies the TTC's live alerts to the network.
+     *
      * @param networkAccess supplies the full network, before any disruption is applied
      * @param profileAccess supplies the passenger's current accessibility profile
      * @param alertAccess retrieves the agency's published no-service alerts
@@ -68,7 +69,7 @@ public final class LiveAlertsInteractor implements LiveAlertsInputBoundary {
         TransitNetwork network = networkAccess.getNetwork();
         String originId = inputData.getOriginId();
         String destinationId = inputData.getDestinationId();
-        Optional<Route> previous = journeys.findRoute(network, originId, destinationId);
+        final Optional<Route> previous = journeys.findRoute(network, originId, destinationId);
 
         // The new alerts replace whatever an earlier load applied.
         removeLiveDisruptions();

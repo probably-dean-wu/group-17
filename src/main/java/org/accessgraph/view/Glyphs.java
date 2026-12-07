@@ -22,7 +22,8 @@ final class Glyphs {
 
     /** A window with a side panel marked off: shows or hides the journey panel. */
     static Shape sidebar() {
-        Area shape = drawn(new RoundRectangle2D.Double(1.6, 3.2, 14.8, 11.6, 4.4, 4.4), new Line2D.Double(7, 3.6, 7, 14.4));
+        Area shape = drawn(new RoundRectangle2D.Double(1.6, 3.2, 14.8, 11.6, 4.4, 4.4), new Line2D.Double(7, 3.6, 7,
+                14.4));
         shape.add(new Area(new BasicStroke(1.3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND).createStrokedShape(
                 new Line2D.Double(3.9, 6.6, 4.9, 6.6))));
         shape.add(new Area(new BasicStroke(1.3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND).createStrokedShape(
@@ -95,11 +96,14 @@ final class Glyphs {
 
     /** An arrowhead pointing up and to the right, the usual sign for "my location". */
     static Shape arrow() {
-        return AffineTransform.getScaleInstance(18 / 14.0, 18 / 14.0).createTransformedShape(GlassButton.locationArrow());
+        return AffineTransform.getScaleInstance(18 / 14.0,
+                18 / 14.0).createTransformedShape(GlassButton.locationArrow());
     }
 
     /** A plain dot, for a section that has no symbol of its own. */
-    static Shape dot() { return new Ellipse2D.Double(6, 6, 6, 6); }
+    static Shape dot() {
+        return new Ellipse2D.Double(6, 6, 6, 6);
+    }
 
     /** The symbol for one of the journey panel's sections, chosen by its title. */
     static Shape forSection(String title) {
@@ -115,7 +119,9 @@ final class Glyphs {
     /** The outlines of some shapes as one filled shape, as if drawn with a round pen. */
     private static Area drawn(Shape... outlines) {
         Area shape = new Area();
-        for (Shape outline : outlines) { shape.add(new Area(PEN.createStrokedShape(outline))); }
+        for (Shape outline : outlines) {
+            shape.add(new Area(PEN.createStrokedShape(outline)));
+        }
         return shape;
     }
 }

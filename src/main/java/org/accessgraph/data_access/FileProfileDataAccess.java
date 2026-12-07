@@ -1,9 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.AccessibilityProfile;
-import org.accessgraph.use_case.manage_profile.ManageProfileDataAccessInterface;
-import org.accessgraph.use_case.manage_profile.ProfileDataException;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringReader;
@@ -14,6 +10,9 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Optional;
 import java.util.Properties;
+import org.accessgraph.entity.AccessibilityProfile;
+import org.accessgraph.use_case.manage_profile.ManageProfileDataAccessInterface;
+import org.accessgraph.use_case.manage_profile.ProfileDataException;
 
 /**
  * Keeps the accessibility profile in a properties file in the user's home folder, so it survives a restart.

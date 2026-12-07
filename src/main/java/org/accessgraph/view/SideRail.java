@@ -1,13 +1,13 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JComponent;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Shape;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JComponent;
 
 /**
  * What the journey panel shrinks to when it is put away: a narrow strip of glass holding one symbol for each
@@ -38,8 +38,14 @@ final class SideRail extends GlassSurface {
     void addSeparator() {
         add(Box.createVerticalStrut(4));
         add(new JComponent() {
-            @Override public Dimension getPreferredSize() { return new Dimension(26, 1); }
-            @Override public Dimension getMaximumSize() { return new Dimension(26, 1); }
+            @Override public Dimension getPreferredSize() {
+                return new Dimension(26, 1);
+            }
+
+            @Override public Dimension getMaximumSize() {
+                return new Dimension(26, 1);
+            }
+
             @Override protected void paintComponent(Graphics g) {
                 g.setColor(Ui.HAIRLINE);
                 g.fillRect(0, 0, getWidth(), 1);

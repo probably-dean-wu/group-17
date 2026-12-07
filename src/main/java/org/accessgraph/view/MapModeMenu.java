@@ -1,11 +1,11 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.KeyStroke;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Insets;
 import java.util.function.IntConsumer;
+import javax.swing.BorderFactory;
+import javax.swing.KeyStroke;
 
 /**
  * The small sheet that opens beside the map-mode button. It chooses what the map shows, the ordinary map or
@@ -24,6 +24,8 @@ final class MapModeMenu extends GlassSurface {
     private final Stack content = new Stack(6);
 
     /**
+     * Creates the menu for choosing the map and its appearance.
+     *
      * @param map        told which map was chosen: {@link #STANDARD} or {@link #TRANSIT}
      * @param appearance told which appearance was chosen: {@link #AUTOMATIC}, {@link #LIGHT} or {@link #DARK}
      */
@@ -53,7 +55,9 @@ final class MapModeMenu extends GlassSurface {
         Insets insets = getInsets();
         int inner = WIDTH + 2 * PAD - insets.left - insets.right;
         // The rows report their height for the width they have, so they are given it first.
-        if (content.getWidth() != inner) { content.setSize(inner, content.getHeight()); }
+        if (content.getWidth() != inner) {
+            content.setSize(inner, content.getHeight());
+        }
         return new Dimension(WIDTH + 2 * PAD, content.getPreferredSize().height + insets.top + insets.bottom);
     }
 }

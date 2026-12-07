@@ -16,6 +16,7 @@ public final class FindStationOutputData {
     private final URI source;
     private final LocalDate checkedOn;
 
+    /** Creates the details of one station found, with where its accessibility listing comes from. */
     public FindStationOutputData(String id, String name, double latitude, double longitude, Listing listing,
                                  URI source, LocalDate checkedOn) {
         this.id = id;
@@ -27,13 +28,33 @@ public final class FindStationOutputData {
         this.checkedOn = checkedOn;
     }
 
-    public String getId() { return id; }
-    public String getName() { return name; }
-    public double getLatitude() { return latitude; }
-    public double getLongitude() { return longitude; }
-    public Listing getListing() { return listing; }
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public Listing getListing() {
+        return listing;
+    }
+
     /** The TTC page the listing was read from. */
-    public URI getSource() { return source; }
+    public URI getSource() {
+        return source;
+    }
+
     /** The day the listing was last checked against that page. */
-    public LocalDate getCheckedOn() { return checkedOn; }
+    public LocalDate getCheckedOn() {
+        return checkedOn;
+    }
 }

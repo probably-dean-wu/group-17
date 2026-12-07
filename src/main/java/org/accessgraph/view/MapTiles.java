@@ -1,9 +1,8 @@
 package org.accessgraph.view;
 
+import java.net.URI;
 import org.accessgraph.interface_adapter.TileGateway;
 import org.accessgraph.interface_adapter.VectorTileGateway;
-
-import java.net.URI;
 
 /**
  * Where the map comes from. It is either drawn by this application from raw map data, or shown from

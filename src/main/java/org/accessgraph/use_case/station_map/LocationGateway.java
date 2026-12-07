@@ -1,9 +1,8 @@
 package org.accessgraph.use_case.station_map;
 
-import org.accessgraph.entity.GeoPosition;
-
 import java.io.IOException;
 import java.net.URI;
+import org.accessgraph.entity.GeoPosition;
 
 /**
  * The device's position, as the operating system's own location service reports it. Whether an application
@@ -17,8 +16,10 @@ public interface LocationGateway {
      */
     enum Failure { PERMISSION_DENIED, UNAVAILABLE, TIMEOUT, STOPPED }
 
+    /** Told about each new device position, or why there is none. */
     interface Listener {
         void onPosition(GeoPosition position);
+
         void onFailure(Failure failure);
     }
 
@@ -28,5 +29,7 @@ public interface LocationGateway {
     void stop();
 
     /** The page of the system's settings where location is turned on for applications, or null if unknown. */
-    default URI settings() { return null; }
+    default URI settings() {
+        return null;
+    }
 }

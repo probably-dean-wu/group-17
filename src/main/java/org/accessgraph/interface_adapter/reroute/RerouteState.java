@@ -14,6 +14,7 @@ public final class RerouteState {
         private final String otherStationId;
         private final String label;
 
+        /** Creates one active disruption as the disruptions view lists it. */
         public ActiveDisruption(String line, String stationId, String otherStationId, String label) {
             this.line = line;
             this.stationId = stationId;
@@ -45,6 +46,7 @@ public final class RerouteState {
     private final String error;
     private final String liveStatus;
 
+    /** Creates what the disruptions view shows: the active disruptions and the latest result. */
     public RerouteState(List<ActiveDisruption> activeDisruptions, String headline, List<String> details,
                         String error, String liveStatus) {
         this.activeDisruptions = List.copyOf(activeDisruptions);

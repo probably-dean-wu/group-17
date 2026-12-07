@@ -10,6 +10,7 @@ public final class SavedTrip {
     private final String destinationId;
     private final RouteSnapshot previousRoute;
 
+    /** Creates a saved trip between two different stations, with the route it had when it was saved. */
     public SavedTrip(String id, String name, String originId, String destinationId,
                      RouteSnapshot previousRoute) {
         this.id = text(id, "Trip ID");
@@ -35,9 +36,23 @@ public final class SavedTrip {
         return value.trim();
     }
 
-    public String getId() { return id; }
-    public String getName() { return name; }
-    public String getOriginId() { return originId; }
-    public String getDestinationId() { return destinationId; }
-    public RouteSnapshot getPreviousRoute() { return previousRoute; }
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getOriginId() {
+        return originId;
+    }
+
+    public String getDestinationId() {
+        return destinationId;
+    }
+
+    public RouteSnapshot getPreviousRoute() {
+        return previousRoute;
+    }
 }

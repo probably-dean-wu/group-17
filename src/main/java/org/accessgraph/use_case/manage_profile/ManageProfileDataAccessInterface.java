@@ -1,9 +1,8 @@
 package org.accessgraph.use_case.manage_profile;
 
+import java.util.Optional;
 import org.accessgraph.entity.AccessibilityProfile;
 import org.accessgraph.use_case.plan_route.ProfileDataAccessInterface;
-
-import java.util.Optional;
 
 /**
  * Reads and writes the saved accessibility profile, and holds the profile that searches use. Implemented

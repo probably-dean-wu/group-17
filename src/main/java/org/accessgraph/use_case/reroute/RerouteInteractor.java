@@ -1,5 +1,8 @@
 package org.accessgraph.use_case.reroute;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import org.accessgraph.entity.Connection;
 import org.accessgraph.entity.Disruption;
 import org.accessgraph.entity.Route;
@@ -9,10 +12,6 @@ import org.accessgraph.use_case.plan_route.ProfileDataAccessInterface;
 import org.accessgraph.use_case.plan_route.RouteFinder;
 import org.accessgraph.use_case.plan_route.TransitNetworkDataAccessInterface;
 import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 /**
  * Simulates and restores disruptions on single connections. After each change it recalculates the
@@ -26,6 +25,8 @@ public final class RerouteInteractor implements RerouteInputBoundary {
     private final RerouteOutputBoundary presenter;
 
     /**
+     * Creates the interactor that simulates and restores disruptions, then reroutes.
+     *
      * @param networkAccess supplies the full network, before any disruption is applied
      * @param profileAccess supplies the passenger's current accessibility profile
      * @param disruptionAccess stores the active disruptions

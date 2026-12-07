@@ -1,16 +1,16 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.DefaultListCellRenderer;
-import javax.swing.JList;
-import javax.swing.ListModel;
-import javax.swing.ListSelectionModel;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Insets;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JList;
+import javax.swing.ListModel;
+import javax.swing.ListSelectionModel;
 
 /** A list whose selection is a rounded highlight that glides from row to row. */
 final class GlassList<T> extends JList<T> {
@@ -29,7 +29,11 @@ final class GlassList<T> extends JList<T> {
         addListSelectionListener(event -> {
             int index = getSelectedIndex();
             if (index >= 0) {
-                if (hadSelection) { glide.to(index); } else { glide.jump(index); }
+                if (hadSelection) {
+                    glide.to(index);
+                } else {
+                    glide.jump(index);
+                }
             }
             hadSelection = index >= 0;
             repaint();

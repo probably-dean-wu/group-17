@@ -19,6 +19,8 @@ public final class ServiceAlert {
     private final Instant end;
 
     /**
+     * Creates a notice from the agency about a stretch of line without service.
+     *
      * @param line the line without service, or an empty string when the notice names no line
      * @param stationIds the stations in the stretch without service
      * @param description the agency's own wording of the notice

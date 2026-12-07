@@ -1,9 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.RouteSnapshot;
-import org.accessgraph.entity.SavedTrip;
-import org.accessgraph.use_case.savedtrip.SavedTripDataAccessInterface;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -16,6 +12,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import org.accessgraph.entity.RouteSnapshot;
+import org.accessgraph.entity.SavedTrip;
+import org.accessgraph.use_case.savedtrip.SavedTripDataAccessInterface;
 
 /** Local persistent storage. Atomic replacement protects against partially written saves. */
 public final class FileSavedTripDataAccess implements SavedTripDataAccessInterface {

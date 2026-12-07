@@ -32,6 +32,8 @@ public final class RerouteOutputData {
     private final int transfers;
 
     /**
+     * Creates the result of disrupting or restoring a connection.
+     *
      * @param changed the connection that was disrupted or restored
      * @param activeDisruptions every disruption that is active after the change
      * @param outcome how the change affected the journey

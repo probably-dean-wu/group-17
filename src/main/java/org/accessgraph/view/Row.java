@@ -1,10 +1,10 @@
 package org.accessgraph.view;
 
-import javax.swing.JPanel;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JPanel;
 
 /**
  * Lays components out left to right. Those added with a weight share the spare width; the rest keep their
@@ -28,7 +28,9 @@ final class Row extends JPanel implements Glass.Padded {
 
     @Override public int pad() {
         int most = 0;
-        for (Component child : getComponents()) { most = Math.max(most, Glass.bleed(child)); }
+        for (Component child : getComponents()) {
+            most = Math.max(most, Glass.bleed(child));
+        }
         return most;
     }
 
@@ -43,7 +45,9 @@ final class Row extends JPanel implements Glass.Padded {
         int height = 0;
         int shown = 0;
         for (Component child : getComponents()) {
-            if (!child.isVisible()) { continue; }
+            if (!child.isVisible()) {
+                continue;
+            }
             Dimension box = box(child);
             width += box.width;
             height = Math.max(height, box.height);
@@ -59,17 +63,23 @@ final class Row extends JPanel implements Glass.Padded {
         double weight = 0;
         int shown = 0;
         for (Component child : getComponents()) {
-            if (!child.isVisible()) { continue; }
+            if (!child.isVisible()) {
+                continue;
+            }
             double share = weights.getOrDefault(child, 0.0);
             weight += share;
-            if (share == 0) { spare -= box(child).width; }
+            if (share == 0) {
+                spare -= box(child).width;
+            }
             shown++;
         }
         spare -= gap * Math.max(0, shown - 1);
         int x = pad;
         int height = getHeight() - 2 * pad;
         for (Component child : getComponents()) {
-            if (!child.isVisible()) { continue; }
+            if (!child.isVisible()) {
+                continue;
+            }
             double share = weights.getOrDefault(child, 0.0);
             int width = share == 0 ? box(child).width : (int) Math.max(0, Math.round(spare * share / weight));
             int bleed = Glass.bleed(child);
@@ -78,5 +88,7 @@ final class Row extends JPanel implements Glass.Padded {
         }
     }
 
-    @Override public boolean isOptimizedDrawingEnabled() { return false; }
+    @Override public boolean isOptimizedDrawingEnabled() {
+        return false;
+    }
 }

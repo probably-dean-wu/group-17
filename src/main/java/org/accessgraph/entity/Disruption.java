@@ -38,6 +38,7 @@ public final class Disruption {
         this(type, Source.SIMULATED, line, stationId, otherStationId);
     }
 
+    /** Creates a disruption, live or simulated, that closes the connection between two stations on a line. */
     public Disruption(Type type, Source source, String line, String stationId, String otherStationId) {
         this.type = Objects.requireNonNull(type);
         this.source = Objects.requireNonNull(source);

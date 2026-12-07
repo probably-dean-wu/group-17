@@ -1,12 +1,14 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.BrowserGateway;
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteController;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
-import org.accessgraph.interface_adapter.street_route.StreetRouteController;
-
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.accessibility.AccessibleContext;
 import javax.accessibility.AccessibleRole;
 import javax.swing.BorderFactory;
@@ -15,15 +17,12 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FontMetrics;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.util.ArrayList;
-import java.io.IOException;
-import java.util.List;
+import org.accessgraph.interface_adapter.BrowserGateway;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteController;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
+import org.accessgraph.interface_adapter.street_route.StreetRouteController;
 
 /** Lets the passenger pick two stations and shows the planned route. */
 public final class PlanRoutePanel extends JPanel {
@@ -128,7 +127,9 @@ public final class PlanRoutePanel extends JPanel {
             // Changing how to travel finds the new route straight away once a journey is on show.
             Segmented modes = new Segmented(chosen -> {
                 mode = chosen;
-                if (result.isVisible()) { find(); }
+                if (result.isVisible()) {
+                    find();
+                }
             });
             modes.addSegment("Transit");
             modes.addSegment("Walk");
@@ -160,6 +161,7 @@ public final class PlanRoutePanel extends JPanel {
         }
     }
 
+    /** Shows the active accessibility profile above Find route, and opens it for editing on request. */
     public void bindProfile(ManageProfileViewModel model, Runnable openProfile) {
         Runnable refresh = () -> {
             activeProfile.setText(model.getState().getSummary());
@@ -174,13 +176,15 @@ public final class PlanRoutePanel extends JPanel {
     }
 
     private void show(PlanRouteState state) {
-        boolean found = !state.getSummary().isEmpty();
+        final boolean found = !state.getSummary().isEmpty();
         link.setText(state.getLinkText());
         link.setVisible(state.getLink() != null && !state.getLinkText().isEmpty());
         error.setText(state.getError());
         error.setVisible(!state.getError().isEmpty());
         result.setVisible(found);
-        if (!found) { return; }
+        if (!found) {
+            return;
+        }
 
         // The summary leads with the travel time; whatever follows it is set smaller underneath.
         int split = state.getSummary().indexOf(" · ");
@@ -258,7 +262,9 @@ public final class PlanRoutePanel extends JPanel {
         @Override public AccessibleContext getAccessibleContext() {
             if (accessibleContext == null) {
                 accessibleContext = new AccessibleJComponent() {
-                    @Override public AccessibleRole getAccessibleRole() { return AccessibleRole.LIST; }
+                    @Override public AccessibleRole getAccessibleRole() {
+                        return AccessibleRole.LIST;
+                    }
                 };
                 accessibleContext.setAccessibleName("Route steps");
             }
@@ -268,7 +274,9 @@ public final class PlanRoutePanel extends JPanel {
         void show(List<String> steps) {
             lines = new ArrayList<>(steps);
             getAccessibleContext().setAccessibleDescription(String.join(". ", lines));
-            if (running != null) { running.stop(); }
+            if (running != null) {
+                running.stop();
+            }
             int total = 120 + RISE_MILLIS + STAGGER_MILLIS * Math.max(0, lines.size() - 1);
             running = Anim.run(0, total, Anim.LINEAR, progress -> {
                 elapsed = progress >= 1 ? -1 : progress * total;
@@ -277,15 +285,20 @@ public final class PlanRoutePanel extends JPanel {
             revalidate();
         }
 
-        @Override public Dimension getPreferredSize() { return new Dimension(0, lines.size() * ROW + 16); }
+        @Override public Dimension getPreferredSize() {
+            return new Dimension(0, lines.size() * ROW + 16);
+        }
 
         @Override protected void paintComponent(Graphics graphics) {
             Graphics2D g = Ui.smooth(graphics);
             try {
                 for (int index = 0; index < lines.size(); index++) {
                     double arrived = elapsed < 0 ? 1
-                            : Anim.SETTLE.at(Math.max(0, Math.min(1, (elapsed - 120 - index * STAGGER_MILLIS) / RISE_MILLIS)));
-                    if (arrived <= 0) { continue; }
+                            : Anim.SETTLE.at(Math.max(0, Math.min(1,
+                            (elapsed - 120 - index * STAGGER_MILLIS) / RISE_MILLIS)));
+                    if (arrived <= 0) {
+                        continue;
+                    }
                     int middle = 8 + index * ROW + ROW / 2 + (int) Math.round((1 - arrived) * 10);
                     int alpha = (int) Math.round(255 * arrived);
                     g.setColor(new Color(Ui.ACCENT.getRed(), Ui.ACCENT.getGreen(), Ui.ACCENT.getBlue(), alpha));

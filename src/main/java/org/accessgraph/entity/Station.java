@@ -6,6 +6,7 @@ import java.util.Objects;
 
 /** A dated station-level listing, not a guarantee about entrances, platforms, or elevator operation. */
 public final class Station {
+    /** How the TTC lists a station's accessibility: confirmed, limited, or unknown or conflicting. */
     public enum Accessibility { CONFIRMED, LIMITED, UNKNOWN }
 
     private final String id;
@@ -16,6 +17,7 @@ public final class Station {
     private final URI source;
     private final LocalDate checkedOn;
 
+    /** Creates a station, with its accessibility and the TTC page it was checked against. */
     public Station(String id, String name, double latitude, double longitude,
                    Accessibility accessibility, URI source, LocalDate checkedOn) {
         if (id == null || id.isBlank() || name == null || name.isBlank()
@@ -32,12 +34,35 @@ public final class Station {
         this.checkedOn = Objects.requireNonNull(checkedOn);
     }
 
-    public String getId() { return id; }
-    public String getName() { return name; }
-    public double getLatitude() { return latitude; }
-    public double getLongitude() { return longitude; }
-    public Accessibility getAccessibility() { return accessibility; }
-    public URI getSource() { return source; }
-    public LocalDate getCheckedOn() { return checkedOn; }
-    public String getCoordinates() { return Double.toString(latitude) + "," + Double.toString(longitude); }
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public Accessibility getAccessibility() {
+        return accessibility;
+    }
+
+    public URI getSource() {
+        return source;
+    }
+
+    public LocalDate getCheckedOn() {
+        return checkedOn;
+    }
+
+    public String getCoordinates() {
+        return Double.toString(latitude) + "," + Double.toString(longitude);
+    }
 }

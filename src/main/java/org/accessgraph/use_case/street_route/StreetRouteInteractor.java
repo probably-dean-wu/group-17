@@ -1,11 +1,10 @@
 package org.accessgraph.use_case.street_route;
 
+import java.io.IOException;
 import org.accessgraph.entity.Station;
 import org.accessgraph.entity.StreetRoute;
 import org.accessgraph.entity.TransitNetwork;
 import org.accessgraph.use_case.plan_route.TransitNetworkDataAccessInterface;
-
-import java.io.IOException;
 
 /**
  * Finds the way between two stations on foot or by car, for comparing with the journey by transit. The
@@ -17,6 +16,7 @@ public final class StreetRouteInteractor implements StreetRouteInputBoundary {
     private final StreetRouteGateway gateway;
     private final StreetRouteOutputBoundary presenter;
 
+    /** Creates the interactor that asks the routing service for walking and driving routes. */
     public StreetRouteInteractor(TransitNetworkDataAccessInterface networkAccess, StreetRouteGateway gateway,
                                  StreetRouteOutputBoundary presenter) {
         this.networkAccess = networkAccess;

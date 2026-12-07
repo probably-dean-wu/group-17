@@ -12,6 +12,7 @@ public final class StreetRouteOutputData {
     private final List<Double> latitudes;
     private final List<Double> longitudes;
 
+    /** Creates a street route as the presenter needs it, with the stations' names. */
     public StreetRouteOutputData(TravelMode mode, String originName, String destinationName, double metres,
                                  double seconds, List<Double> latitudes, List<Double> longitudes) {
         this.mode = mode;
@@ -23,12 +24,32 @@ public final class StreetRouteOutputData {
         this.longitudes = List.copyOf(longitudes);
     }
 
-    public TravelMode getMode() { return mode; }
-    public String getOriginName() { return originName; }
-    public String getDestinationName() { return destinationName; }
-    public double getMetres() { return metres; }
-    public double getSeconds() { return seconds; }
+    public TravelMode getMode() {
+        return mode;
+    }
+
+    public String getOriginName() {
+        return originName;
+    }
+
+    public String getDestinationName() {
+        return destinationName;
+    }
+
+    public double getMetres() {
+        return metres;
+    }
+
+    public double getSeconds() {
+        return seconds;
+    }
+
     /** The course of the route, point by point; the longitudes run alongside. */
-    public List<Double> getLatitudes() { return latitudes; }
-    public List<Double> getLongitudes() { return longitudes; }
+    public List<Double> getLatitudes() {
+        return latitudes;
+    }
+
+    public List<Double> getLongitudes() {
+        return longitudes;
+    }
 }

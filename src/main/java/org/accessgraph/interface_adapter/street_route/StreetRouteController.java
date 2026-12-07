@@ -1,10 +1,9 @@
 package org.accessgraph.interface_adapter.street_route;
 
+import java.util.concurrent.Executor;
 import org.accessgraph.use_case.street_route.StreetRouteInputBoundary;
 import org.accessgraph.use_case.street_route.StreetRouteInputData;
 import org.accessgraph.use_case.street_route.TravelMode;
-
-import java.util.concurrent.Executor;
 
 /**
  * Starts the search for a walking or driving route. The search asks a service on the network, so it is
@@ -19,9 +18,13 @@ public final class StreetRouteController {
         this.background = background;
     }
 
-    public void walk(String originId, String destinationId) { execute(originId, destinationId, TravelMode.WALK); }
+    public void walk(String originId, String destinationId) {
+        execute(originId, destinationId, TravelMode.WALK);
+    }
 
-    public void drive(String originId, String destinationId) { execute(originId, destinationId, TravelMode.DRIVE); }
+    public void drive(String originId, String destinationId) {
+        execute(originId, destinationId, TravelMode.DRIVE);
+    }
 
     public void execute(String originId, String destinationId, TravelMode mode) {
         background.execute(() -> interactor.execute(new StreetRouteInputData(originId, destinationId, mode)));

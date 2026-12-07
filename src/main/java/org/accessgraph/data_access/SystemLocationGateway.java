@@ -1,8 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.use_case.station_map.LocationGateway;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,6 +12,8 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.use_case.station_map.LocationGateway;
 
 /**
  * Reads the device's position from the operating system's own location service: the Windows location
@@ -52,7 +51,9 @@ public final class SystemLocationGateway implements LocationGateway {
     @Override
     public synchronized void start(Listener listener) throws IOException {
         stop();
-        if (launcher == null) { throw new IOException("This system has no location service the application can use."); }
+        if (launcher == null) {
+            throw new IOException("This system has no location service the application can use.");
+        }
         Process started = launcher.launch();
         long current = ++session;
         helper = started;
@@ -71,20 +72,28 @@ public final class SystemLocationGateway implements LocationGateway {
     }
 
     @Override
-    public URI settings() { return settings; }
+    public URI settings() {
+        return settings;
+    }
 
-    private synchronized boolean current(long started) { return started == session; }
+    private synchronized boolean current(long started) {
+        return started == session;
+    }
 
     private void read(Process process, long started, Listener listener) {
         try (BufferedReader lines = new BufferedReader(
                 new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             while ((line = lines.readLine()) != null) {
-                if (!current(started)) { return; }
+                if (!current(started)) {
+                    return;
+                }
                 String[] words = line.trim().split("\\s+");
                 if (words[0].equals("FIX") && words.length == 5) {
                     GeoPosition position = position(words);
-                    if (position != null) { listener.onPosition(position); }
+                    if (position != null) {
+                        listener.onPosition(position);
+                    }
                 } else if (words[0].equals("DENIED")) {
                     listener.onFailure(Failure.PERMISSION_DENIED);
                     return;
@@ -97,7 +106,9 @@ public final class SystemLocationGateway implements LocationGateway {
         } finally {
             process.destroyForcibly();
         }
-        if (current(started)) { listener.onFailure(Failure.STOPPED); }
+        if (current(started)) {
+            listener.onFailure(Failure.STOPPED);
+        }
     }
 
     /** The position a line describes, or null if the line does not describe a possible one. */
@@ -153,7 +164,9 @@ public final class SystemLocationGateway implements LocationGateway {
 
     private static String script(String name) throws IOException {
         try (InputStream stream = SystemLocationGateway.class.getResourceAsStream("/location/" + name)) {
-            if (stream == null) { throw new IOException("The location helper is missing from the application."); }
+            if (stream == null) {
+                throw new IOException("The location helper is missing from the application.");
+            }
             return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         }
     }

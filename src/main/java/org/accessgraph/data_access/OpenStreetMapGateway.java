@@ -1,8 +1,8 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.interface_adapter.TileGateway;
+import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
+import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
 
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -18,9 +18,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-
-import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
-import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
+import javax.imageio.ImageIO;
+import org.accessgraph.interface_adapter.TileGateway;
 
 /** Downloads OpenStreetMap tiles and keeps them in a disk cache that honours the provider's HTTP headers. */
 public final class OpenStreetMapGateway implements TileGateway {
@@ -53,7 +52,9 @@ public final class OpenStreetMapGateway implements TileGateway {
         if (saved != null) {
             try {
                 savedImage = decodeTile(saved.image);
-                if (saved.isFresh()) { return savedImage; }
+                if (saved.isFresh()) {
+                    return savedImage;
+                }
             } catch (IOException ignored) {
                 saved = null;
             }
@@ -64,8 +65,12 @@ public final class OpenStreetMapGateway implements TileGateway {
         HttpRequest.Builder request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(10))
                 .header("User-Agent", USER_AGENT).header("Accept", "image/png");
         if (saved != null) {
-            if (!saved.etag.isEmpty()) { request.header("If-None-Match", saved.etag); }
-            if (!saved.lastModified.isEmpty()) { request.header("If-Modified-Since", saved.lastModified); }
+            if (!saved.etag.isEmpty()) {
+                request.header("If-None-Match", saved.etag);
+            }
+            if (!saved.lastModified.isEmpty()) {
+                request.header("If-Modified-Since", saved.lastModified);
+            }
         }
         try {
             HttpResponse<byte[]> response = download(request.build());
@@ -81,7 +86,9 @@ public final class OpenStreetMapGateway implements TileGateway {
             return image;
         } catch (IOException exception) {
             // An expired tile is better than a blank square while offline or when the server is busy.
-            if (savedImage != null) { return savedImage; }
+            if (savedImage != null) {
+                return savedImage;
+            }
             throw exception;
         }
     }
@@ -98,7 +105,8 @@ public final class OpenStreetMapGateway implements TileGateway {
     }
 
     private HttpResponse<byte[]> download(HttpRequest request) throws IOException, InterruptedException {
-        CompletableFuture<HttpResponse<byte[]>> pending = client.sendAsync(request, HttpResponse.BodyHandlers.ofByteArray());
+        CompletableFuture<HttpResponse<byte[]>> pending = client.sendAsync(request,
+                HttpResponse.BodyHandlers.ofByteArray());
         try {
             return pending.get(10, TimeUnit.SECONDS);
         } catch (TimeoutException exception) {

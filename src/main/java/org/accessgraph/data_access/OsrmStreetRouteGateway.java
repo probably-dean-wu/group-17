@@ -1,9 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.StreetRoute;
-import org.accessgraph.use_case.street_route.StreetRouteGateway;
-import org.accessgraph.use_case.street_route.TravelMode;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -15,6 +11,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.accessgraph.entity.StreetRoute;
+import org.accessgraph.use_case.street_route.StreetRouteGateway;
+import org.accessgraph.use_case.street_route.TravelMode;
 
 /**
  * Asks the FOSSGIS routing service, which runs the OSRM routing engine over OpenStreetMap data, for a walking
@@ -56,7 +55,9 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
         URI uri = URI.create(service.toString().replaceAll("/+$", "") + "/" + profile + places
                 + "?overview=full&geometries=polyline6&steps=false&alternatives=false");
         long wait = lastRequest + millisBetweenRequests - System.currentTimeMillis();
-        if (wait > 0) { Thread.sleep(wait); }
+        if (wait > 0) {
+            Thread.sleep(wait);
+        }
         lastRequest = System.currentTimeMillis();
         HttpResponse<String> response;
         try {
@@ -64,8 +65,8 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
                     .header("User-Agent", USER_AGENT).header("Accept", "application/json").build(),
                     HttpResponse.BodyHandlers.ofString());
         } catch (IOException exception) {
-            throw new IOException("The street-routing service could not be reached. Check your connection and try again.",
-                    exception);
+            throw new IOException("The street-routing service could not be reached. "
+                    + "Check your connection and try again.", exception);
         }
         String body = response.body();
         Matcher code = CODE.matcher(body);
@@ -74,7 +75,8 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
             throw new IOException("There is no street route between those stations.");
         }
         if (response.statusCode() != 200 || !answer.equals("Ok")) {
-            throw new IOException("The street-routing service returned HTTP " + response.statusCode() + ". Try again later.");
+            throw new IOException("The street-routing service returned HTTP " + response.statusCode()
+                    + ". Try again later.");
         }
         Matcher geometry = GEOMETRY.matcher(body);
         Matcher duration = DURATION.matcher(body);
@@ -108,7 +110,9 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
                 int shift = 0;
                 int piece;
                 do {
-                    if (index >= packed.length()) { return; }
+                    if (index >= packed.length()) {
+                        return;
+                    }
                     piece = packed.charAt(index++) - 63;
                     value |= (long) (piece & 0x1F) << shift;
                     shift += 5;
@@ -124,7 +128,9 @@ public final class OsrmStreetRouteGateway implements StreetRouteGateway {
 
     /** Undoes the escaping of a piece of text taken from between quotes in JSON. */
     private static String unescape(String text) {
-        if (text.indexOf('\\') < 0) { return text; }
+        if (text.indexOf('\\') < 0) {
+            return text;
+        }
         StringBuilder plain = new StringBuilder();
         for (int index = 0; index < text.length(); index++) {
             char letter = text.charAt(index);

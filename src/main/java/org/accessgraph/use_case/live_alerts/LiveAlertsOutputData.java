@@ -1,10 +1,9 @@
 package org.accessgraph.use_case.live_alerts;
 
-import org.accessgraph.use_case.reroute.DisruptedConnection;
-import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
-
 import java.time.Instant;
 import java.util.List;
+import org.accessgraph.use_case.reroute.DisruptedConnection;
+import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
 
 /**
  * Which live alerts apply and what they did to the passenger's journey, as plain data the presenter can
@@ -21,6 +20,8 @@ public final class LiveAlertsOutputData {
     private final int transfers;
 
     /**
+     * Creates the result of loading or clearing live alerts.
+     *
      * @param checkedAt the moment the alerts were judged against
      * @param appliedAlerts the wording of each alert in effect that closed a supported connection
      * @param unmatchedAlerts the wording of each alert in effect that matched no supported connection

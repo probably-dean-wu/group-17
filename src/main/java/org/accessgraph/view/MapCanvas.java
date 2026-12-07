@@ -1,17 +1,8 @@
 package org.accessgraph.view;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.entity.Station;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.use_case.station_map.MapViewport;
+import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
+import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
 
-import javax.swing.AbstractAction;
-import javax.swing.BorderFactory;
-import javax.swing.JPanel;
-import javax.swing.KeyStroke;
-import javax.swing.SwingUtilities;
-import javax.swing.Timer;
-import javax.swing.border.Border;
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -36,16 +27,27 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
-
-import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
-import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
+import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import javax.swing.border.Border;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.entity.Station;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.use_case.station_map.MapViewport;
 
 /** Paints map tiles straight from memory so panning and zooming never wait for the network. */
 final class MapCanvas extends JPanel {
     interface Gestures {
         void zoom(double steps, double xFraction, double yFraction);
+
         void zoomStep(int direction);
+
         void pan(double xFraction, double yFraction);
+
         /** Turns the map clockwise by this many degrees; turning is optional, so the default does nothing. */
         default void turn(double degrees) { }
     }
@@ -126,14 +128,20 @@ final class MapCanvas extends JPanel {
                     // Dragging sideways with the secondary button turns the map about its middle.
                     int across = event.getX() - turning.x;
                     turning = event.getPoint();
-                    if (across != 0) { gestures.turn(across * TURN_PER_PIXEL); }
+                    if (across != 0) {
+                        gestures.turn(across * TURN_PER_PIXEL);
+                    }
                     return;
                 }
-                if (last == null) { return; }
+                if (last == null) {
+                    return;
+                }
                 int dx = event.getX() - last.x;
                 int dy = event.getY() - last.y;
                 last = event.getPoint();
-                if (dx != 0 || dy != 0) { gestures.pan(dx / (double) getWidth(), dy / (double) getHeight()); }
+                if (dx != 0 || dy != 0) {
+                    gestures.pan(dx / (double) getWidth(), dy / (double) getHeight());
+                }
             }
 
             @Override public void mouseReleased(MouseEvent event) {
@@ -143,7 +151,9 @@ final class MapCanvas extends JPanel {
 
             /** A click on a station picks it; a double-click zooms in one level on the place clicked. */
             @Override public void mouseClicked(MouseEvent event) {
-                if (viewport == null || !SwingUtilities.isLeftMouseButton(event)) { return; }
+                if (viewport == null || !SwingUtilities.isLeftMouseButton(event)) {
+                    return;
+                }
                 Station under = stationAt(event.getX(), event.getY());
                 if (event.getClickCount() == 1 && under != null) {
                     picked.accept(under);
@@ -159,7 +169,9 @@ final class MapCanvas extends JPanel {
             }
 
             @Override public void mouseWheelMoved(MouseWheelEvent event) {
-                if (viewport == null || last != null) { return; }
+                if (viewport == null || last != null) {
+                    return;
+                }
                 event.consume();
                 double steps = -event.getPreciseWheelRotation() * ZOOM_PER_NOTCH;
                 if (steps != 0) {
@@ -174,25 +186,44 @@ final class MapCanvas extends JPanel {
         bind("RIGHT", () -> gestures.pan(-0.15, 0));
         bind("UP", () -> gestures.pan(0, 0.15));
         bind("DOWN", () -> gestures.pan(0, -0.15));
-        for (String key : new String[]{"EQUALS", "shift EQUALS", "PLUS", "ADD"}) { bind(key, () -> gestures.zoomStep(1)); }
-        for (String key : new String[]{"MINUS", "SUBTRACT"}) { bind(key, () -> gestures.zoomStep(-1)); }
+        for (String key : new String[]{"EQUALS", "shift EQUALS", "PLUS", "ADD"}) {
+            bind(key, () -> gestures.zoomStep(1));
+        }
+        for (String key : new String[]{"MINUS", "SUBTRACT"}) {
+            bind(key, () -> gestures.zoomStep(-1));
+        }
         Border focus = BorderFactory.createLineBorder(Ui.ACCENT, 2);
         addFocusListener(new FocusAdapter() {
-            @Override public void focusGained(FocusEvent event) { if (Ui.fromKeyboard(event)) { setBorder(focus); } }
-            @Override public void focusLost(FocusEvent event) { setBorder(null); }
+            @Override public void focusGained(FocusEvent event) {
+                if (Ui.fromKeyboard(event)) {
+                    setBorder(focus);
+                }
+            }
+
+            @Override public void focusLost(FocusEvent event) {
+                setBorder(null);
+            }
         });
     }
 
     private void bind(String key, Runnable action) {
         getInputMap(WHEN_FOCUSED).put(KeyStroke.getKeyStroke(key), key);
         getActionMap().put(key, new AbstractAction() {
-            @Override public void actionPerformed(ActionEvent event) { if (viewport != null) { action.run(); } }
+            @Override public void actionPerformed(ActionEvent event) {
+                if (viewport != null) {
+                    action.run();
+                }
+            }
         });
     }
 
-    void setStations(List<Station> stations) { this.stations = List.copyOf(stations); }
+    void setStations(List<Station> stations) {
+        this.stations = List.copyOf(stations);
+    }
 
     /**
+     * Sets the names drawn over the map.
+     *
      * @param waiting run when a frame had to leave some names out for lack of time, so that the owner can
      *                paint another frame
      */
@@ -208,7 +239,9 @@ final class MapCanvas extends JPanel {
     }
 
     /** Has {@code picked} run with the station whenever one is clicked on the map. */
-    void onPick(Consumer<Station> picked) { this.picked = picked; }
+    void onPick(Consumer<Station> picked) {
+        this.picked = picked;
+    }
 
     /** Singles a place out with a larger marker in {@code tone} and its name, at every zoom. */
     void setChosen(String name, double latitude, double longitude, Color tone) {
@@ -218,7 +251,9 @@ final class MapCanvas extends JPanel {
     }
 
     void clearChosen() {
-        if (chosen == null) { return; }
+        if (chosen == null) {
+            return;
+        }
         chosen = null;
         repaint();
     }
@@ -238,16 +273,22 @@ final class MapCanvas extends JPanel {
         return nearest;
     }
 
-    void setTracks(List<TransitLine> tracks) { this.tracks = List.copyOf(tracks); }
+    void setTracks(List<TransitLine> tracks) {
+        this.tracks = List.copyOf(tracks);
+    }
 
     /** Draws the transit lines over the map and leaves the landmarks out, or goes back to the ordinary map. */
     void setTransit(boolean shown) {
         transit = shown;
-        if (labels != null) { labels.setLandmarks(!shown); }
+        if (labels != null) {
+            labels.setLandmarks(!shown);
+        }
         repaint();
     }
 
-    boolean showsTransit() { return transit; }
+    boolean showsTransit() {
+        return transit;
+    }
 
     /** The colour a line is known by, from the TTC's own map. */
     static Color lineColour(String line) {
@@ -260,7 +301,9 @@ final class MapCanvas extends JPanel {
     }
 
     void setCovered(List<Rectangle> covered) {
-        if (covered.equals(this.covered)) { return; }
+        if (covered.equals(this.covered)) {
+            return;
+        }
         this.covered = List.copyOf(covered);
         repaint();
     }
@@ -271,7 +314,9 @@ final class MapCanvas extends JPanel {
         repaint();
     }
 
-    void setViewport(MapViewport viewport) { setViewport(viewport, viewport); }
+    void setViewport(MapViewport viewport) {
+        setViewport(viewport, viewport);
+    }
 
     /**
      * Shows {@code viewport} now. {@code heading} is the view a zoom in progress will come to rest on. Tiles
@@ -293,7 +338,9 @@ final class MapCanvas extends JPanel {
             List<Tile> visible = visibleTiles(heading);
             visible.sort(Comparator.comparingDouble(tile -> tile.distanceSquared(centerX, centerY)));
             List<Long> keys = new ArrayList<>(visible.size());
-            for (Tile tile : visible) { keys.add(TileLoader.key(tile.zoom, tile.x, tile.y)); }
+            for (Tile tile : visible) {
+                keys.add(TileLoader.key(tile.zoom, tile.x, tile.y));
+            }
             tiles.want(keys);
         }
     }
@@ -304,9 +351,15 @@ final class MapCanvas extends JPanel {
     }
 
     void setPosition(GeoPosition position) {
-        if (position == this.position) { return; }
+        if (position == this.position) {
+            return;
+        }
         this.position = position;
-        if (position == null) { pulse.stop(); } else { pulse.start(); }
+        if (position == null) {
+            pulse.stop();
+        } else {
+            pulse.start();
+        }
         repaint();
     }
 
@@ -322,13 +375,17 @@ final class MapCanvas extends JPanel {
 
     /** Everything that changes the map asks for a repaint, which is also when its blurred copy goes stale. */
     @Override public void repaint(long time, int x, int y, int width, int height) {
-        if (!quiet) { frostedStale = true; }
+        if (!quiet) {
+            frostedStale = true;
+        }
         super.repaint(time, x, y, width, height);
     }
 
     /** Redraws just the ring around the device position, so that it appears to pulse. */
     private void beat() {
-        if (position == null || viewport == null) { return; }
+        if (position == null || viewport == null) {
+            return;
+        }
         MapViewport.Pixel point = viewport.screenPoint(position.getLatitude(), position.getLongitude());
         quiet = true;
         repaint((int) point.x - 42, (int) point.y - 42, 84, 84);
@@ -337,7 +394,9 @@ final class MapCanvas extends JPanel {
 
     /** A small, blurred copy of the map for glass controls to show through; null until there is a map. */
     BufferedImage frosted() {
-        if (viewport == null || getWidth() < 1 || getHeight() < 1) { return null; }
+        if (viewport == null || getWidth() < 1 || getHeight() < 1) {
+            return null;
+        }
         BufferedImage buffer = Glass.snapshot(frosted, getWidth(), getHeight());
         if (buffer != frosted || frostedStale) {
             frosted = buffer;
@@ -367,7 +426,9 @@ final class MapCanvas extends JPanel {
     private void paintScene(Graphics2D g, boolean detail) {
         g.setColor(getBackground());
         g.fillRect(0, 0, getWidth(), getHeight());
-        if (viewport == null) { return; }
+        if (viewport == null) {
+            return;
+        }
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
         // The ground is laid out north up and then turned about the middle of the view. Everything drawn
@@ -409,20 +470,28 @@ final class MapCanvas extends JPanel {
             disc(g, point, 10.5, Color.WHITE);
             disc(g, point, 7.5, chosenTone);
         }
-        if (!detail) { return; }
+        if (!detail) {
+            return;
+        }
         List<Rectangle> taken = new ArrayList<>(covered);
         int reach = (int) Math.ceil(dot) + 3;
-        for (Pin pin : pins) { taken.add(new Rectangle(pin.x - reach, pin.y - reach, 2 * reach, 2 * reach)); }
+        for (Pin pin : pins) {
+            taken.add(new Rectangle(pin.x - reach, pin.y - reach, 2 * reach, 2 * reach));
+        }
         drawTrailStops(g);
         List<Tag> ends = placeEnds(g, taken);
         List<Tag> tags = placeTags(g, pins, taken, ends);
         // A moving map gets little time for making names into pictures, so that it keeps moving smoothly.
         long making = viewport == heading ? MAKING_NANOS : HURRIED_MAKING_NANOS;
         // Names not ready in time for this frame are brought in by another frame.
-        if (labels != null && labels.paint(g, viewport, taken, making)) { namesWaiting.run(); }
+        if (labels != null && labels.paint(g, viewport, taken, making)) {
+            namesWaiting.run();
+        }
         drawTags(g, tags, tagOpacity());
         drawTags(g, ends, 1);
-        if (position == null) { return; }
+        if (position == null) {
+            return;
+        }
         MapViewport.Pixel point = viewport.screenPoint(position.getLatitude(), position.getLongitude());
         int x = (int) Math.round(point.x);
         int y = (int) Math.round(point.y);
@@ -441,7 +510,9 @@ final class MapCanvas extends JPanel {
 
     /** The transit lines, each in its own colour with a surround that lifts it off the streets. */
     private void drawTracks(Graphics2D g) {
-        if (!transit || tracks.isEmpty()) { return; }
+        if (!transit || tracks.isEmpty()) {
+            return;
+        }
         java.util.Map<String, Path2D.Double> lines = new java.util.LinkedHashMap<>();
         for (TransitLine track : tracks) {
             MapViewport.Pixel from = viewport.screenPoint(track.fromLatitude, track.fromLongitude);
@@ -456,7 +527,9 @@ final class MapCanvas extends JPanel {
             float wide = (float) Math.max(2.5, Math.min(5, viewport.getZoom() - 9));
             pen.setColor(Ui.dark() ? new Color(20, 22, 26, 200) : new Color(255, 255, 255, 220));
             pen.setStroke(new BasicStroke(wide + 3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            for (Path2D.Double path : lines.values()) { pen.draw(path); }
+            for (Path2D.Double path : lines.values()) {
+                pen.draw(path);
+            }
             pen.setStroke(new BasicStroke(wide, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             for (java.util.Map.Entry<String, Path2D.Double> line : lines.entrySet()) {
                 pen.setColor(lineColour(line.getKey()));
@@ -469,11 +542,18 @@ final class MapCanvas extends JPanel {
 
     /** The line of the journey. It goes under the station dots, so the stations along it stay visible. */
     private void drawTrail(Graphics2D g) {
-        if (trail.size() < 2) { return; }
+        if (trail.size() < 2) {
+            return;
+        }
         Path2D.Double line = new Path2D.Double();
         for (int index = 0; index < trail.size(); index++) {
-            MapViewport.Pixel point = viewport.screenPoint(trail.get(index).getLatitude(), trail.get(index).getLongitude());
-            if (index == 0) { line.moveTo(point.x, point.y); } else { line.lineTo(point.x, point.y); }
+            MapViewport.Pixel point = viewport.screenPoint(trail.get(index).getLatitude(),
+                    trail.get(index).getLongitude());
+            if (index == 0) {
+                line.moveTo(point.x, point.y);
+            } else {
+                line.lineTo(point.x, point.y);
+            }
         }
         Graphics2D pen = (Graphics2D) g.create();
         try {
@@ -492,12 +572,16 @@ final class MapCanvas extends JPanel {
 
     /** Marks where the journey starts, where it stops on the way, and, most boldly, where it ends. */
     private void drawTrailStops(Graphics2D g) {
-        if (trail.size() < 2) { return; }
+        if (trail.size() < 2) {
+            return;
+        }
         for (int index = 0; index < trail.size(); index++) {
             PlanRouteState.Point stop = trail.get(index);
             boolean first = index == 0;
             boolean last = index == trail.size() - 1;
-            if (stop.getName().isEmpty() && !first && !last) { continue; }
+            if (stop.getName().isEmpty() && !first && !last) {
+                continue;
+            }
             MapViewport.Pixel point = viewport.screenPoint(stop.getLatitude(), stop.getLongitude());
             if (last) {
                 disc(g, point, 10.5, Color.WHITE);
@@ -524,7 +608,9 @@ final class MapCanvas extends JPanel {
         List<Tag> tags = new ArrayList<>();
         // The station that was picked comes first, then the journey's destination and its start.
         List<PlanRouteState.Point> marked = new ArrayList<>();
-        if (chosen != null) { marked.add(chosen); }
+        if (chosen != null) {
+            marked.add(chosen);
+        }
         if (trail.size() >= 2) {
             marked.add(trail.get(trail.size() - 1));
             marked.add(trail.get(0));
@@ -533,8 +619,12 @@ final class MapCanvas extends JPanel {
         int height = metrics.getAscent() + metrics.getDescent() + 2 * LABEL_PADDING_Y;
         Rectangle bounds = new Rectangle(0, 0, getWidth(), getHeight());
         for (PlanRouteState.Point end : marked) {
-            if (end.getName().isEmpty()) { continue; }
-            if (tags.stream().anyMatch(tag -> tag.pin.name.equals(end.getName()))) { continue; }
+            if (end.getName().isEmpty()) {
+                continue;
+            }
+            if (tags.stream().anyMatch(tag -> tag.pin.name.equals(end.getName()))) {
+                continue;
+            }
             MapViewport.Pixel point = viewport.screenPoint(end.getLatitude(), end.getLongitude());
             Pin pin = new Pin(end.getName(), (int) Math.round(point.x), (int) Math.round(point.y));
             taken.add(new Rectangle(pin.x - 12, pin.y - 12, 24, 24));
@@ -542,8 +632,11 @@ final class MapCanvas extends JPanel {
             for (int[] direction : LABEL_DIRECTIONS) {
                 int endX = pin.x + direction[0] * (LEADER_X + 4);
                 int endY = pin.y + direction[1] * (LEADER_Y + 4);
-                Rectangle label = new Rectangle(direction[0] > 0 ? endX : endX - width, endY - height / 2, width, height);
-                if (!bounds.contains(label) || taken.stream().anyMatch(label::intersects)) { continue; }
+                Rectangle label = new Rectangle(direction[0] > 0 ? endX : endX - width, endY - height / 2, width,
+                        height);
+                if (!bounds.contains(label) || taken.stream().anyMatch(label::intersects)) {
+                    continue;
+                }
                 taken.add(label);
                 tags.add(new Tag(pin, label, direction, endX, endY, end == chosen ? chosenTone : TRAIL_EDGE, 9));
                 break;
@@ -557,7 +650,9 @@ final class MapCanvas extends JPanel {
             int parentX = tile.x >> levels;
             int parentY = tile.y >> levels;
             BufferedImage image = tiles.get(tile.zoom - levels, parentX, parentY);
-            if (image == null) { continue; }
+            if (image == null) {
+                continue;
+            }
             // Tile pictures are larger than a tile's 256 points on a dense display.
             double span = image.getWidth() / (double) (1 << levels);
             int sourceX = (int) Math.round((tile.x - (parentX << levels)) * span);
@@ -570,7 +665,9 @@ final class MapCanvas extends JPanel {
 
     private void drawDescendants(Graphics2D g, int zoom, int x, int y, int left, int top, int right, int bottom,
                                  int depth) {
-        if (zoom >= MAX_ZOOM) { return; }
+        if (zoom >= MAX_ZOOM) {
+            return;
+        }
         int middleX = (left + right) / 2;
         int middleY = (top + bottom) / 2;
         for (int row = 0; row < 2; row++) {
@@ -602,7 +699,9 @@ final class MapCanvas extends JPanel {
      */
     private List<Tag> placeTags(Graphics2D g, List<Pin> pins, List<Rectangle> taken, List<Tag> ends) {
         List<Tag> tags = new ArrayList<>();
-        if (tagOpacity() == 0 || pins.isEmpty()) { return tags; }
+        if (tagOpacity() == 0 || pins.isEmpty()) {
+            return tags;
+        }
         FontMetrics metrics = g.getFontMetrics(LABEL_FONT);
         int height = metrics.getAscent() + metrics.getDescent() + 2 * LABEL_PADDING_Y;
         Rectangle bounds = new Rectangle(0, 0, getWidth(), getHeight());
@@ -621,7 +720,9 @@ final class MapCanvas extends JPanel {
                 int endY = pin.y + direction[1] * LEADER_Y;
                 Rectangle label = new Rectangle(direction[0] > 0 ? endX : endX - width, endY - height / 2,
                         width, height);
-                if (!bounds.contains(label) || taken.stream().anyMatch(label::intersects)) { continue; }
+                if (!bounds.contains(label) || taken.stream().anyMatch(label::intersects)) {
+                    continue;
+                }
                 taken.add(label);
                 tags.add(new Tag(pin, label, direction, endX, endY, Ui.STATION, 6));
                 break;
@@ -632,7 +733,9 @@ final class MapCanvas extends JPanel {
 
     /** Draws each placed station name in a pill joined to its dot by a short leader line. */
     private void drawTags(Graphics2D graphics, List<Tag> tags, double opacity) {
-        if (tags.isEmpty()) { return; }
+        if (tags.isEmpty()) {
+            return;
+        }
         Graphics2D g = (Graphics2D) graphics.create();
         try {
             g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, (float) opacity));

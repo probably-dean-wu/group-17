@@ -1,14 +1,5 @@
 package org.accessgraph.view;
 
-import javax.swing.Box;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
-import javax.swing.Timer;
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -25,6 +16,15 @@ import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.util.Arrays;
 import java.util.function.BiPredicate;
+import javax.swing.Box;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 /**
  * The sign-in screen: a glass card floating over a small transit map. The lines draw themselves when the
@@ -73,7 +73,7 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
         credentials.setHorizontalAlignment(SwingConstants.CENTER);
         credentials.getAccessibleContext().setAccessibleName(
                 "Demo username " + demoUsername + ". Demo password " + demoPassword);
-        JComponent divider = Ui.hairline();
+        final JComponent divider = Ui.hairline();
 
         form.add(new AppIcon());
         form.add(Box.createVerticalStrut(10));
@@ -101,12 +101,20 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
 
         // Play the arrival each time the screen comes into view: at start-up and again after signing out.
         addHierarchyListener(event -> {
-            if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) == 0) { return; }
-            if (isShowing()) { arrive(); } else { clock.stop(); }
+            if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) == 0) {
+                return;
+            }
+            if (isShowing()) {
+                arrive();
+            } else {
+                clock.stop();
+            }
         });
     }
 
-    void focusUsername() { username.requestFocusInWindow(); }
+    void focusUsername() {
+        username.requestFocusInWindow();
+    }
 
     private void arrive() {
         shownAt = System.nanoTime();
@@ -121,7 +129,9 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
     }
 
     /** Seconds since the screen appeared; far enough along that everything is drawn when motion is reduced. */
-    private double seconds() { return clock.isRunning() ? (System.nanoTime() - shownAt) / 1e9 : 60; }
+    private double seconds() {
+        return clock.isRunning() ? (System.nanoTime() - shownAt) / 1e9 : 60;
+    }
 
     private void submit() {
         char[] secret = password.getPassword();
@@ -160,7 +170,9 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
 
     /** The transit map as seen through the card: a blurred copy, lined up behind it. */
     @Override public boolean paintBehind(Graphics2D pane, JComponent over) {
-        if (getWidth() < 1 || getHeight() < 1) { return false; }
+        if (getWidth() < 1 || getHeight() < 1) {
+            return false;
+        }
         BufferedImage buffer = Glass.snapshot(frosted, getWidth(), getHeight());
         if (buffer != frosted || frostedStale) {
             frosted = buffer;
@@ -186,7 +198,9 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
     private static final class AppIcon extends JComponent {
         private static final int SIZE = 64;
 
-        AppIcon() { setPreferredSize(new Dimension(SIZE, SIZE + 8)); }
+        AppIcon() {
+            setPreferredSize(new Dimension(SIZE, SIZE + 8));
+        }
 
         @Override protected void paintComponent(Graphics graphics) {
             Graphics2D g = Ui.smooth(graphics);
@@ -254,7 +268,9 @@ final class LoginPanel extends JPanel implements Glass.Backdrop {
             }
             for (int stop = 0; stop < STOPS.length; stop++) {
                 double grown = Anim.SPRING.at(Math.max(0, Math.min(1, (seconds - 1.2 - 0.05 * stop) / 0.5)));
-                if (grown <= 0) { continue; }
+                if (grown <= 0) {
+                    continue;
+                }
                 boolean interchange = STOPS[stop][2] < 0;
                 double radius = (interchange ? 12 : 9) * grown;
                 Ellipse2D mark = new Ellipse2D.Double(STOPS[stop][0] - radius, STOPS[stop][1] - radius, 2 * radius,

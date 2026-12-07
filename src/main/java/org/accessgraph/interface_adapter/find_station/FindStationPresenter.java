@@ -1,19 +1,20 @@
 package org.accessgraph.interface_adapter.find_station;
 
-import org.accessgraph.use_case.find_station.FindStationOutputBoundary;
-import org.accessgraph.use_case.find_station.FindStationOutputData;
-
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import org.accessgraph.use_case.find_station.FindStationOutputBoundary;
+import org.accessgraph.use_case.find_station.FindStationOutputData;
 
 /** Words what is known about stations for the search list and the station card. */
 public final class FindStationPresenter implements FindStationOutputBoundary {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMMM d, uuuu", Locale.CANADA);
     private final FindStationViewModel viewModel;
 
-    public FindStationPresenter(FindStationViewModel viewModel) { this.viewModel = viewModel; }
+    public FindStationPresenter(FindStationViewModel viewModel) {
+        this.viewModel = viewModel;
+    }
 
     @Override
     public void presentMatches(List<FindStationOutputData> matches) {
@@ -36,10 +37,14 @@ public final class FindStationPresenter implements FindStationOutputBoundary {
     }
 
     @Override
-    public void presentNothing() { show(FindStationState.empty()); }
+    public void presentNothing() {
+        show(FindStationState.empty());
+    }
 
     @Override
-    public void presentFailure(String message) { show(new FindStationState(List.of(), null, message)); }
+    public void presentFailure(String message) {
+        show(new FindStationState(List.of(), null, message));
+    }
 
     private void show(FindStationState state) {
         viewModel.setState(state);

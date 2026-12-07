@@ -1,9 +1,8 @@
 package org.accessgraph.interface_adapter.reroute;
 
-import org.accessgraph.use_case.reroute.DisruptedConnection;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.use_case.reroute.DisruptedConnection;
 
 /** Wording shared by the presenters that write to the disruption view. */
 final class DisruptionText {

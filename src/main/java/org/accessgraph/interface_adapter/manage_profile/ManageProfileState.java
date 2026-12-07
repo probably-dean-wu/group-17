@@ -18,6 +18,7 @@ public final class ManageProfileState {
     private final String error;
     private final boolean needsConfirmation;
 
+    /** Creates what the profile view shows: the settings, their status and any error. */
     public ManageProfileState(boolean wheelchairRequired, boolean stairsAllowed, boolean escalatorsAllowed,
                               int maxTransfers, String status, List<String> details, String error,
                               boolean needsConfirmation, String summary) {
@@ -59,7 +60,9 @@ public final class ManageProfileState {
         return maxTransfers;
     }
 
-    public String getSummary() { return summary; }
+    public String getSummary() {
+        return summary;
+    }
 
     public String getStatus() {
         return status;
