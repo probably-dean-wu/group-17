@@ -1,8 +1,7 @@
 package org.accessgraph.use_case.manage_profile;
 
-import org.accessgraph.entity.AccessibilityProfile;
-
 import java.util.Optional;
+import org.accessgraph.entity.AccessibilityProfile;
 
 /**
  * Restores and saves the passenger's accessibility profile. A new profile only takes effect once it has been

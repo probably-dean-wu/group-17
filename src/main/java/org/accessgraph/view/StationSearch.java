@@ -1,29 +1,13 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.BrowserGateway;
-import org.accessgraph.interface_adapter.find_station.FindStationController;
-import org.accessgraph.interface_adapter.find_station.FindStationState;
-import org.accessgraph.interface_adapter.find_station.FindStationViewModel;
-
-import javax.accessibility.AccessibleContext;
-import javax.accessibility.AccessibleRole;
-import javax.swing.AbstractAction;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.KeyStroke;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FontMetrics;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
@@ -36,6 +20,21 @@ import java.awt.geom.RoundRectangle2D;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.accessibility.AccessibleContext;
+import javax.accessibility.AccessibleRole;
+import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.KeyStroke;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import org.accessgraph.interface_adapter.BrowserGateway;
+import org.accessgraph.interface_adapter.find_station.FindStationController;
+import org.accessgraph.interface_adapter.find_station.FindStationState;
+import org.accessgraph.interface_adapter.find_station.FindStationViewModel;
 
 /**
  * Station search, floating over the map: a field to type a station's name into, the stations that match, and

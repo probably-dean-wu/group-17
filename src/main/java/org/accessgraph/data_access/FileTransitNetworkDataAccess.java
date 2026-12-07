@@ -1,10 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.Connection;
-import org.accessgraph.entity.Station;
-import org.accessgraph.entity.TransitNetwork;
-import org.accessgraph.use_case.plan_route.TransitNetworkDataAccessInterface;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,6 +9,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.accessgraph.entity.Connection;
+import org.accessgraph.entity.Station;
+import org.accessgraph.entity.TransitNetwork;
+import org.accessgraph.use_case.plan_route.TransitNetworkDataAccessInterface;
 
 /** Builds the network from the bundled stations and the connections file (rows work in both directions). */
 public final class FileTransitNetworkDataAccess implements TransitNetworkDataAccessInterface {

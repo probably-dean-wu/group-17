@@ -1,7 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.interface_adapter.VectorTile;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -9,6 +7,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.accessgraph.interface_adapter.VectorTile;
 
 /**
  * Reads a tile in the Mapbox Vector Tile format, which is a small protocol-buffers message: a tile holds

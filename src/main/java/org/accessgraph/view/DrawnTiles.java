@@ -1,8 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.VectorTile;
-import org.accessgraph.interface_adapter.VectorTileGateway;
-
 import java.awt.GraphicsEnvironment;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -12,6 +9,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.LinkedBlockingDeque;
+import org.accessgraph.interface_adapter.VectorTile;
+import org.accessgraph.interface_adapter.VectorTileGateway;
 
 /**
  * Turns raw map data into tile pictures. One square of data serves several tiles: it is drawn one level

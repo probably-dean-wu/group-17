@@ -1,11 +1,10 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.interface_adapter.AppearanceGateway;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
+import org.accessgraph.interface_adapter.AppearanceGateway;
 
 /**
  * Reads the light or dark appearance chosen in the system's settings: the app mode on Windows and the

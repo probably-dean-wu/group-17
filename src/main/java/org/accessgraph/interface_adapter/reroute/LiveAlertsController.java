@@ -1,9 +1,8 @@
 package org.accessgraph.interface_adapter.reroute;
 
+import java.time.Clock;
 import org.accessgraph.use_case.live_alerts.LiveAlertsInputBoundary;
 import org.accessgraph.use_case.live_alerts.LiveAlertsInputData;
-
-import java.time.Clock;
 
 /**
  * Starts the live-alerts use case with the journey the passenger last searched for and the current

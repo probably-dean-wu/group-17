@@ -1,17 +1,16 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
-import org.accessgraph.interface_adapter.reroute.RerouteViewModel;
-
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
+import org.accessgraph.interface_adapter.reroute.RerouteViewModel;
 
 /**
  * The glass panel floating beside the map: one section plans a route, one simulates disruptions, one keeps

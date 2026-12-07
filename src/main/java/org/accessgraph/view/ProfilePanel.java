@@ -1,21 +1,20 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileController;
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileState;
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
-
-import javax.accessibility.AccessibleContext;
-import javax.swing.BorderFactory;
-import javax.swing.JComponent;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextArea;
 import java.awt.BorderLayout;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.util.List;
+import javax.accessibility.AccessibleContext;
+import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileController;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileState;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
 
 /** Lets the passenger choose and save their accessibility needs, and explains what they mean for routes. */
 public final class ProfilePanel extends JPanel {

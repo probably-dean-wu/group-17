@@ -1,21 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.BrowserGateway;
-import org.accessgraph.interface_adapter.LocationController;
-import org.accessgraph.interface_adapter.find_station.FindStationState;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
-import org.accessgraph.use_case.station_map.LocationGateway;
-import org.accessgraph.use_case.station_map.MapSession;
-import org.accessgraph.use_case.station_map.MapViewport;
-
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-import javax.swing.Timer;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -35,6 +19,21 @@ import java.time.Clock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import org.accessgraph.interface_adapter.BrowserGateway;
+import org.accessgraph.interface_adapter.LocationController;
+import org.accessgraph.interface_adapter.find_station.FindStationState;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
+import org.accessgraph.use_case.station_map.LocationGateway;
+import org.accessgraph.use_case.station_map.MapSession;
+import org.accessgraph.use_case.station_map.MapViewport;
 
 /**
  * The map fills the whole window. Its controls are separate pieces of glass floating above it, and the

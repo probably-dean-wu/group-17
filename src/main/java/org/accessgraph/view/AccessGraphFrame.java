@@ -1,11 +1,10 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.AppearanceGateway;
-
-import javax.swing.JFrame;
 import java.awt.Dimension;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import javax.swing.JFrame;
+import org.accessgraph.interface_adapter.AppearanceGateway;
 
 /** Desktop window; Swing components are constructed and updated on the event dispatch thread. */
 public final class AccessGraphFrame extends JFrame {

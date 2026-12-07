@@ -1,9 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.StreetRoute;
-import org.accessgraph.use_case.street_route.StreetRouteGateway;
-import org.accessgraph.use_case.street_route.TravelMode;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -15,6 +11,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.accessgraph.entity.StreetRoute;
+import org.accessgraph.use_case.street_route.StreetRouteGateway;
+import org.accessgraph.use_case.street_route.TravelMode;
 
 /**
  * Asks the FOSSGIS routing service, which runs the OSRM routing engine over OpenStreetMap data, for a walking

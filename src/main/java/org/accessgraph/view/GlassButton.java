@@ -1,14 +1,13 @@
 package org.accessgraph.view;
 
-import javax.swing.JButton;
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FontMetrics;
 import java.awt.GradientPaint;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.LinearGradientPaint;
 import java.awt.Shape;
 import java.awt.event.FocusAdapter;
@@ -16,6 +15,7 @@ import java.awt.event.FocusEvent;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.JButton;
 
 /**
  * A capsule-shaped button that lifts under the pointer and gives when pressed. Its bounds reach

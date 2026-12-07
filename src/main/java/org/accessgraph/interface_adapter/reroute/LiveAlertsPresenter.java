@@ -1,13 +1,12 @@
 package org.accessgraph.interface_adapter.reroute;
 
-import org.accessgraph.use_case.live_alerts.LiveAlertsOutputBoundary;
-import org.accessgraph.use_case.live_alerts.LiveAlertsOutputData;
-import org.accessgraph.use_case.reroute.DisruptedConnection;
-
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.use_case.live_alerts.LiveAlertsOutputBoundary;
+import org.accessgraph.use_case.live_alerts.LiveAlertsOutputData;
+import org.accessgraph.use_case.reroute.DisruptedConnection;
 
 /** Formats the result of loading or clearing live alerts into text for the disruption view's model. */
 public final class LiveAlertsPresenter implements LiveAlertsOutputBoundary {

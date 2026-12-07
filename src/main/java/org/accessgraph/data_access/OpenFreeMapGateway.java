@@ -1,8 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.interface_adapter.VectorTile;
-import org.accessgraph.interface_adapter.VectorTileGateway;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URI;
@@ -20,6 +17,8 @@ import java.util.concurrent.TimeoutException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
+import org.accessgraph.interface_adapter.VectorTile;
+import org.accessgraph.interface_adapter.VectorTileGateway;
 
 /**
  * Downloads raw map data from OpenFreeMap, which publishes OpenStreetMap data as vector tiles in the

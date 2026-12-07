@@ -1,25 +1,16 @@
 package org.accessgraph.view;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.entity.Station;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.use_case.station_map.MapViewport;
+import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
+import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
 
-import javax.swing.AbstractAction;
-import javax.swing.BorderFactory;
-import javax.swing.JPanel;
-import javax.swing.KeyStroke;
-import javax.swing.SwingUtilities;
-import javax.swing.Timer;
-import javax.swing.border.Border;
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.FontMetrics;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
@@ -36,9 +27,17 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
-
-import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
-import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
+import javax.swing.AbstractAction;
+import javax.swing.BorderFactory;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import javax.swing.border.Border;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.entity.Station;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.use_case.station_map.MapViewport;
 
 /** Paints map tiles straight from memory so panning and zooming never wait for the network. */
 final class MapCanvas extends JPanel {

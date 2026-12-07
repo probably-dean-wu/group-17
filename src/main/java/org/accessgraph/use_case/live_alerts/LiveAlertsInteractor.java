@@ -1,5 +1,11 @@
 package org.accessgraph.use_case.live_alerts;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import org.accessgraph.entity.Connection;
 import org.accessgraph.entity.Disruption;
 import org.accessgraph.entity.Route;
@@ -13,13 +19,6 @@ import org.accessgraph.use_case.reroute.DisruptedConnection;
 import org.accessgraph.use_case.reroute.DisruptionDataAccessInterface;
 import org.accessgraph.use_case.reroute.JourneyRecalculator;
 import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
 /**
  * Brings the transit agency's live no-service alerts into the routing conditions. Each alert in effect

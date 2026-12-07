@@ -1,12 +1,11 @@
 package org.accessgraph.use_case.reroute;
 
+import java.util.Optional;
 import org.accessgraph.entity.AccessibilityProfile;
 import org.accessgraph.entity.Route;
 import org.accessgraph.entity.TransitNetwork;
 import org.accessgraph.use_case.plan_route.ProfileDataAccessInterface;
 import org.accessgraph.use_case.plan_route.RouteFinder;
-
-import java.util.Optional;
 
 /**
  * Finds the route for the passenger's journey under the disruptions that are active at the moment it is

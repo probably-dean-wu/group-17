@@ -1,10 +1,11 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.reroute.LiveAlertsController;
-import org.accessgraph.interface_adapter.reroute.RerouteController;
-import org.accessgraph.interface_adapter.reroute.RerouteState;
-import org.accessgraph.interface_adapter.reroute.RerouteViewModel;
-
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import javax.swing.DefaultListModel;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -13,12 +14,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import org.accessgraph.interface_adapter.reroute.LiveAlertsController;
+import org.accessgraph.interface_adapter.reroute.RerouteController;
+import org.accessgraph.interface_adapter.reroute.RerouteState;
+import org.accessgraph.interface_adapter.reroute.RerouteViewModel;
 
 /**
  * Lets the passenger simulate a disruption on one connection and restore it afterwards, load or clear the

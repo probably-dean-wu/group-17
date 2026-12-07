@@ -1,11 +1,11 @@
 package org.accessgraph.view;
 
-import javax.swing.JComponent;
 import java.awt.Graphics2D;
 import java.awt.GraphicsConfiguration;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.function.Consumer;
+import javax.swing.JComponent;
 
 /**
  * Keeps a picture of the parts of a component that change only with its size, such as a soft shadow or a

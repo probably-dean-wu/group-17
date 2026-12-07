@@ -1,16 +1,15 @@
 package org.accessgraph.interface_adapter.street_route;
 
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
-import org.accessgraph.use_case.street_route.StreetRouteOutputBoundary;
-import org.accessgraph.use_case.street_route.StreetRouteOutputData;
-import org.accessgraph.use_case.street_route.TravelMode;
-
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executor;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
+import org.accessgraph.use_case.street_route.StreetRouteOutputBoundary;
+import org.accessgraph.use_case.street_route.StreetRouteOutputData;
+import org.accessgraph.use_case.street_route.TravelMode;
 
 /**
  * Words a walking or driving route for the route planner. It writes to the planner's own view model, so the

@@ -1,10 +1,9 @@
 package org.accessgraph.use_case.station_map;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.entity.Station;
-
 import java.time.Instant;
 import java.util.List;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.entity.Station;
 
 /** Holds the current viewport and the freshest permitted device position for one sign-in. */
 public final class MapSession {

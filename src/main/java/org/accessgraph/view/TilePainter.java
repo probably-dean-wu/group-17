@@ -1,7 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.VectorTile;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -9,6 +7,7 @@ import java.awt.RenderingHints;
 import java.awt.geom.Path2D;
 import java.awt.image.BufferedImage;
 import java.util.function.Predicate;
+import org.accessgraph.interface_adapter.VectorTile;
 
 /**
  * Draws the ground of the map (land, water, green space, buildings and roads) for one tile from raw map data.

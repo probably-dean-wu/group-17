@@ -1,20 +1,20 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.JCheckBox;
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FontMetrics;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.Insets;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.geom.RoundRectangle2D;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.BorderFactory;
+import javax.swing.JCheckBox;
 
 /**
  * A check box drawn as a row with its label on the left and a sliding switch on the right. The knob moves

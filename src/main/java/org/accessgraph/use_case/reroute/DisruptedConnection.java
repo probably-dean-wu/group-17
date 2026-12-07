@@ -1,10 +1,9 @@
 package org.accessgraph.use_case.reroute;
 
-import org.accessgraph.entity.Disruption;
-import org.accessgraph.entity.TransitNetwork;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.entity.Disruption;
+import org.accessgraph.entity.TransitNetwork;
 
 /**
  * A disruption as plain data the presenter can format: its type, its line, the two stations it lies

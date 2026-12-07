@@ -1,8 +1,8 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.interface_adapter.TileGateway;
+import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
+import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
 
-import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -18,9 +18,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-
-import static org.accessgraph.use_case.station_map.MapViewport.MAX_ZOOM;
-import static org.accessgraph.use_case.station_map.MapViewport.TILE_SIZE;
+import javax.imageio.ImageIO;
+import org.accessgraph.interface_adapter.TileGateway;
 
 /** Downloads OpenStreetMap tiles and keeps them in a disk cache that honours the provider's HTTP headers. */
 public final class OpenStreetMapGateway implements TileGateway {

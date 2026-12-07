@@ -1,5 +1,11 @@
 package org.accessgraph.view;
 
+import java.awt.CardLayout;
+import java.time.Clock;
+import java.util.List;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 import org.accessgraph.interface_adapter.AppearanceGateway;
 import org.accessgraph.interface_adapter.BrowserGateway;
 import org.accessgraph.interface_adapter.TileGateway;
@@ -7,13 +13,6 @@ import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
 import org.accessgraph.use_case.sign_in.SignIn;
 import org.accessgraph.use_case.station_map.LocationGateway;
 import org.accessgraph.use_case.station_map.MapSession;
-
-import javax.swing.JComponent;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-import java.awt.CardLayout;
-import java.time.Clock;
-import java.util.List;
 
 /** Navigation for the desktop demo. A valid sign-in opens a new map session. */
 public final class AccessGraphPanel extends JPanel implements AutoCloseable {

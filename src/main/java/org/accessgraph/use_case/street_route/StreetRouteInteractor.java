@@ -1,11 +1,10 @@
 package org.accessgraph.use_case.street_route;
 
+import java.io.IOException;
 import org.accessgraph.entity.Station;
 import org.accessgraph.entity.StreetRoute;
 import org.accessgraph.entity.TransitNetwork;
 import org.accessgraph.use_case.plan_route.TransitNetworkDataAccessInterface;
-
-import java.io.IOException;
 
 /**
  * Finds the way between two stations on foot or by car, for comparing with the journey by transit. The

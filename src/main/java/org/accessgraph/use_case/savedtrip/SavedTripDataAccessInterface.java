@@ -1,8 +1,8 @@
 package org.accessgraph.use_case.savedtrip;
 
-import org.accessgraph.entity.SavedTrip;
 import java.io.IOException;
 import java.util.List;
+import org.accessgraph.entity.SavedTrip;
 
 /** Persistence gateway for saved journeys. The use case knows nothing about the storage format. */
 public interface SavedTripDataAccessInterface {

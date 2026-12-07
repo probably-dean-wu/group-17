@@ -1,6 +1,5 @@
 package org.accessgraph.view;
 
-import javax.swing.JComponent;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
@@ -15,6 +14,7 @@ import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import javax.swing.JComponent;
 
 /**
  * Paints the frosted glass that controls are made of. Glass belongs to the layer of controls floating above

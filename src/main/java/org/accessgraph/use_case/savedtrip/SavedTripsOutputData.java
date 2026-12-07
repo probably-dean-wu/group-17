@@ -1,8 +1,8 @@
 package org.accessgraph.use_case.savedtrip;
 
-import org.accessgraph.entity.SavedTrip;
-import org.accessgraph.entity.RouteSnapshot;
 import java.util.List;
+import org.accessgraph.entity.RouteSnapshot;
+import org.accessgraph.entity.SavedTrip;
 
 /** Unformatted use-case results; the presenter prepares user-facing text. */
 public final class SavedTripsOutputData {

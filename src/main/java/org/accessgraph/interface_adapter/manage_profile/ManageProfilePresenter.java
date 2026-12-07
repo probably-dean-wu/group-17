@@ -1,10 +1,9 @@
 package org.accessgraph.interface_adapter.manage_profile;
 
-import org.accessgraph.use_case.manage_profile.ManageProfileOutputBoundary;
-import org.accessgraph.use_case.manage_profile.ManageProfileOutputData;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.use_case.manage_profile.ManageProfileOutputBoundary;
+import org.accessgraph.use_case.manage_profile.ManageProfileOutputData;
 
 /** Formats the use case result into text for the view model. */
 public final class ManageProfilePresenter implements ManageProfileOutputBoundary {

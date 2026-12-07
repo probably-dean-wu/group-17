@@ -1,18 +1,17 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.Station;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.accessgraph.entity.Station;
 
 /** Loads the independently verified snapshot; GTFS's parent wheelchair flag is not used as evidence. */
 public final class BundledStationRepository {

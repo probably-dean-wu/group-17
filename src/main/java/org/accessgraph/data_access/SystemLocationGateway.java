@@ -1,8 +1,5 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.use_case.station_map.LocationGateway;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -15,6 +12,8 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.use_case.station_map.LocationGateway;
 
 /**
  * Reads the device's position from the operating system's own location service: the Windows location

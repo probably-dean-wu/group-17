@@ -1,11 +1,10 @@
 package org.accessgraph.app;
 
+import java.awt.GraphicsEnvironment;
+import javax.swing.SwingUtilities;
 import org.accessgraph.data_access.DemoAccount;
 import org.accessgraph.data_access.SystemAppearance;
 import org.accessgraph.view.AccessGraphFrame;
-
-import javax.swing.SwingUtilities;
-import java.awt.GraphicsEnvironment;
 
 public final class Main {
     private Main() { }

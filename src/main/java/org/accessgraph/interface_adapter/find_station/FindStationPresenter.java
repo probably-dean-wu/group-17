@@ -1,12 +1,11 @@
 package org.accessgraph.interface_adapter.find_station;
 
-import org.accessgraph.use_case.find_station.FindStationOutputBoundary;
-import org.accessgraph.use_case.find_station.FindStationOutputData;
-
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import org.accessgraph.use_case.find_station.FindStationOutputBoundary;
+import org.accessgraph.use_case.find_station.FindStationOutputData;
 
 /** Words what is known about stations for the search list and the station card. */
 public final class FindStationPresenter implements FindStationOutputBoundary {

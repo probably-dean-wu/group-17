@@ -1,12 +1,14 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.BrowserGateway;
-import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteController;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
-import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
-import org.accessgraph.interface_adapter.street_route.StreetRouteController;
-
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FontMetrics;
+import java.awt.Graphics2D;
+import java.awt.Graphics;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.accessibility.AccessibleContext;
 import javax.accessibility.AccessibleRole;
 import javax.swing.BorderFactory;
@@ -15,15 +17,12 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FontMetrics;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.util.ArrayList;
-import java.io.IOException;
-import java.util.List;
+import org.accessgraph.interface_adapter.BrowserGateway;
+import org.accessgraph.interface_adapter.manage_profile.ManageProfileViewModel;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteController;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteState;
+import org.accessgraph.interface_adapter.plan_route.PlanRouteViewModel;
+import org.accessgraph.interface_adapter.street_route.StreetRouteController;
 
 /** Lets the passenger pick two stations and shows the planned route. */
 public final class PlanRoutePanel extends JPanel {

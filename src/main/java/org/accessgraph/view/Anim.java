@@ -1,12 +1,12 @@
 package org.accessgraph.view;
 
-import javax.swing.JComponent;
-import javax.swing.Timer;
 import java.awt.AlphaComposite;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.GraphicsEnvironment;
 import java.util.function.DoubleConsumer;
+import javax.swing.JComponent;
+import javax.swing.Timer;
 
 /**
  * Short animations that can be interrupted at any time. With no display, or when the system property

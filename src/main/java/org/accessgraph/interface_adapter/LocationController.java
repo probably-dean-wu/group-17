@@ -1,13 +1,12 @@
 package org.accessgraph.interface_adapter;
 
-import org.accessgraph.entity.GeoPosition;
-import org.accessgraph.use_case.station_map.LocationGateway;
-import org.accessgraph.use_case.station_map.MapSession;
-
 import java.io.IOException;
 import java.time.Clock;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
+import org.accessgraph.entity.GeoPosition;
+import org.accessgraph.use_case.station_map.LocationGateway;
+import org.accessgraph.use_case.station_map.MapSession;
 
 /** Translates what the system's location service reports into map-session updates. Call on the UI thread. */
 public final class LocationController {

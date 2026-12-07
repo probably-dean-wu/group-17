@@ -1,8 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.VectorTile;
-import org.accessgraph.use_case.station_map.MapViewport;
-
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -31,6 +28,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.accessgraph.interface_adapter.VectorTile;
+import org.accessgraph.use_case.station_map.MapViewport;
 
 /**
  * Draws names over the map: towns and districts, streets, water, and a small coloured disc with a name for

@@ -1,10 +1,9 @@
 package org.accessgraph.use_case.live_alerts;
 
-import org.accessgraph.use_case.reroute.DisruptedConnection;
-import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
-
 import java.time.Instant;
 import java.util.List;
+import org.accessgraph.use_case.reroute.DisruptedConnection;
+import org.accessgraph.use_case.reroute.RerouteOutputData.Outcome;
 
 /**
  * Which live alerts apply and what they did to the passenger's journey, as plain data the presenter can

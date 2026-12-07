@@ -1,8 +1,5 @@
 package org.accessgraph.view;
 
-import org.accessgraph.interface_adapter.TileGateway;
-
-
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.HashSet;
@@ -13,6 +10,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.LinkedBlockingDeque;
+import org.accessgraph.interface_adapter.TileGateway;
 
 /**
  * Keeps recently shown tiles in memory as pictures and prepares missing ones in the background, newest view

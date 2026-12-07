@@ -1,10 +1,9 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.interface_adapter.BrowserGateway;
-
 import java.awt.Desktop;
 import java.io.IOException;
 import java.net.URI;
+import org.accessgraph.interface_adapter.BrowserGateway;
 
 public final class DesktopBrowser implements BrowserGateway {
     @Override

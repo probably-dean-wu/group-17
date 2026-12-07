@@ -1,10 +1,10 @@
 package org.accessgraph.view;
 
-import javax.swing.JPanel;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JPanel;
 
 /**
  * Lays components out left to right. Those added with a weight share the spare width; the rest keep their

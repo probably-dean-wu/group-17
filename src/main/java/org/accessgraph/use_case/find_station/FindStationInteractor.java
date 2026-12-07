@@ -1,12 +1,11 @@
 package org.accessgraph.use_case.find_station;
 
-import org.accessgraph.entity.Station;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import org.accessgraph.entity.Station;
 
 /**
  * Finds stations by name. A name that starts with what was typed comes before one where a later word starts

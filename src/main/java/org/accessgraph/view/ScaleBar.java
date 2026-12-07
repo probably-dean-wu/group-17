@@ -1,20 +1,19 @@
 package org.accessgraph.view;
 
-import org.accessgraph.use_case.station_map.MapScale;
-import org.accessgraph.use_case.station_map.MapViewport;
-
-import javax.accessibility.AccessibleRole;
-import javax.swing.Timer;
 import java.awt.AlphaComposite;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FontMetrics;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.RenderingHints;
 import java.awt.geom.RoundRectangle2D;
 import java.util.Locale;
+import javax.accessibility.AccessibleRole;
+import javax.swing.Timer;
+import org.accessgraph.use_case.station_map.MapScale;
+import org.accessgraph.use_case.station_map.MapViewport;
 
 /**
  * A scale bar for the map. It fades in whenever the zoom changes, to show how far things are at the new

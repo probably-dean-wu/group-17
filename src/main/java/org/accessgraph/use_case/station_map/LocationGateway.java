@@ -1,9 +1,8 @@
 package org.accessgraph.use_case.station_map;
 
-import org.accessgraph.entity.GeoPosition;
-
 import java.io.IOException;
 import java.net.URI;
+import org.accessgraph.entity.GeoPosition;
 
 /**
  * The device's position, as the operating system's own location service reports it. Whether an application

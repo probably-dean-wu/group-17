@@ -1,15 +1,15 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
 import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Graphics;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.geom.RoundRectangle2D;
+import javax.swing.BorderFactory;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 
 /** Rounded text fields with a focus ring that fades in. */
 final class Fields {

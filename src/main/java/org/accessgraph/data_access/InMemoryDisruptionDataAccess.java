@@ -1,10 +1,9 @@
 package org.accessgraph.data_access;
 
-import org.accessgraph.entity.Disruption;
-import org.accessgraph.use_case.reroute.DisruptionDataAccessInterface;
-
 import java.util.ArrayList;
 import java.util.List;
+import org.accessgraph.entity.Disruption;
+import org.accessgraph.use_case.reroute.DisruptionDataAccessInterface;
 
 /** Keeps simulated disruptions in memory. They last until the application closes. */
 public final class InMemoryDisruptionDataAccess implements DisruptionDataAccessInterface {

@@ -1,11 +1,11 @@
 package org.accessgraph.view;
 
-import javax.swing.BorderFactory;
-import javax.swing.KeyStroke;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Insets;
 import java.util.function.IntConsumer;
+import javax.swing.BorderFactory;
+import javax.swing.KeyStroke;
 
 /**
  * The small sheet that opens beside the map-mode button. It chooses what the map shows, the ordinary map or
