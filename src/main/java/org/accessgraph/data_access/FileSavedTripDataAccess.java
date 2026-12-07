@@ -2,7 +2,7 @@ package org.accessgraph.data_access;
 
 import org.accessgraph.entity.RouteSnapshot;
 import org.accessgraph.entity.SavedTrip;
-import org.accessgraph.use_case.savedTrip.SavedTripDataAccessInterface;
+import org.accessgraph.use_case.savedtrip.SavedTripDataAccessInterface;
 
 import java.io.IOException;
 import java.io.InputStream;

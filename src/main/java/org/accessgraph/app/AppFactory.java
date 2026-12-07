@@ -72,11 +72,11 @@ import java.util.stream.Collectors;
 
 import org.accessgraph.data_access.FileSavedTripDataAccess;
 
-import org.accessgraph.interface_adapter.savedTrip.SavedTripsController;
-import org.accessgraph.interface_adapter.savedTrip.SavedTripsPresenter;
-import org.accessgraph.interface_adapter.savedTrip.SavedTripsViewModel;
+import org.accessgraph.interface_adapter.savedtrip.SavedTripsController;
+import org.accessgraph.interface_adapter.savedtrip.SavedTripsPresenter;
+import org.accessgraph.interface_adapter.savedtrip.SavedTripsViewModel;
 
-import org.accessgraph.use_case.savedTrip.SavedTripsInteractor;
+import org.accessgraph.use_case.savedtrip.SavedTripsInteractor;
 
 import org.accessgraph.view.SavedTripsPanel;
 

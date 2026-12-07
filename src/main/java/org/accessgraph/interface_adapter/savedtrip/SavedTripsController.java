@@ -1,6 +1,6 @@
-package org.accessgraph.interface_adapter.savedTrip;
+package org.accessgraph.interface_adapter.savedtrip;
 
-import org.accessgraph.use_case.savedTrip.SavedTripsInputBoundary;
+import org.accessgraph.use_case.savedtrip.SavedTripsInputBoundary;
 
 /** Controller for actions initiated by the Saved Trips Swing tab. */
 public final class SavedTripsController {

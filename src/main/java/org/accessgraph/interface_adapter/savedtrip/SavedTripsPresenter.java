@@ -1,10 +1,10 @@
 
-package org.accessgraph.interface_adapter.savedTrip;
+package org.accessgraph.interface_adapter.savedtrip;
 
 import org.accessgraph.entity.RouteSnapshot;
 import org.accessgraph.entity.SavedTrip;
-import org.accessgraph.use_case.savedTrip.SavedTripsOutputBoundary;
-import org.accessgraph.use_case.savedTrip.SavedTripsOutputData;
+import org.accessgraph.use_case.savedtrip.SavedTripsOutputBoundary;
+import org.accessgraph.use_case.savedtrip.SavedTripsOutputData;
 
 import java.util.ArrayList;
 import java.util.List;

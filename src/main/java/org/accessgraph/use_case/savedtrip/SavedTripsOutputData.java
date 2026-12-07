@@ -1,4 +1,4 @@
-package org.accessgraph.use_case.savedTrip;
+package org.accessgraph.use_case.savedtrip;
 
 import org.accessgraph.entity.SavedTrip;
 import org.accessgraph.entity.RouteSnapshot;
