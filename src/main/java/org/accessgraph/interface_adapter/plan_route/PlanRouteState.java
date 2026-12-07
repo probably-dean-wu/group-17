@@ -18,6 +18,13 @@ public final class PlanRouteState {
         private final double longitude;
         private final String name;
 
+        /**
+         * Creates one point of a journey's course.
+         *
+         * @param latitude  the point's latitude, in degrees
+         * @param longitude the point's longitude, in degrees
+         * @param name      the stop's name, or an empty string where the journey only passes
+         */
         public Point(double latitude, double longitude, String name) {
             this.latitude = latitude;
             this.longitude = longitude;
@@ -43,6 +50,8 @@ public final class PlanRouteState {
     }
 
     /**
+     * Creates a state that also carries the journey's course, so it can be drawn on a map.
+     *
      * @param path the journey's course from start to finish, for drawing on a map; empty when there is no
      *             journey or its course is not known
      */
@@ -51,6 +60,8 @@ public final class PlanRouteState {
     }
 
     /**
+     * Creates a state that also offers a link with the result.
+     *
      * @param linkText what a link offered with the result says, or an empty string for no link
      * @param link     where that link leads, or null
      */

@@ -18,6 +18,8 @@ public final class PlanRouteOutputData {
     }
 
     /**
+     * Creates the result with each station's position, so the journey can be drawn on a map.
+     *
      * @param latitudes  where each station is, in the order of {@code stationNames}, so the journey can be
      *                   drawn on a map; empty when the positions are not known
      * @param longitudes as {@code latitudes}
